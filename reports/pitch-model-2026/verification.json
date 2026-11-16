@@ -1,0 +1,39 @@
+{
+  "inference_bundle": {
+    "bytes": 2698993,
+    "filename": "pitch_selection_catboost_2026_v1.zip",
+    "included_sha256": {
+      "README.md": "49c9a59e2f22775e1b7dd8ef0d35e1bf34698d0ff7fdf3c4712397cf85df7e06",
+      "example_context.csv": "ae41bed99772a24a03249a472a2628c90c7ec68cf8dbf35f9ed44cf663b8a7a7",
+      "example_features.parquet": "4eeab0a0c5c031f21c5bc1bc9b42419136e6cfbecbba07a7e22ea8c58803b5b7",
+      "example_probabilities.csv": "e52bb75e8a20f3b8b0e39991665071bdd52d6e1e336a3533d225841c4b2ce7d3",
+      "model.cbm": "36c49621a7c3ce6cbeb68909e432d13a5b99f6d08c7bc80e8cc7b5aea208222a",
+      "model_manifest.json": "8a2ea8679f87740b58a946cf923c439157f4f4314b8daaaee96b762512d793b6",
+      "results.json": "bb9a17d910541f92cc6361e14deb4966097de6620ca47595c4896491505ff2ab",
+      "sequence_feature_importances.csv": "ccd1dc14d4ded6007a09d26a7ad34bbdc9d79d6c8ec17b2be117b01084214d74",
+      "test_baseline_classwise_calibration.csv": "ba53862561fd6884f7d9f52e256fbe65e9db7b29b315b52979e7bd1a8d94c3ed",
+      "test_baseline_top_label_calibration.csv": "6c360cece8113ed772aa71daba7c435a6b404d446307ca175da65de2518d2c85",
+      "test_model_classwise_calibration.csv": "1013a2b17acc3506de63d0e50fb88a44e3e0186a79ad099eb732720d6cbd7075",
+      "test_model_top_label_calibration.csv": "28e6c27dd437a5d1d114d4303f7bf541a6a9cf413fa24d5f296808cc24af9250"
+    },
+    "published_to_github_release": false,
+    "sha256": "9eaadabbe2466e0cca9a8dc3624d66f93cbf97edb9a0e3cd816b8c4c3c24f6e2"
+  },
+  "input_and_source_hashes_match_manifest": true,
+  "maximum_prediction_difference": 0.0,
+  "original_game_log_archive_unchanged": true,
+  "original_table_files_verified": [
+    "data_dictionary.csv",
+    "pa_exclusions.parquet",
+    "pitch_events.parquet",
+    "plate_appearances.parquet",
+    "quality_report.json",
+    "rejected_rows.parquet"
+  ],
+  "repository_tests": {
+    "command": ".venv/bin/python -m pytest -q",
+    "passed": 152
+  },
+  "saved_model_prediction_parity_rows": 64,
+  "training_artifact_files_verified": 27
+}

@@ -37,13 +37,45 @@ You can browse the versioned CSVs immediately, before setup:
 Reference CSVs and baseline review snapshots are versioned. `.venv/`, caches, and regenerated
 working outputs under `data/` remain ignored. The older cloud-only paths below
 are historical setup instructions; use this section for local VS Code setup.
-The setup script builds pitcher and hitter statistical baselines; no ML model is fitted.
+The setup script builds pitcher and hitter statistical baselines. CatBoost model
+training is a separate, optional step described below.
 
 The first milestone is a traceable Baseball Savant dataset for next-pitch
 prediction and batter–pitcher outcome statistics. This repository currently
 provides ingestion, conservative cleaning, quality reports, exploratory analysis,
-game-log tables, and reusable pitch-selection and hitter-outcome baselines. It does not fit an ML model or run a
-web application yet.
+game-log tables, reusable statistical baselines, and a supervised CatBoost
+pitch-selection pipeline. Pitch-result and PA-outcome ML models, the complete
+simulator, and a web application are later steps.
+
+## CatBoost pitch-selection model
+
+The first supervised model predicts next-pitch probabilities from four cumulative
+feature blocks: game context, earlier pitcher history, sequencing/recent usage,
+and earlier batter tendencies. Model selection uses August multiclass log loss;
+September is held out for the selected model's final evaluation. Reports include
+log loss, classwise calibration with sample counts, accuracy, and Brier score.
+
+The 2026 experiment selected **74 features through the sequence block**. On
+106,000 September pitches, log loss improved from **1.4210 to 1.2744** and
+accuracy from **39.33% to 44.75%**. Mean classwise calibration error improved;
+top-label error increased slightly (**0.0058 to 0.0075**). Adding the batter
+block gave negligible validation log-loss improvement, so it was omitted from
+the selected model.
+
+With `.venv` activated and the full game tables installed:
+
+```bash
+python -m pip install -r requirements-model.lock
+python -m pip install -e '.[model]'
+python -m mlb_at_bat.pitch_model train --input data/processed/game_logs_2026/pitch_events.parquet --output data/models/pitch_selection_catboost --iterations 400 --threads 4
+```
+
+Use a new or empty output directory. Original tables remain unchanged. Large
+models and predictions stay under ignored `data/`; pulling Git alone does not
+download trained binaries. See [the model contract and local usage](docs/pitch-model.md)
+and [the full-season evaluation](reports/pitch-model-2026.md). The model consumes
+prepared pre-pitch feature rows; connecting it to a closed-loop PA simulator
+still requires pitch-result predictions and a history-state updater.
 
 ## Game-log tables before modeling
 
@@ -271,8 +303,9 @@ Each cleaning run writes:
 
 The cleaner preserves unknown and deprecated source columns for inspection.
 These tables contain information observed after the pitch: they must not be
-passed wholesale into a next-pitch model. Feature construction and historical
-matchup aggregation are subsequent milestones.
+passed wholesale into a next-pitch model. The [CatBoost feature builder](docs/pitch-model.md)
+explicitly selects and shifts historical predictors; richer matchup aggregation
+remains a later step.
 
 ## Uploaded pitcher-season summaries
 

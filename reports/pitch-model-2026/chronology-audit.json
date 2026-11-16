@@ -1,0 +1,119 @@
+{
+  "assessment": {
+    "chronology_basis": "Savant official game date, not reconciled physical event timestamps.",
+    "follow_up": "Reconcile event timestamps and resume segments before claiming exact physical-time histories or pitch counts thrown today.",
+    "limitation": "226 pitches played on June 17 are stored under June 16. They can enter June 17 prior-date histories too early, and within-game workload spans the suspension.",
+    "original_tables_modified": false,
+    "scope": "The sole schedule-identified resumption is entirely within training. This finding does not cross validation/test boundaries or establish held-out outcome leakage."
+  },
+  "coverage": {
+    "cancelled_game": {
+      "game_pk": 823490,
+      "official_date": "2026-09-27",
+      "reason": "Rain"
+    },
+    "completed_early_games": [
+      {
+        "game_pk": 824295,
+        "official_date": "2026-04-04",
+        "reason": "Rain"
+      },
+      {
+        "game_pk": 824807,
+        "official_date": "2026-08-02",
+        "reason": "Rain"
+      }
+    ],
+    "finished_detailed_status_counts": {
+      "Completed Early": 2,
+      "Final": 2427
+    },
+    "finished_schedule_distinct_games": 2429,
+    "finished_schedule_game_ids_absent_from_source": [],
+    "matched_source_and_finished_schedule_games": 2429,
+    "official_date_mismatch_count": 0,
+    "official_date_mismatches": [],
+    "schedule_dates": 184,
+    "schedule_distinct_games": 2430,
+    "schedule_game_entries": 2459,
+    "schedule_game_ids_absent_from_source": [
+      823490
+    ],
+    "source_game_ids_absent_from_finished_schedule": []
+  },
+  "created_at_utc": "2026-11-16T01:43:41.944263+00:00",
+  "purpose": "Read-only schedule and suspended-game chronology audit for the 2026 pitch-selection experiment.",
+  "resumption": {
+    "actual_date_partitions": [
+      "train"
+    ],
+    "backdated_resumed_pitch_events": 226,
+    "configured_split_boundaries_exclusive": {
+      "train_end": "2026-08-01",
+      "validation_end": "2026-09-01"
+    },
+    "crosses_train_validation_or_test_boundary": false,
+    "distinct_resumed_game_count": 1,
+    "game_pk": 824912,
+    "live_feed_physical_pitch_events": 310,
+    "official_date_partition": "train",
+    "physical_pitch_events_by_actual_start_utc_date": {
+      "2026-06-16": 84,
+      "2026-06-17": 226
+    },
+    "resume_game_date": "2026-06-17",
+    "resume_timestamp_utc": "2026-06-17T18:00:00Z",
+    "schedule_entries": [
+      {
+        "gameDate": "2026-06-16T23:15:00Z",
+        "gamePk": 824912,
+        "officialDate": "2026-06-16",
+        "resumeDate": "2026-06-17T18:00:00Z",
+        "resumeGameDate": "2026-06-17",
+        "schedule_date": "2026-06-16",
+        "status": {
+          "codedGameState": "F",
+          "detailedState": "Final"
+        }
+      },
+      {
+        "gameDate": "2026-06-17T18:00:00Z",
+        "gamePk": 824912,
+        "officialDate": "2026-06-16",
+        "resumedFromDate": "2026-06-16",
+        "schedule_date": "2026-06-17",
+        "status": {
+          "codedGameState": "F",
+          "detailedState": "Final"
+        }
+      }
+    ],
+    "source_and_official_game_date": "2026-06-16",
+    "source_pitch_rows": 310
+  },
+  "schema_version": 1,
+  "source_table": {
+    "distinct_games": 2429,
+    "multiple_game_dates_per_game": 0,
+    "path": "data/processed/game_logs_2026/pitch_events.parquet",
+    "rows": 716792,
+    "sha256": "a6930a710cfddc373db25394bb76bd3cc923f6267d2dbfd111efd38ac535d5df",
+    "sha256_reference": "reports/game-tables-2026.json output_sha256.pitch_events.parquet"
+  },
+  "sources": {
+    "resumed_game_filtered_live_feed": {
+      "bytes": 92072,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-16T01:43:41.941401+00:00",
+      "sha256": "ae76b8dc8353e9b0c4e85dab8d696537712666f105955a837b6d63c419c9ed71",
+      "url": "https://statsapi.mlb.com/api/v1.1/game/824912/feed/live?fields=gamePk%2CgameData%2Cdatetime%2CdateTime%2CofficialDate%2CliveData%2Cplays%2CallPlays%2Cabout%2CatBatIndex%2CstartTime%2CendTime%2CisComplete%2CplayEvents%2CisPitch%2CpitchNumber%2Cdetails%2CeventType%2Cevent%2Cdescription%2Ctype%2Ccode"
+    },
+    "season_schedule": {
+      "bytes": 350460,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-16T01:43:41.504568+00:00",
+      "sha256": "50964c5d754232a71ea21643fb7433eb466a21c176da8051d0e768a721064562",
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&season=2026&gameType=R&fields=dates%2Cdate%2Cgames%2CgamePk%2CgameDate%2CofficialDate%2CresumeDate%2CresumedFromDate%2CresumeGameDate%2CrescheduleDate%2CrescheduledFromDate%2CrescheduledGameDate%2Cstatus%2CdetailedState%2CcodedGameState%2Creason%2Cdescription%2CtotalGames"
+    }
+  }
+}

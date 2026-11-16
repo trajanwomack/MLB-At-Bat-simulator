@@ -1,5 +1,5 @@
 # %% Getting started
-"""Explore the cleaned 2026 player summaries in VS Code.
+"""Explore cleaned 2026 player summaries, game tables and model reports in VS Code.
 
 Select the project's .venv interpreter, then use Run Cell above each # %%
 section (or Shift+Enter). Dataframes are available in the Interactive Window's
@@ -8,8 +8,8 @@ Variables/Data Viewer. Run cells in order, then edit the exploration cells.
 First-time setup, from the repository root:
     python scripts/setup_workspace.py
 
-These are season profiles, not pitch-by-pitch records or labeled matchups.
-All available cleaned columns are retained; model features are not selected.
+Player-profile cells retain all cleaned analysis columns. Later cells review
+pitch-by-pitch records and the saved CatBoost feature-block evaluation.
 No files are changed and no model is trained by this script.
 """
 
@@ -256,6 +256,30 @@ df_plate_appearances.groupby(['pa_outcome', 'outcome_eligible']).size()
 # Same-pitch velocity/location/results and future-game fields are not inputs
 # for selecting that pitch. The dictionary documents field availability.
 # Full-season player profiles are not joined to these historical event rows.
+
+# %% CatBoost evaluation: small saved reports; this cell never trains a model
+import json
+
+PITCH_MODEL_REPORT = ROOT / 'reports/pitch-model-2026'
+if (PITCH_MODEL_REPORT / 'results.json').is_file():
+    pitch_model_results = json.loads((PITCH_MODEL_REPORT / 'results.json').read_text())
+    df_pitch_model_blocks = pd.DataFrame.from_dict(
+        pitch_model_results['validation']['blocks'], orient='index'
+    ).loc[['core', 'pitcher', 'sequence', 'batter'],
+          ['feature_count', 'tree_count', 'multiclass_log_loss', 'accuracy', 'top_label_ece']]
+    df_pitch_model_test_metrics = pd.DataFrame({
+        name: pitch_model_results['test'][name]
+        for name in ['baseline', 'model']
+    }).loc[['n_rows', 'multiclass_log_loss', 'accuracy', 'top_label_ece',
+            'macro_classwise_ece', 'multiclass_brier']]
+    df_pitch_model_class_calibration = pd.read_csv(
+        PITCH_MODEL_REPORT / 'test_model_classwise_calibration.csv'
+    )
+    print('Selected cumulative block:', pitch_model_results['selected_feature_block'])
+    print(df_pitch_model_blocks)
+    print(df_pitch_model_test_metrics)
+else:
+    print('No versioned CatBoost evaluation found; see docs/pitch-model.md for training.')
 
 # %% Your analysis
 # Example expressions to uncomment, run, and modify:
