@@ -281,6 +281,35 @@ if (PITCH_MODEL_REPORT / 'results.json').is_file():
 else:
     print('No versioned CatBoost evaluation found; see docs/pitch-model.md for training.')
 
+# %% Sprint 2: pitch-result evaluation without retraining or private model weights
+from mlb_at_bat.model_reports import load_model_report
+
+PITCH_RESULT_REPORT = ROOT / 'reports/pitch-result-2026'
+if (PITCH_RESULT_REPORT / 'results.json').is_file():
+    result_report = load_model_report(PITCH_RESULT_REPORT)
+    df_pitch_result_metrics = result_report.metrics
+    df_pitch_result_blocks = result_report.blocks
+    df_pitch_result_support = result_report.outcome_counts
+    df_pitch_result_importance = result_report.importance
+    df_pitch_result_calibration = result_report.class_calibration
+    print(df_pitch_result_metrics)
+    print(df_pitch_result_blocks)
+else:
+    print('Sprint 2 aggregate results are not installed yet. Run mlb-data model-report --report reports/pitch-result-2026 after exporting them.')
+
+# %% Optional Sprint 2 plot: observed outcome frequencies in the final test
+# Run this cell after the preceding report cell. Plotting is optional.
+if (PITCH_RESULT_REPORT / 'results.json').is_file():
+    try:
+        import matplotlib.pyplot as plt
+        df_pitch_result_support.set_index('outcome')['count'].plot.bar(
+            title='Pitch-result outcomes in the final test', ylabel='Observed pitch count'
+        )
+        plt.tight_layout()
+        plt.show()
+    except ImportError:
+        print('Install the optional model dependencies to enable this plot; the dataframes remain usable.')
+
 # %% Your analysis
 # Example expressions to uncomment, run, and modify:
 # df_hitters_min_pa[["player_name", "pa", "k_percent", "bb_percent"]].head(20)

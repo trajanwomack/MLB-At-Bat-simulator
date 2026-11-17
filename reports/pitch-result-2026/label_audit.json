@@ -1,0 +1,116 @@
+{
+  "chronology_policy": {
+    "action": "Entire resumed game excluded from targets and all histories; originals unchanged.",
+    "excluded_game_ids": [
+      824912
+    ]
+  },
+  "class_balance": {
+    "ball": 255606,
+    "called_strike": 115578,
+    "foul": 128964,
+    "foul_bunt": 1549,
+    "foul_tip": 7534,
+    "hit_by_pitch": 2115,
+    "in_play": 124497,
+    "swinging_strike": 77824
+  },
+  "classes": [
+    "ball",
+    "called_strike",
+    "swinging_strike",
+    "foul",
+    "foul_bunt",
+    "foul_tip",
+    "in_play",
+    "hit_by_pitch"
+  ],
+  "data_dependent_pooling": false,
+  "eligible_rows": 713667,
+  "excluded_rows": 3125,
+  "exclusion_counts": {
+    "automatic_count_event": 2309,
+    "catcher_interference": 83,
+    "inconsistent_count": 1,
+    "inconsistent_terminal_count": 1,
+    "missing_or_unknown_pitch_type": 381,
+    "pitchout_not_in_selection_model": 40,
+    "resumed_game_chronology": 310
+  },
+  "history_policy": "Retain excluded events as sequence context; never invent an outcome for ambiguous events.",
+  "input_rows": 716792,
+  "missing_data": {
+    "balls": 0,
+    "description": 0,
+    "events": 532614,
+    "pitch_type": 2676,
+    "strikes": 0
+  },
+  "schema_version": 1,
+  "semantic_notes": {
+    "automatic_events": "Count-engine events, not targets generated after an ordinary selected pitch.",
+    "blocked_ball": "Ball; blocked delivery alone does not resolve runner advancement.",
+    "foul_bunt": "Separate class: a foul bunt with two strikes ends in strikeout.",
+    "foul_tip": "Caught foul tip is a strike, including strike three; includes bunt_foul_tip.",
+    "hit_into_play": "Terminal pitch result; batted-ball hit/out and runner resolution remain separate.",
+    "swinging_strike_blocked": "Swinging strike; uncaught third-strike runner/out resolution is separate.",
+    "truncated_pa": "Recognized physical pitch descriptions retained; PA completion not required."
+  },
+  "source_description_counts": {
+    "automatic_ball": 2217,
+    "automatic_strike": 92,
+    "ball": 240992,
+    "blocked_ball": 14894,
+    "bunt_foul_tip": 28,
+    "called_strike": 115698,
+    "foul": 129126,
+    "foul_bunt": 1551,
+    "foul_tip": 7514,
+    "hit_by_pitch": 2119,
+    "hit_into_play": 124620,
+    "missed_bunt": 256,
+    "pitchout": 39,
+    "swinging_pitchout": 1,
+    "swinging_strike": 73737,
+    "swinging_strike_blocked": 3908
+  },
+  "source_event_counts": {
+    "<MISSING>": 532614,
+    "catcher_interf": 83,
+    "double": 7493,
+    "double_play": 383,
+    "field_error": 1041,
+    "field_out": 74085,
+    "fielders_choice": 408,
+    "fielders_choice_out": 319,
+    "force_out": 3407,
+    "grounded_into_double_play": 3138,
+    "hit_by_pitch": 2118,
+    "home_run": 5575,
+    "intent_walk": 545,
+    "sac_bunt": 682,
+    "sac_fly": 1288,
+    "sac_fly_double_play": 10,
+    "single": 26110,
+    "strikeout": 40600,
+    "strikeout_double_play": 100,
+    "triple": 671,
+    "triple_play": 1,
+    "truncated_pa": 329,
+    "walk": 15792
+  },
+  "taxonomy": {
+    "ball": "ball",
+    "blocked_ball": "ball",
+    "bunt_foul_tip": "foul_tip",
+    "called_strike": "called_strike",
+    "foul": "foul",
+    "foul_bunt": "foul_bunt",
+    "foul_tip": "foul_tip",
+    "hit_by_pitch": "hit_by_pitch",
+    "hit_into_play": "in_play",
+    "missed_bunt": "swinging_strike",
+    "swinging_strike": "swinging_strike",
+    "swinging_strike_blocked": "swinging_strike"
+  }
+}

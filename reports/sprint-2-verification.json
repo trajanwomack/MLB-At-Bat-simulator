@@ -1,0 +1,43 @@
+{
+  "closed_loop_trained_model_validated": false,
+  "dashboard_explicit_private_prediction_verified": true,
+  "dashboard_report_modes_verified": [
+    "pitch_selection",
+    "pitch_result"
+  ],
+  "full_suite_result": "261 passed in 65.15s (0:01:05)",
+  "maximum_probability_difference": 0.0,
+  "mock_integration": {
+    "initial_state_unchanged": true,
+    "mode": "mock_only",
+    "physical_pitches": 30,
+    "plate_appearances": 10,
+    "seed": 42,
+    "terminal_outcomes": {
+      "ball_in_play": 5,
+      "hit_by_pitch": 1,
+      "strikeout": 3,
+      "walk": 1
+    },
+    "trained_models_loaded": false
+  },
+  "native_adapters_loaded_privately": {
+    "result_classes": 8,
+    "selection_classes": 15
+  },
+  "original_table_files_verified": [
+    "data_dictionary.csv",
+    "pa_exclusions.parquet",
+    "pitch_events.parquet",
+    "plate_appearances.parquet",
+    "quality_report.json",
+    "rejected_rows.parquet"
+  ],
+  "private_historical_cli_prediction_verified": true,
+  "saved_model_prediction_parity_rows": 64,
+  "sprint1_reports_unchanged": true,
+  "sprint1_weights_and_training_source_unchanged": true,
+  "sprint2_model_artifact_checksums_verified": 34,
+  "sprint2_training_code_hashes_verified": true,
+  "weights_or_full_prediction_data_exported": false
+}

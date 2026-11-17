@@ -74,8 +74,12 @@ def main(argv=None) -> int:
     sample_pa.add_argument("--n-pa", type=int, default=100)
     sample_pa.add_argument("--seed", type=int, default=None)
     sample_pa.add_argument("--output", type=Path, help="Optional directory for sample, comparison, and seed metadata")
+    from .model_cli import register_model_commands
+    register_model_commands(commands)
     args = parser.parse_args(argv)
     try:
+        if hasattr(args, "model_handler"):
+            return args.model_handler(args)
         if args.command == 'build-game-tables':
             report = build_game_tables(args.input, args.output,
                 progress=lambda item: print(json.dumps(item), flush=True))
@@ -176,7 +180,7 @@ def main(argv=None) -> int:
                 "exact_duplicate_rows_removed", "games", "plate_appearance_groups",
                 "eligible_completed_plate_appearances"]}, indent=2))
             print(f"Quality report: {args.output / 'quality_report.json'}")
-    except (ValueError, OSError, HTTPError, URLError) as exc:
+    except (ValueError, OSError, HTTPError, URLError, RuntimeError, ImportError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0

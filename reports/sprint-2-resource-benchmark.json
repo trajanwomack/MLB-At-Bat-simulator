@@ -1,0 +1,29 @@
+{
+  "config": {
+    "border_count": 64,
+    "calibration_bins": 15,
+    "depth": 5,
+    "early_stopping_rounds": 30,
+    "iterations": 200,
+    "l2_leaf_reg": 8.0,
+    "learning_rate": 0.1,
+    "one_hot_max_size": 32,
+    "recent_window": 50,
+    "seed": 42,
+    "simplicity_tolerance": 0.001,
+    "smoothing": 20.0,
+    "threads": 4,
+    "train_end": "2026-08-01",
+    "validation_end": "2026-09-01"
+  },
+  "estimate_note": "Rough linear upper planning estimate; block width, categories and early stopping change cost.",
+  "feature_count": 78,
+  "fit_seconds": 1.856,
+  "iterations": 20,
+  "kind": "training_resource_benchmark",
+  "rough_full_five_block_minutes": 37.5,
+  "test_evaluated": false,
+  "total_seconds": 23.857,
+  "train_rows": 20000,
+  "validation_rows": 5000
+}

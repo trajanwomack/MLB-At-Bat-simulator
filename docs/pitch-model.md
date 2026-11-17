@@ -23,42 +23,20 @@ small evaluation reports are versioned separately. The model dependencies are
 optional: normal workspace setup still builds the statistical baselines without
 training a classifier.
 
-## Install the trained bundle
+## Private trained artifacts
 
-The sprint also supplies `pitch_selection_catboost_2026_v1.zip` (about 2.7 MB),
-containing the selected model, schema, metrics and 64 prepared prediction
-examples. Git pulls include the code/reports; the model ZIP is a separate
-download. Save it in `data/downloads/` and run this from the repository root
-after installing the model dependencies:
+Sprint 2 supersedes the earlier downloadable-model handoff. All trained weights,
+prepared examples and full prediction tables remain inside the secure modeling
+environment under ignored `data/models/`. They are not GitHub assets, repository
+files or external downloads. The earlier local model archive was moved into
+private storage without altering its bytes; the original Sprint 1 model remains
+unchanged. Historical Sprint 1 reports are preserved as experiment records.
 
-```python
-from pathlib import Path
-import hashlib
-import json
-import zipfile
-
-archive = Path('data/downloads/pitch_selection_catboost_2026_v1.zip')
-expected = json.loads(Path('reports/pitch-model-2026/verification.json').read_text())['inference_bundle']
-with archive.open('rb') as stream:
-    if hashlib.file_digest(stream, 'sha256').hexdigest() != expected['sha256']:
-        raise ValueError('Model bundle checksum mismatch.')
-target = Path('data/models/pitch_selection_catboost')
-if target.exists():
-    raise FileExistsError('Preserve the existing model or choose another destination.')
-with zipfile.ZipFile(archive) as bundle:
-    if bundle.testzip() is not None:
-        raise ValueError('Model bundle integrity check failed.')
-    bundle.extractall('data/models')
-```
-
-The included README shows how to load `example_features.parquet` and call
-`predict_proba`. No retraining or season-table download is needed for that
-example. `example_context.csv` identifies the original pitches and actual
-labels for comparison; labels are not prediction inputs. The ZIP and every
-included file have recorded SHA-256 checksums.
-The sprint completion message provides the workspace bundle download. Its
-checksum is also recorded in the versioned
-[verification report](../reports/pitch-model-2026/verification.json).
+Use `python -m mlb_at_bat.cli models` to inspect local availability. If weights
+are unavailable, use aggregate report-only review; no binary is downloaded.
+Load existing private weights through the workflow in
+[model-workflows.md](model-workflows.md). Retraining is explicit and uses a new
+private experiment directory; Sprint 2 does not retrain Sprint 1.
 
 ## Target and feature blocks
 

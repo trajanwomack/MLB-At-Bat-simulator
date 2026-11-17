@@ -1,0 +1,6 @@
+#!/bin/sh
+# Opt in once: git config core.hooksPath .githooks
+if [ -x .venv/bin/python ]; then
+    exec .venv/bin/python -m mlb_at_bat.artifact_security --staged
+fi
+exec python -m mlb_at_bat.artifact_security --staged

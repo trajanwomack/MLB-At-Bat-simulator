@@ -6,3 +6,18 @@ data/
 build/
 dist/
 .ipynb_checkpoints/
+# Private trained weights must never enter Git, even outside data/.
+*.cbm
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.keras
+*.safetensors
+*.npz
+*predictions.parquet
+*predictions.csv

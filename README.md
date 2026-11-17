@@ -44,8 +44,79 @@ The first milestone is a traceable Baseball Savant dataset for next-pitch
 prediction and batter–pitcher outcome statistics. This repository currently
 provides ingestion, conservative cleaning, quality reports, exploratory analysis,
 game-log tables, reusable statistical baselines, and a supervised CatBoost
-pitch-selection pipeline. Pitch-result and PA-outcome ML models, the complete
-simulator, and a web application are later steps.
+pitch-selection and pitch-result pipelines, a PA count engine, and optional
+local evaluation dashboard. Full trained-model PA simulation still requires
+online feature history, compatible pitch characteristics and source-description
+generation, and batted-ball/runner resolution.
+
+## Sprint 2: pitch results and simulation infrastructure
+
+Model 2 estimates physical pitch-result probabilities conditional on the selected
+pitch type and pre-pitch history. It uses the observed type during historical
+training; the integration interface uses a native type resolved from Model 1's
+sampled class. Eight documented outcomes preserve foul-tip and foul-bunt rules.
+Automatic events, pitchouts, ambiguous metadata and malformed counts are audited
+explicitly. The known resumed game is excluded from Sprint 2 histories and
+targets without changing the original season tables.
+
+The initial 78-feature Model 2 was evaluated once on **105,992 September
+pitches**. Log loss improved **1.5265 → 1.5055** (1.38% relative reduction),
+accuracy **36.24% → 36.69%**, and Brier score **0.7473 → 0.7404**. Top-label
+calibration error improved slightly; mean classwise error increased. These are
+modest conditional pitch-result gains, not a validated complete PA simulator.
+See [the sprint completion report](reports/sprint-2.md) and
+[the full model evaluation](reports/pitch-result-2026.md).
+
+The immutable PA state engine and seeded mock harness cover count transitions
+and terminal events. They keep batted-ball and runner/out resolution separate.
+Typed adapters stop when required history, previous measurements, raw result
+subtypes or a native pitch-type resolution are unavailable. Mock smoke tests
+do not establish trained-model closed-loop simulation readiness.
+
+```bash
+python -m mlb_at_bat.cli model-smoke --seed 42
+python -m mlb_at_bat.cli model-report --report reports/pitch-result-2026
+python -m mlb_at_bat.cli models
+```
+
+For the optional local dashboard, install the separate dependency snapshot:
+
+```bash
+python -m pip install -r requirements-dashboard.lock
+python -m pip install -e '.[dashboard]'
+streamlit run scripts/model_dashboard.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+Report-only mode reads approved aggregate summaries and requires no weights.
+Private historical prediction mode requires explicitly supplied private model
+and prepared-feature paths. Nothing is downloaded or fabricated when missing.
+VS Code review cells in `exploratory analysis.py` open Sprint 2 aggregate results
+without retraining.
+
+See [model operations](docs/model-workflows.md),
+[Model 2 definitions and evaluation](docs/pitch-result-model.md),
+[state and integration rules](docs/simulation.md), and
+[the architecture diagram](docs/architecture.md).
+
+### Private model artifacts
+
+All trained weights, full prediction tables and prepared historical examples
+stay in the secure modeling environment under ignored `data/models/`. Do not
+commit them, attach them to GitHub Releases or upload them to external services.
+The earlier Sprint 1 archive is now in private storage; Sprint 1 weights and
+historical reports are preserved. Only source, tests, documentation and safe
+aggregate evaluation summaries are versioned.
+
+Enable the supplied local commit guard and check tracked artifacts:
+
+```bash
+git config core.hooksPath .githooks
+python -m mlb_at_bat.artifact_security
+```
+
+The hook also inspects staged bytes for renamed binaries and archives. Model
+output paths in the centralized workflows reject public directories and symlink escapes. Missing Sprint 1
+weights do not trigger a download; mock integration remains available.
 
 ## CatBoost pitch-selection model
 
