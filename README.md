@@ -45,9 +45,46 @@ prediction and batter–pitcher outcome statistics. This repository currently
 provides ingestion, conservative cleaning, quality reports, exploratory analysis,
 game-log tables, reusable statistical baselines, and a supervised CatBoost
 pitch-selection and pitch-result pipelines, a PA count engine, and optional
-local evaluation dashboard. Full trained-model PA simulation still requires
-online feature history, compatible pitch characteristics and source-description
-generation, and batted-ball/runner resolution.
+local evaluation dashboard. Trained models now execute repeated-pitch PAs from
+historical contexts. Physical realism, general new-matchup queries, and
+batted-ball/runner resolution remain separate extensions.
+
+## Sprint 2.1: repeated-pitch trained-model simulation
+
+Both existing frozen models now run repeatedly from an observed historical
+matchup context. Direct feature-history queries match the frozen schemas;
+training-only conditional donors supply coherent joint measurements and raw
+descriptions after each sampled result. Each replicate updates only its own PA
+state. No dummy labeled rows, future measurements, or model retraining are used
+to connect the production loop.
+
+The initial diagnostic completed **3,000/3,000 PAs across 150 contexts**.
+Unresolved balls in play were **67.93% simulated versus 68.00% observed**, with
+mean physical PA lengths **3.88 versus 4.03**. This is reused September data
+with broad uncertainty, not a fresh end-to-end validation or a guarantee of
+matchup accuracy. Sparse donor combinations can still fail explicitly.
+
+The independent research audit found measured unsigned miss distance but no
+verified pitch-level timing error or signed alignment. Small August
+miss-distance gains have uncertainty intervals crossing zero; experimental
+models remain separate and are not used in the core loop.
+
+```bash
+python -m mlb_at_bat.cli simulate-pa --input data/processed/game_logs_2026/pitch_events.parquet --game-pk GAME_ID --at-bat-number PA_NUMBER --pitch-number 1 --n 100 --seed 42 --output data/models/new_simulation_run
+python -m mlb_at_bat.cli simulation-report --report data/models/new_simulation_run/summary.json
+```
+
+Use real observed identifiers for the uppercase placeholders. Intermediate
+counts require sufficient recorded preceding history. The local dashboard's
+**Private trained PA simulation** mode runs models only after its explicit
+button is pressed and displays the private trace. Report-only diagnostics show
+tracking coverage, experimental comparisons and aggregate simulation results
+without loading weights.
+
+[Sprint 2.1 results and limits](reports/sprint-21.md) ·
+[Run and validation instructions](docs/trained-simulation.md) ·
+[Feature-history semantics](docs/feature-history.md) ·
+[Conditional detail policy](docs/conditional-generation.md)
 
 ## Sprint 2: pitch results and simulation infrastructure
 

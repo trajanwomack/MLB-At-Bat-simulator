@@ -146,12 +146,14 @@ targets and keys from complete observed event history using the saved taxonomy,
 smoothing and window settings. Supplying only an isolated pitch or a short
 date slice loses its earlier history and changes the inputs. The builder is a
 historical training/evaluation transformer; prediction accepts already prepared
-feature rows. An online history-state service is a later step.
+feature rows. Sprint 2.1's historical-context provider constructs these inputs
+directly and updates replicate-local history; general matchup queries and live
+ingestion remain later extensions. See [the provider contract](feature-history.md).
 
 Sequence measurements in real logs are available after previous pitches. A
-closed-loop simulated PA will need a pitch-result/measurement generator to
-supply those values and update the state. This classifier alone does not yet
-simulate a complete PA. An individual pitch probability or 100 sampled pitches
+repeated-pitch loop now has an explicit training-only empirical joint-details
+generator in Sprint 2.1. This classifier alone does not simulate a complete
+PA. An individual pitch probability or 100 sampled pitches
 also does not establish a batter-versus-pitcher PA outcome probability.
 
 ## Artifacts and reproducibility

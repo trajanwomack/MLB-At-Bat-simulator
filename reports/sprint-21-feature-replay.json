@@ -1,0 +1,20 @@
+{
+  "categorical_mismatches": 0,
+  "dates": [
+    "2026-03-25",
+    "2026-06-01",
+    "2026-09-01"
+  ],
+  "failures": [],
+  "feature_max_errors_by_model": {
+    "result": 0.0,
+    "selection": 0.0
+  },
+  "numeric_max_error": 0.0,
+  "queries_skipped": 0,
+  "rows": 360,
+  "seconds": 79.23219021600016,
+  "source_sha256": "a6930a710cfddc373db25394bb76bd3cc923f6267d2dbfd111efd38ac535d5df",
+  "training_period_queries_are_replay_only": true,
+  "verification_kind": "historical_feature_parity_not_predictive_scoring"
+}

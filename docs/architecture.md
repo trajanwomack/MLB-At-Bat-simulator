@@ -18,13 +18,12 @@ flowchart TD
     F2 --> P2[Model 2 probabilities]
     M2 --> P2
     P2 --> Outcome[Seeded physical-result sampling]
-    Outcome --> Rules[Count and terminal-PA rule engine]
+    Generator --> Rules[Count and terminal-PA rule engine]
     Rules --> Updated[Updated replicate-local state]
     Updated --> Gate{Required next inputs available?}
     Gate -->|yes| F1
     Gate -->|no| Stop[Explicit dependency error]
-    Generator[Future realistic characteristics generator] -.-> Updated
-    Description[Explicit raw-description subtype resolver] -.-> Updated
+    Outcome --> Generator[Training-only conditional joint details and source subtype]
     Rules --> Terminal[Walk / strikeout / HBP / unresolved ball in play]
     Terminal -.-> Resolver[Future batted-ball and runner/out resolver]
     M1 --> Aggregate[Safe aggregate reports]
@@ -41,13 +40,15 @@ dependencies, samples with reproducible generators, and advances baseball
 counts. Mock providers validate orchestration without accessing trained weights.
 It does not establish trained-model closed-loop predictive quality.
 
-The historical feature builders require complete observed history. An online
-history/query feature service is a future component. Sprint 1 and optional
-Sprint 2 sequencing inputs include previous measurements; simulated physical
-pitches must receive those from a compatible characteristics generator before
-they can supply the next forecast. Sprint 1 also uses the previous raw Statcast
-description, which cannot be reconstructed uniquely from every merged Model 2
-outcome. A compatible subtype resolver is required for that history field.
+The historical feature builders require complete observed history. Sprint 2.1
+adds a direct feature-history provider bound to an observed context, with cached
+prior-date statistics and replicate-local sequence updates. It creates no fake
+labeled queries. General counterfactual matchup queries and live ingestion are
+separate future capabilities. Previous measurements and raw Statcast subtypes
+are generated jointly from one compatible training observation after the coarse
+result, for use by the following prediction. They do not enter current Model 2
+inputs. The empirical joint path is operational but not a validated physics
+generator, and zero-support native/result cells fail explicitly.
 First-pitch structural missingness and
 automatic-event missingness are distinct from missing simulated measurements.
 

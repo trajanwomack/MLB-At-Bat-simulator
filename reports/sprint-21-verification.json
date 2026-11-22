@@ -1,0 +1,52 @@
+{
+  "actual_private_dashboard_simulation_passed": true,
+  "actual_private_smoke": {
+    "actual_trained_cli_completed": 3,
+    "intermediate_and_automatic_prefix_runs": [
+      {
+        "attempts": 5,
+        "completed": 5,
+        "seed_reproduced_exact_trace": true,
+        "starting_count": [
+          1,
+          1
+        ]
+      },
+      {
+        "attempts": 5,
+        "completed": 5,
+        "seed_reproduced_exact_trace": true,
+        "starting_count": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "all_weights_donors_examples_and_traces_private": true,
+  "feature_replay_summary": "sprint-21-feature-replay.json",
+  "frozen_models": {
+    "pitch_result_catboost_2026_v1": {
+      "original_training_feature_source_preserved": true,
+      "original_weight_sha256_preserved": true
+    },
+    "pitch_selection_catboost": {
+      "original_training_feature_source_preserved": true,
+      "original_weight_sha256_preserved": true
+    }
+  },
+  "native_prediction_parity_summary": "sprint-21-inference-performance.json",
+  "old_model_reports_unchanged": true,
+  "original_table_files_verified": [
+    "data_dictionary.csv",
+    "pa_exclusions.parquet",
+    "pitch_events.parquet",
+    "plate_appearances.parquet",
+    "quality_report.json",
+    "rejected_rows.parquet"
+  ],
+  "performance_restart": "Same fixed contexts, seeds, models and generator policy; incomplete first run retained privately; restarted only to remove redundant inference conversions.",
+  "population_diagnostic_summary": "sprint-21-simulation-validation.json",
+  "production_models_retrained": false,
+  "test_suite": "319 passed in 25.57s"
+}

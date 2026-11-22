@@ -152,12 +152,12 @@ produce strike three. Automatic count events do not increment physical-pitch
 workload. Resolving batted balls, forced runner movement and uncaught-third-strike
 batter/runner consequences belongs to later game-resolution components.
 
-The real-model loop is not yet a complete PA simulator. It needs a compatible
-pre-pitch historical feature snapshot and a future characteristics generator
-for realistic simulated velocity/location/movement wherever required by the
-selected schemas. Missing physical measurements cause readiness errors rather
-than silent missing-value substitution. The mock harness proves orchestration
-and rule behavior, not trained-model closed-loop performance.
+Sprint 2.1 connects the frozen models to direct historical feature snapshots
+and an empirical joint-details generator for repeated-pitch execution. This
+does not establish physical realism or fresh end-to-end predictive quality.
+Unsupported details still raise explicit errors; batted-ball and game resolution
+remain separate. See [trained simulation](trained-simulation.md). The mock
+harness proves orchestration and rules independently of the actual trained runs.
 
 ## Artifact policy and validation
 

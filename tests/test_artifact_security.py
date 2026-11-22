@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import subprocess
 
 import pytest
@@ -56,3 +57,14 @@ def test_private_output_rejects_internal_public_symlink(tmp_path):
     (tmp_path / 'data').symlink_to(tmp_path / 'reports', target_is_directory=True)
     with pytest.raises(ValueError):
         require_private_model_directory('data/models/new', tmp_path)
+
+
+def test_per_event_trace_is_private_even_if_renamed_or_index_differs(tmp_path):
+    subprocess.run(['git', 'init', '-q', str(tmp_path)], check=True)
+    trace = tmp_path / 'innocent.json'
+    trace.write_text(json.dumps([{'replicate': 0, 'step': 1, 'pre_balls': 0, 'pitch_result': 'ball'}]))
+    assert artifact_violation(trace, trace.name)
+    subprocess.run(['git', 'add', trace.name], cwd=tmp_path, check=True)
+    trace.write_text('{"attempts": 100, "completed": 99}')
+    assert check_tracked_artifacts(tmp_path, staged_only=True)
+    assert artifact_violation(tmp_path / 'trace.json', 'trace.json')

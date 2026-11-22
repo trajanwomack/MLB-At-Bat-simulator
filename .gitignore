@@ -21,3 +21,8 @@ dist/
 *.npz
 *predictions.parquet
 *predictions.csv
+trace.json
+*_trace.json
+*_traces.json
+context_results.json
+catboost_info/

@@ -12,6 +12,37 @@ from .model_reports import (PROJECT_ROOT, inspect_private_models, load_model_rep
 
 
 def register_model_commands(commands):
+    validate = commands.add_parser('validate-pa-simulation', help='Reused historical diagnostics with private full traces')
+    validate.add_argument('--input', type=Path, required=True)
+    validate.add_argument('--pa-input', type=Path, required=True)
+    validate.add_argument('--output', type=Path, required=True)
+    validate.add_argument('--contexts', type=int, default=150)
+    validate.add_argument('--replicates', type=int, default=20)
+    validate.add_argument('--seed', type=int, default=20261121)
+    validate.add_argument('--max-events', type=int, default=100)
+    validate.add_argument('--report-output', type=Path)
+    validate.set_defaults(model_handler=_validate_simulation)
+    tracking = commands.add_parser('audit-swing-tracking', help='Audit measured timing/miss fields and aggregate profile limitations')
+    tracking.add_argument('--input', type=Path, required=True)
+    tracking.add_argument('--profiles', type=Path, nargs='*', default=[])
+    tracking.add_argument('--output', type=Path, required=True, help='New safe aggregate JSON audit')
+    tracking.set_defaults(model_handler=_audit_swing_tracking)
+    simulate = commands.add_parser('simulate-pa', help='Run private trained-model repeated-pitch PAs')
+    simulate.add_argument('--input', type=Path, required=True, help='Complete observed pitch_events.parquet')
+    simulate.add_argument('--game-pk', type=int, required=True)
+    simulate.add_argument('--at-bat-number', type=int, required=True)
+    simulate.add_argument('--pitch-number', type=int, default=1)
+    simulate.add_argument('--n', type=int, default=100)
+    simulate.add_argument('--seed', type=int, default=42)
+    simulate.add_argument('--max-events', type=int, default=100)
+    simulate.add_argument('--min-support', type=int, default=20)
+    simulate.add_argument('--selection-model', type=Path, default=Path('data/models/pitch_selection_catboost'))
+    simulate.add_argument('--result-model', type=Path, default=Path('data/models/pitch_result_catboost_2026_v1'))
+    simulate.add_argument('--output', type=Path, required=True, help='New private run directory under data/models/')
+    simulate.set_defaults(model_handler=_simulate_pa)
+    simulation_report = commands.add_parser('simulation-report', help='Read aggregate simulation summary without weights')
+    simulation_report.add_argument('--report', type=Path, required=True)
+    simulation_report.set_defaults(model_handler=_simulation_report)
     audit = commands.add_parser('audit-pitch-results', help='Audit outcome labels; never alter input tables')
     audit.add_argument('--input', type=Path, required=True)
     audit.add_argument('--output', type=Path, help='New aggregate audit JSON file')
@@ -47,6 +78,53 @@ def register_model_commands(commands):
     predict.add_argument('--features', type=Path, required=True, help='Private prepared feature Parquet, not raw game logs')
     predict.add_argument('--output', type=Path, help='Optional private probability CSV under data/models/')
     predict.set_defaults(model_handler=_predict)
+
+
+def _validate_simulation(args):
+    from .simulation_validation import run_simulation_validation
+    if args.report_output and args.report_output.exists():
+        raise ValueError('Preserve existing aggregate validation reports; choose a new path.')
+    summary = run_simulation_validation(args.input, args.pa_input, args.output,
+        n_contexts=args.contexts, replicates=args.replicates, seed=args.seed, max_events=args.max_events)
+    if args.report_output:
+        args.report_output.parent.mkdir(parents=True, exist_ok=True)
+        args.report_output.write_text(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False)+'\n')
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 0
+
+
+def _simulate_pa(args):
+    from .simulation_runner import TrainedSimulationWorkspace, save_simulation_batch
+    from .artifact_security import require_private_model_directory
+    output = require_private_model_directory(args.output)
+    if output.exists() and any(output.iterdir()):
+        raise ValueError('Simulation output must be new or empty; preserve existing runs.')
+    if args.n < 1 or args.max_events < 1 or args.min_support < 1:
+        raise ValueError('n, max-events and min-support must be positive')
+    print('Loading private trained models and complete observed history; no weights are downloaded.', flush=True)
+    workspace = TrainedSimulationWorkspace.from_paths(args.input,
+        selection_directory=args.selection_model, result_directory=args.result_model,
+        min_support=args.min_support)
+    print(f'Running {args.n} independent seeded PA replicates...', flush=True)
+    batch = workspace.simulate((args.game_pk, args.at_bat_number, args.pitch_number),
+                              n=args.n, seed=args.seed, max_events=args.max_events)
+    save_simulation_batch(batch, output)
+    print(json.dumps(batch.summary, indent=2, sort_keys=True))
+    print(f'Full pitch traces remain private in {output}', flush=True)
+    return 0
+
+
+def _audit_swing_tracking(args):
+    from .timing_audit import write_swing_tracking_audit
+    result = write_swing_tracking_audit(args.input, args.output, profile_paths=args.profiles)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+def _simulation_report(args):
+    from .simulation_runner import load_simulation_summary
+    print(json.dumps(load_simulation_summary(args.report), indent=2, sort_keys=True))
+    return 0
 
 
 def _audit(args):

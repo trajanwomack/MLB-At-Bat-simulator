@@ -1,13 +1,14 @@
 """Seeded two-model orchestration with explicit feature-dependency boundaries.
 
-The default trained-model path is not a complete closed-loop simulator: its
-previous-pitch measurements need a future characteristics generator. Mock
-providers can exercise the complete count engine without trained weights.
+Sprint 2.1 supplies an explicit empirical joint-details path for repeated-pitch
+execution. Native model history, subtype and pitch-type dependencies remain
+validated, and empirical draws do not establish physical realism. Mock
+providers exercise the count engine without trained weights.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 import json
 from pathlib import Path
 from types import MappingProxyType
@@ -59,6 +60,18 @@ class SourceDescriptionResolver(Protocol):
                 rng: np.random.Generator) -> str: ...
 
 
+class JointDetailsProvider(Protocol):
+    """Sample compatible measured details and raw subtype after coarse result.
+
+    Returned objects expose characteristics and source_description; dataclass
+    metadata is copied into the trace. Details never enter their own Model 2
+    prediction because generation happens after that result is sampled.
+    """
+
+    def generate_details(self, state: PAState, pitch_type: str, pitch_result: str,
+                         rng: np.random.Generator): ...
+
+
 @dataclass(frozen=True)
 class ExplicitPitchTypeResolver:
     """An explicitly supplied deterministic native-code policy, not a learned model."""
@@ -76,6 +89,15 @@ class ExplicitPitchTypeResolver:
 
 class FeatureDependencyError(ValueError):
     """Forecasting stopped because required historical measurements are absent."""
+
+
+class DetailGenerationError(FeatureDependencyError):
+    """A sampled proposal exists, but a complete compatible trace cannot be built."""
+
+    def __init__(self, message, proposal, cause_type):
+        super().__init__(message)
+        self.proposal = proposal
+        self.cause_type = cause_type
 
 
 class SimulationLimitError(RuntimeError):
@@ -119,6 +141,32 @@ class PreparedModelAdapter:
         return cls.from_model(PitchResultModel.load(directory, project_root=project_root))
 
     def predict_proba(self, features: pd.DataFrame) -> pd.DataFrame:
+        from .pitch_model import PitchSelectionModel, align_class_probabilities
+        from .pitch_result_model import PitchResultModel
+
+        # HistoricalFeatureProvider already returns the frozen serving schema.
+        # Avoid repeating every per-column conversion for these prepared rows;
+        # arbitrary callers still pass through the original model's validation.
+        if type(self.model) in (PitchSelectionModel, PitchResultModel) and isinstance(features, pd.DataFrame):
+            manifest = self.model.manifest
+            columns = list(manifest['feature_columns'])
+            categorical = set(manifest['categorical_columns'])
+            schema_matches = (list(features.columns) == columns
+                              and len(set(columns)) == len(columns)
+                              and not categorical - set(columns))
+            if schema_matches:
+                numeric_names = [name for name in columns if name not in categorical]
+                category_names = [name for name in columns if name in categorical]
+                numeric_ready = all(features[name].dtype == np.dtype('float32') for name in numeric_names)
+                categories_ready = (all(features[name].dtype == np.dtype('object') for name in category_names)
+                                    and all(isinstance(value, str)
+                                            for value in features[category_names].to_numpy().flat))
+                if numeric_ready and categories_ready and not np.isinf(features[numeric_names].to_numpy()).any():
+                    if features.empty:
+                        return pd.DataFrame(index=features.index, columns=manifest['classes'], dtype=float)
+                    probabilities = align_class_probabilities(
+                        self.model.model.predict_proba(features), self.model.model.classes_, manifest['classes'])
+                    return pd.DataFrame(probabilities, index=features.index, columns=manifest['classes'])
         return self.model.predict_proba(features)
 
 
@@ -176,6 +224,7 @@ class SampledPitch:
     pitch_type_probabilities: tuple[tuple[str, float], ...]
     result_probabilities: tuple[tuple[str, float], ...]
     next_step_ready: bool
+    generated_details: tuple[tuple[str, object], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -193,8 +242,12 @@ class TwoModelSimulator:
     characteristics_generator: PitchCharacteristicsGenerator | None = None
     pitch_type_resolver: PitchTypeResolver | None = None
     source_description_resolver: SourceDescriptionResolver | None = None
+    joint_details_provider: JointDetailsProvider | None = None
 
     def __post_init__(self):
+        if self.joint_details_provider is not None and (
+                self.characteristics_generator is not None or self.source_description_resolver is not None):
+            raise ValueError('Joint post-result generation cannot be mixed with separate detail generators')
         _classes(self.selection_model.classes)
         outcomes = _classes(self.result_model.classes)
         if set(outcomes) - set(PHYSICAL_RESULTS):
@@ -271,6 +324,31 @@ class TwoModelSimulator:
         result_probs = checked_distribution(self.result_model.predict_proba(result_features), result_classes)
         outcome = str(rng.choice(result_classes, p=result_probs))
         description = None
+        details_metadata = ()
+        if self.joint_details_provider is not None:
+            try:
+                details = self.joint_details_provider.generate_details(state, pitch_type, outcome, rng)
+            except (ValueError, RuntimeError) as exc:
+                proposal = {'proposed_pitch_type': pitch_type, 'proposed_result': outcome,
+                    'selected_pitch_class': selected_class,
+                    'proposed_terminal': (outcome in {'in_play', 'hit_by_pitch'}
+                        or (outcome == 'ball' and state.balls == 3)
+                        or (outcome in {'called_strike', 'swinging_strike', 'foul_tip', 'foul_bunt'} and state.strikes == 2)),
+                    'pitch_type_probabilities': dict(zip(pitch_classes, map(float, pitch_probs))),
+                    'result_probabilities': dict(zip(result_classes, map(float, result_probs)))}
+                raise DetailGenerationError(f'Compatible details unavailable: {exc}', proposal,
+                                            type(exc).__name__) from exc
+            characteristics = getattr(details, 'characteristics', None)
+            description = getattr(details, 'source_description', None)
+            if not isinstance(characteristics, PitchCharacteristics):
+                raise ValueError('Joint details must contain complete PitchCharacteristics')
+            from .pitch_result_labels import DESCRIPTION_TO_RESULT
+            if (not isinstance(description, str)
+                    or DESCRIPTION_TO_RESULT.get(description.strip().lower()) != outcome):
+                raise ValueError('Joint details source description must match the sampled result')
+            if is_dataclass(details):
+                details_metadata = tuple((item.name, getattr(details, item.name)) for item in fields(details)
+                                         if item.name not in {'characteristics', 'source_description'})
         if self.source_description_resolver is not None:
             description = self.source_description_resolver.resolve(state, pitch_type, outcome, rng)
             from .pitch_result_labels import DESCRIPTION_TO_RESULT
@@ -282,7 +360,8 @@ class TwoModelSimulator:
         return SampledPitch(next_state, pitch_type, selected_class, outcome,
                             tuple(zip(pitch_classes, map(float, pitch_probs))),
                             tuple(zip(result_classes, map(float, result_probs))),
-                            not next_state.terminal and not self.missing_dependencies(next_state))
+                            not next_state.terminal and not self.missing_dependencies(next_state),
+                            details_metadata)
 
     def run_plate_appearance(self, state: PAState, *, seed: int = 42,
                              max_events: int = 100) -> SimulationRun:

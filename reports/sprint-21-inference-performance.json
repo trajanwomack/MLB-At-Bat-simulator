@@ -1,0 +1,16 @@
+{
+  "result": {
+    "adapter_predict_ms": 5.212904600011825,
+    "parity_rows": 25,
+    "probability_max_abs_error": 0.0,
+    "provider_frame_ms": 0.9859892800159287,
+    "wrapper_predict_ms": 19.176139400005923
+  },
+  "selection": {
+    "adapter_predict_ms": 3.4240072800093913,
+    "parity_rows": 25,
+    "probability_max_abs_error": 0.0,
+    "provider_frame_ms": 1.3206956000067294,
+    "wrapper_predict_ms": 18.678492399994866
+  }
+}

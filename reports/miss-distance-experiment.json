@@ -1,0 +1,410 @@
+{
+  "alignment_ablation": "Not run: attack/intercept geometry is not measured signed bat-ball miss alignment.",
+  "chronology": "March\u2013July fit; August development evaluation only; September excluded before feature construction. Game824912 excluded from all histories/targets.",
+  "cohort": "Target follows an ordinary measured whiff in the same PA with unchanged pitcher/batter; finite positive miss distance. All variants share exactly these rows.",
+  "definition_source": "https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance",
+  "elapsed_seconds": 114.843,
+  "experiment_version": "previous-miss-distance-v1",
+  "hypotheses": {
+    "A_timing_changes_repeated_pitch": "Not testable: pitch-level swing timing unavailable.",
+    "B_measured_miss_distance": "Tested as lagged unsigned distance; no measured signed alignment available.",
+    "C_timing_incremental_value": "Not testable: pitch-level swing timing unavailable."
+  },
+  "limitations": [
+    "August is development data, not an untouched final test.",
+    "No early/late timing or signed miss alignment was measured; no timing-severity proxy is inferred.",
+    "Previous-whiff tracked cohort does not represent all pitches.",
+    "Experimental variants are not production replacements or integrated into simulation.",
+    "A coherent miss-distance generator would be required before using these features in simulated histories."
+  ],
+  "models": {
+    "pitch_result": {
+      "august_rows": 8193,
+      "classes": [
+        "ball",
+        "called_strike",
+        "swinging_strike",
+        "foul",
+        "foul_bunt",
+        "foul_tip",
+        "in_play",
+        "hit_by_pitch"
+      ],
+      "target_pooling": "None: fixed production taxonomy; every class has experimental training support.",
+      "training_class_support": {
+        "ball": 13051,
+        "called_strike": 2565,
+        "foul": 6401,
+        "foul_bunt": 25,
+        "foul_tip": 435,
+        "hit_by_pitch": 105,
+        "in_play": 5544,
+        "swinging_strike": 5033
+      },
+      "training_rows": 33159,
+      "variants": {
+        "distance_interactions": {
+          "accuracy": 0.3985109239594776,
+          "calibration_bins": 15,
+          "class_counts": {
+            "ball": 3213,
+            "called_strike": 594,
+            "foul": 1681,
+            "foul_bunt": 9,
+            "foul_tip": 112,
+            "hit_by_pitch": 18,
+            "in_play": 1328,
+            "swinging_strike": 1238
+          },
+          "classwise_ece": {
+            "ball": 0.006312822754420881,
+            "called_strike": 0.0072566508895355545,
+            "foul": 0.0055004008511680014,
+            "foul_bunt": 0.00019882864943112743,
+            "foul_tip": 0.0004215026442680927,
+            "hit_by_pitch": 0.0009833427595898037,
+            "in_play": 0.006575599078381015,
+            "swinging_strike": 0.009632891152970151
+          },
+          "feature_count": 85,
+          "fit_and_evaluation_seconds": 7.875,
+          "macro_classwise_ece": 0.004610254847470578,
+          "multiclass_brier": 0.7349559215279855,
+          "multiclass_log_loss": 1.5008077582286787,
+          "n_rows": 8193,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              -0.0009502963857452328,
+              0.0022787805412796524
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": 0.000629773961007416,
+            "resamples": 500
+          },
+          "top_label_ece": 0.008966022517799517,
+          "trees": 100
+        },
+        "existing": {
+          "accuracy": 0.3977785914805322,
+          "calibration_bins": 15,
+          "class_counts": {
+            "ball": 3213,
+            "called_strike": 594,
+            "foul": 1681,
+            "foul_bunt": 9,
+            "foul_tip": 112,
+            "hit_by_pitch": 18,
+            "in_play": 1328,
+            "swinging_strike": 1238
+          },
+          "classwise_ece": {
+            "ball": 0.007938017601041023,
+            "called_strike": 0.008208544121011137,
+            "foul": 0.0049770055269294875,
+            "foul_bunt": 0.00018173085838275795,
+            "foul_tip": 0.0003010664863605239,
+            "hit_by_pitch": 0.0010354120830052436,
+            "in_play": 0.005000356846664788,
+            "swinging_strike": 0.00952298821008206
+          },
+          "feature_count": 78,
+          "fit_and_evaluation_seconds": 8.45,
+          "macro_classwise_ece": 0.004645640216684627,
+          "multiclass_brier": 0.7351945943704601,
+          "multiclass_log_loss": 1.501437532189686,
+          "n_rows": 8193,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": 0.0,
+            "resamples": 500
+          },
+          "top_label_ece": 0.009881166250619737,
+          "trees": 100
+        },
+        "miss_distance": {
+          "accuracy": 0.39692420358842917,
+          "calibration_bins": 15,
+          "class_counts": {
+            "ball": 3213,
+            "called_strike": 594,
+            "foul": 1681,
+            "foul_bunt": 9,
+            "foul_tip": 112,
+            "hit_by_pitch": 18,
+            "in_play": 1328,
+            "swinging_strike": 1238
+          },
+          "classwise_ece": {
+            "ball": 0.009038254231805265,
+            "called_strike": 0.007723370969352218,
+            "foul": 0.004851832310125431,
+            "foul_bunt": 0.00010486747276685889,
+            "foul_tip": 0.0004579301879042222,
+            "hit_by_pitch": 0.0010705011628150346,
+            "in_play": 0.0052835464909767975,
+            "swinging_strike": 0.0083780996776138
+          },
+          "feature_count": 79,
+          "fit_and_evaluation_seconds": 8.802,
+          "macro_classwise_ece": 0.004613550312919953,
+          "multiclass_brier": 0.7353319508645318,
+          "multiclass_log_loss": 1.5008455502948859,
+          "n_rows": 8193,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              -0.0010181762045798999,
+              0.0023316843405405334
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": 0.0005919818947999649,
+            "resamples": 500
+          },
+          "top_label_ece": 0.007867217406160042,
+          "trees": 99
+        }
+      }
+    },
+    "pitch_selection": {
+      "august_rows": 8195,
+      "classes": [
+        "CH",
+        "CU",
+        "EP",
+        "FA",
+        "FC",
+        "FF",
+        "FO",
+        "FS",
+        "KC",
+        "KN",
+        "OTHER",
+        "SI",
+        "SL",
+        "ST",
+        "SV"
+      ],
+      "target_pooling": "None: fixed production taxonomy; every class has experimental training support.",
+      "training_class_support": {
+        "CH": 4659,
+        "CU": 2026,
+        "EP": 12,
+        "FA": 7,
+        "FC": 1694,
+        "FF": 10732,
+        "FO": 53,
+        "FS": 1689,
+        "KC": 640,
+        "KN": 7,
+        "OTHER": 6,
+        "SI": 3113,
+        "SL": 5105,
+        "ST": 3267,
+        "SV": 153
+      },
+      "training_rows": 33163,
+      "variants": {
+        "distance_interactions": {
+          "accuracy": 0.49762050030506405,
+          "calibration_bins": 15,
+          "class_counts": {
+            "CH": 1178,
+            "CU": 467,
+            "EP": 2,
+            "FA": 3,
+            "FC": 459,
+            "FF": 2705,
+            "FO": 3,
+            "FS": 392,
+            "KC": 146,
+            "KN": 9,
+            "OTHER": 2,
+            "SI": 791,
+            "SL": 1180,
+            "ST": 815,
+            "SV": 43
+          },
+          "classwise_ece": {
+            "CH": 0.021791791838928487,
+            "CU": 0.010601859612964528,
+            "EP": 4.715088949683462e-05,
+            "FA": 0.00011699855046395582,
+            "FC": 0.014329193655280284,
+            "FF": 0.025913115791082623,
+            "FO": 0.00101424513002271,
+            "FS": 0.010392192170574195,
+            "KC": 0.0068263958341148534,
+            "KN": 0.0008309483486929369,
+            "OTHER": 1.2692062437769764e-05,
+            "SI": 0.00974749170753533,
+            "SL": 0.01465526365359106,
+            "ST": 0.013826731054462974,
+            "SV": 0.0024432488867051757
+          },
+          "feature_count": 81,
+          "fit_and_evaluation_seconds": 18.438,
+          "macro_classwise_ece": 0.008836621279090249,
+          "multiclass_brier": 0.6299149998657311,
+          "multiclass_log_loss": 1.2609730756006177,
+          "n_rows": 8195,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              -0.00450943431658133,
+              0.003884173172070895
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": -0.0002694666424324232,
+            "resamples": 500
+          },
+          "top_label_ece": 0.024489571480932615,
+          "trees": 100
+        },
+        "existing": {
+          "accuracy": 0.49347162904209885,
+          "calibration_bins": 15,
+          "class_counts": {
+            "CH": 1178,
+            "CU": 467,
+            "EP": 2,
+            "FA": 3,
+            "FC": 459,
+            "FF": 2705,
+            "FO": 3,
+            "FS": 392,
+            "KC": 146,
+            "KN": 9,
+            "OTHER": 2,
+            "SI": 791,
+            "SL": 1180,
+            "ST": 815,
+            "SV": 43
+          },
+          "classwise_ece": {
+            "CH": 0.019161985752918987,
+            "CU": 0.010887675533232952,
+            "EP": 0.00012814525064578638,
+            "FA": 9.193924116794491e-05,
+            "FC": 0.012577638233310819,
+            "FF": 0.020730659977296936,
+            "FO": 0.0011975508498924194,
+            "FS": 0.007766661022153204,
+            "KC": 0.005971301508283416,
+            "KN": 0.0008059904499479815,
+            "OTHER": 4.4288237705382904e-05,
+            "SI": 0.006822477740126035,
+            "SL": 0.016585368347727267,
+            "ST": 0.021015814605059333,
+            "SV": 0.002095948763215335
+          },
+          "feature_count": 74,
+          "fit_and_evaluation_seconds": 13.1,
+          "macro_classwise_ece": 0.008392229700845586,
+          "multiclass_brier": 0.6287622229531709,
+          "multiclass_log_loss": 1.2607036089581853,
+          "n_rows": 8195,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              0.0,
+              0.0
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": 0.0,
+            "resamples": 500
+          },
+          "top_label_ece": 0.0247311275049967,
+          "trees": 100
+        },
+        "miss_distance": {
+          "accuracy": 0.49640024405125077,
+          "calibration_bins": 15,
+          "class_counts": {
+            "CH": 1178,
+            "CU": 467,
+            "EP": 2,
+            "FA": 3,
+            "FC": 459,
+            "FF": 2705,
+            "FO": 3,
+            "FS": 392,
+            "KC": 146,
+            "KN": 9,
+            "OTHER": 2,
+            "SI": 791,
+            "SL": 1180,
+            "ST": 815,
+            "SV": 43
+          },
+          "classwise_ece": {
+            "CH": 0.02297930549615257,
+            "CU": 0.008416961760661854,
+            "EP": 0.00014262899344591158,
+            "FA": 8.937440439080413e-05,
+            "FC": 0.012436589708356963,
+            "FF": 0.0179539225933279,
+            "FO": 0.0010298930469074628,
+            "FS": 0.009848925749718242,
+            "KC": 0.005582926350353419,
+            "KN": 0.0008064599700367573,
+            "OTHER": 3.929390372182565e-05,
+            "SI": 0.012810690700449425,
+            "SL": 0.015972872250587297,
+            "ST": 0.011943049894710747,
+            "SV": 0.0024971345827508895
+          },
+          "feature_count": 75,
+          "fit_and_evaluation_seconds": 12.769,
+          "macro_classwise_ece": 0.008170001960371471,
+          "multiclass_brier": 0.627866919480461,
+          "multiclass_log_loss": 1.257175721405059,
+          "n_rows": 8195,
+          "paired_vs_existing": {
+            "game_cluster_bootstrap_95_interval": [
+              -7.284022770335537e-05,
+              0.00714494694755152
+            ],
+            "games": 415,
+            "interpretation": "Descriptive August development uncertainty; not causal proof or a fresh final test. Multiple variants examined.",
+            "mean_log_loss_improvement": 0.0035278875531264704,
+            "resamples": 500
+          },
+          "top_label_ece": 0.017478622577789024,
+          "trees": 100
+        }
+      }
+    }
+  },
+  "resource_benchmark": {
+    "august_rows": 1000,
+    "fit_seconds": 0.869,
+    "iterations": 20,
+    "note": "Resource estimate only; fixed settings unchanged. No September evaluation.",
+    "rough_six_fit_minutes": 2.88,
+    "train_rows": 5000
+  },
+  "settings": {
+    "border_count": 32,
+    "depth": 4,
+    "max_iterations": 100,
+    "one_hot_max_size": 32,
+    "seed": 42,
+    "threads": 2
+  },
+  "source_field": "miss_distance",
+  "source_module_sha256": "1f191f484029bf57d4b18d336c6fcb1550059c780639d3c9765e7ceeb52a2b1e",
+  "source_sha256": "a6930a710cfddc373db25394bb76bd3cc923f6267d2dbfd111efd38ac535d5df",
+  "units": "inches",
+  "versions": {
+    "catboost": "1.2.8",
+    "numpy": "2.5.4",
+    "pandas": "2.2.3",
+    "python": "3.12.14"
+  }
+}

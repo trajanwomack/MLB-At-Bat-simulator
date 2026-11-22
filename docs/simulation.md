@@ -28,11 +28,11 @@ private loaders require paths inside ignored `data/models/`, reject symlinked
 model/manifest files and require the native `model.cbm` filename. No loader
 downloads or retrains a model. Missing artifacts cause an error.
 
-The feature provider remains a deliberately explicit extension point. Building
-an unlabeled query from a live/simulated state and maintaining the complete
-online historical feature state are subsequent work. The historical feature
-builders are not interchangeable with this online service: supplying a fake
-labeled pitch to obtain a feature row would be an unsupported shortcut.
+Sprint 2.1 implements the feature-provider contract for observed historical
+starting contexts in [feature_history.py](../src/mlb_at_bat/feature_history.py).
+It builds unlabeled query features directly, freezes observed statistics, and
+updates only replicate-local history. General new matchup/date queries and live
+ingestion remain extensions. Supplying fake labeled rows remains unsupported.
 
 ## One event
 
@@ -100,7 +100,9 @@ descriptions. A sampled coarse result cannot reconstruct the subtype. Native
 adapter readiness therefore requires an observed `source_description` or an
 explicit `SourceDescriptionResolver` before the following forecast. The engine
 validates that supplied subtypes agree with their coarse result. A realistic
-subtype generator remains future work; no default subtype is silently chosen.
+subtype generation now has an explicit training-only empirical joint path in
+Sprint 2.1; no default subtype is silently chosen. This path draws the complete
+measurement vector and raw subtype together after sampling the coarse result.
 
 Sprint 1's `OTHER` class pools raw `CS` in this training snapshot, while Model 2
 uses native pitch codes. Sampling `OTHER` without a resolver raises

@@ -86,8 +86,11 @@ class PitchRecord:
     result: PitchResult
     characteristics: PitchCharacteristics | None = None
     source_description: str | None = None
+    pitcher_id: int | None = None
 
     def __post_init__(self):
+        if self.pitcher_id is not None:
+            _integer('pitcher_id', self.pitcher_id, 1)
         object.__setattr__(self, "result", PitchResult(self.result))
         if self.result in AUTOMATIC_RESULTS:
             if self.pitch_type is not None or self.characteristics is not None:
@@ -156,7 +159,8 @@ class PAState:
             raise ValueError("history must contain PitchRecord values")
         if len(history) > self.event_depth:
             raise ValueError("event_depth cannot be smaller than retained history")
-        if sum(item.result not in AUTOMATIC_RESULTS for item in history) > self.physical_pitches_today:
+        if sum(item.result not in AUTOMATIC_RESULTS and item.pitcher_id in (None, self.pitcher_id)
+               for item in history) > self.physical_pitches_today:
             raise ValueError("Physical workload cannot be smaller than retained physical history")
         object.__setattr__(self, "history", history)
         object.__setattr__(self, "historical_snapshot", _freeze(self.historical_snapshot))
@@ -205,7 +209,7 @@ def advance_state(
     """
     if state.terminal:
         raise ValueError("Cannot advance a terminal plate appearance")
-    record = PitchRecord(pitch_type, PitchResult(result), characteristics, source_description)
+    record = PitchRecord(pitch_type, PitchResult(result), characteristics, source_description, state.pitcher_id)
     balls, strikes, terminal = state.balls, state.strikes, None
     if record.result in {PitchResult.BALL, PitchResult.AUTOMATIC_BALL}:
         balls += 1

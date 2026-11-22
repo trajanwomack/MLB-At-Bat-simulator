@@ -1,0 +1,1297 @@
+{
+  "alignment_candidate_fields_present": [],
+  "alignment_status": "unavailable_in_current_pitch_source",
+  "created_at_utc": "2026-11-21T23:20:22.449012+00:00",
+  "external_acquisition": {
+    "method": "Inspect the official Statcast Search CSV export and CSV documentation for supported event fields; obtain a documented event-level export if available. Aggregate leaderboard timing percentages cannot replace pitch measurements. Availability of a public event-level timing export has not been established.",
+    "needed": "A documented official pitch-level timing and signed miss-alignment export with game_pk/at_bat_number/pitch_number, units, coverage and date provenance.",
+    "new_pitch_data_downloaded": false,
+    "official_reference_url": "https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance?type=batter&season[]=2026&split[]=api_pitch_type_group09"
+  },
+  "hypotheses": {
+    "A_mistiming_changes_pitch_repetition": {
+      "reason": "No verified pitch-level timing error or early/on-time/late classification; scalar miss distance is not a timing measurement.",
+      "status": "not_testable_with_verified_current_fields"
+    },
+    "B_miss_distance_alignment_improves_next_result": {
+      "reason": "Measured scalar distance is available for a lagged ordinary-whiff experiment; signed over/under and horizontal ball-to-bat alignment are unavailable.",
+      "status": "scalar_distance_component_testable"
+    },
+    "C_timing_adds_value_beyond_previous_pitch": {
+      "reason": "No verified timing measurement. Bat speed, attack direction and intercept position cannot establish early/late timing.",
+      "status": "not_testable_with_verified_current_fields"
+    }
+  },
+  "measurements": {
+    "attack_angle": {
+      "classification": "measured_bat_geometry_not_miss_alignment",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126480,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7415,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119634,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72736,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3853,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 330119,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76589,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Vertical direction of sweet-spot movement relative to the ground; not signed ball-to-bat miss alignment.",
+      "finite": 331815,
+      "maximum": 88.46604517058778,
+      "median": 9.474504640692649,
+      "minimum": -89.60988539115621,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331815,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/csv-docs",
+      "units": "degrees"
+    },
+    "attack_direction": {
+      "classification": "measured_bat_geometry_not_miss_alignment",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126480,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7415,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119634,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72736,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3853,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 330119,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76589,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Horizontal direction of sweet-spot movement relative to center field; not early/late timing or ball-to-bat horizontal alignment.",
+      "finite": 331815,
+      "maximum": 179.970924083924,
+      "median": -0.29905753498655,
+      "minimum": -179.87180486440678,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331815,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/csv-docs",
+      "units": "degrees"
+    },
+    "bat_speed": {
+      "classification": "measured_bat_geometry_not_timing",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126480,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7415,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119634,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72736,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3853,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 330119,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76589,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Speed at the bat sweet spot; not an early/late timing error.",
+      "finite": 331815,
+      "maximum": 88.0,
+      "median": 71.5,
+      "minimum": 0.3,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331815,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/leaderboard/bat-tracking",
+      "units": "mph"
+    },
+    "intercept_ball_minus_batter_pos_x_inches": {
+      "classification": "intercept_position_not_miss_alignment",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126412,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7412,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119576,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72460,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3806,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 329667,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76266,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Horizontal separation between the bat/ball intercept point and the batter center of mass; not bat-to-ball miss distance.",
+      "finite": 331363,
+      "maximum": 77.72686351990589,
+      "median": 36.61042962018759,
+      "minimum": 4.082574905073201,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331363,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/csv-docs",
+      "units": "inches"
+    },
+    "intercept_ball_minus_batter_pos_y_inches": {
+      "classification": "intercept_position_not_timing",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126412,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7412,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119576,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72460,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3806,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 329667,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76266,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Mound-to-plate separation between the intercept point and batter center of mass; not early/late timing error.",
+      "finite": 331363,
+      "maximum": 71.99983364391441,
+      "median": 29.617344946721705,
+      "minimum": -11.979566261297936,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331363,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/csv-docs",
+      "units": "inches"
+    },
+    "miss_distance": {
+      "classification": "measured_scalar_miss_distance",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 0,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 0,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 0,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 17,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 0,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 1,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 0,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72713,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3852,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 76582,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76565,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Closest-approach separation between the ball and the barrel half of the bat; bunt attempts are excluded by the official metric definition.",
+      "finite": 76583,
+      "maximum": 54.166788528,
+      "median": 1.550403528,
+      "minimum": 0.1,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 76583,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance?type=batter&season[]=2026&split[]=api_pitch_type_group09",
+      "units": "inches"
+    },
+    "swing_length": {
+      "classification": "measured_bat_geometry_not_timing",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126480,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1445,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7415,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119634,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72736,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3853,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1696,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 330119,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76589,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Total tracked travel of the bat head in three-dimensional space.",
+      "finite": 331815,
+      "maximum": 14.1,
+      "median": 7.3,
+      "minimum": 0.3,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331815,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/leaderboard/bat-tracking",
+      "units": "feet"
+    },
+    "swing_path_tilt": {
+      "classification": "measured_bat_geometry_not_timing",
+      "coverage_by_description": {
+        "automatic_ball": {
+          "finite": 0,
+          "rows": 2217
+        },
+        "automatic_strike": {
+          "finite": 0,
+          "rows": 92
+        },
+        "ball": {
+          "finite": 0,
+          "rows": 240992
+        },
+        "blocked_ball": {
+          "finite": 0,
+          "rows": 14894
+        },
+        "bunt_foul_tip": {
+          "finite": 26,
+          "rows": 28
+        },
+        "called_strike": {
+          "finite": 0,
+          "rows": 115698
+        },
+        "foul": {
+          "finite": 126480,
+          "rows": 129126
+        },
+        "foul_bunt": {
+          "finite": 1441,
+          "rows": 1551
+        },
+        "foul_tip": {
+          "finite": 7415,
+          "rows": 7514
+        },
+        "hit_by_pitch": {
+          "finite": 0,
+          "rows": 2119
+        },
+        "hit_into_play": {
+          "finite": 119632,
+          "rows": 124620
+        },
+        "missed_bunt": {
+          "finite": 225,
+          "rows": 256
+        },
+        "pitchout": {
+          "finite": 0,
+          "rows": 39
+        },
+        "swinging_pitchout": {
+          "finite": 1,
+          "rows": 1
+        },
+        "swinging_strike": {
+          "finite": 72736,
+          "rows": 73737
+        },
+        "swinging_strike_blocked": {
+          "finite": 3853,
+          "rows": 3908
+        }
+      },
+      "coverage_by_event_group": {
+        "automatic_events": {
+          "finite": 0,
+          "rows": 2309
+        },
+        "bunt_attempts": {
+          "finite": 1692,
+          "rows": 1835
+        },
+        "non_bunt_swings": {
+          "finite": 330117,
+          "rows": 338906
+        },
+        "ordinary_whiffs": {
+          "finite": 76589,
+          "rows": 77645
+        },
+        "takes": {
+          "finite": 0,
+          "rows": 373742
+        },
+        "unclassified_events": {
+          "finite": 0,
+          "rows": 0
+        }
+      },
+      "definition": "Swing-plane tilt relative to the ground in the 40 milliseconds before contact; the 40-ms window is not a swing-timing error.",
+      "finite": 331809,
+      "maximum": 89.98558727730753,
+      "median": 32.34797152406438,
+      "minimum": 0.4288376402327744,
+      "nonfinite_or_nonnumeric_nonmissing": 0,
+      "nonmissing": 331809,
+      "present": true,
+      "source": "https://baseballsavant.mlb.com/csv-docs",
+      "units": "degrees"
+    }
+  },
+  "miss_distance_experiment": {
+    "nonordinary_description_measurements": {
+      "foul_tip": 17,
+      "missed_bunt": 1
+    },
+    "nonpositive_finite_miss_values": 0,
+    "ordinary_whiff_rows": 77645,
+    "policy": "Primary experiment uses only lagged positive finite miss distance after ordinary non-bunt whiffs; unusual foul-tip/bunt measurements are audited, not silently treated as comparable misses.",
+    "primary_ordinary_whiff_rows": 76565,
+    "status": "measured_scalar_distance_available"
+  },
+  "official_metric_definitions": {
+    "centered_reference": "Official leaderboard defines centered as within +/-4 inches horizontally.",
+    "leaderboard_grain": "Player/team/league, season and optional split aggregates, not a pitch-event table.",
+    "leaderboard_url": "https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance?type=batter&season[]=2026&split[]=api_pitch_type_group09",
+    "lined_up_reference": "Official leaderboard defines lined-up as within +/-2 inches vertically.",
+    "miss_distance_units": "inches",
+    "on_time_reference": "Official leaderboard defines on-time as within +/-7 ms of perfect timing; this event-level quantity is not in the current source."
+  },
+  "official_sources": [
+    {
+      "bytes": 112703,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-21T23:14:52.464216+00:00",
+      "scope": "Official metric definitions and aggregate leaderboard reference; no pitch-level timing acquisition.",
+      "sha256": "da2c0bea06a96fc5c75b9a0cf6f9d8aa4ddbb3f992650bc3667b702f586c5b6e",
+      "url": "https://baseballsavant.mlb.com/csv-docs"
+    },
+    {
+      "bytes": 491673,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-21T23:15:30.153564+00:00",
+      "scope": "Official metric definitions and aggregate leaderboard reference; no pitch-level timing acquisition.",
+      "sha256": "9d0bb0416eaf35eb665ae97b031183a685a18d9ea28325bac07ba56b3d4747be",
+      "url": "https://baseballsavant.mlb.com/leaderboard/bat-tracking"
+    },
+    {
+      "bytes": 1791833,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-21T23:15:53.305236+00:00",
+      "scope": "Official metric definitions and aggregate leaderboard reference; no pitch-level timing acquisition.",
+      "sha256": "adce4f7fb41d47acd708cbb54dcd54718d47991e321bce6fe157e98221c3bfe1",
+      "url": "https://baseballsavant.mlb.com/leaderboard/bat-tracking/swing-timing-miss-distance?type=batter&season[]=2026&split[]=api_pitch_type_group09"
+    }
+  ],
+  "period_coverage": {
+    "reused_september": {
+      "ordinary_whiffs": 11634,
+      "ordinary_whiffs_with_valid_miss_distance": 11514,
+      "source_rows": 106356
+    },
+    "train": {
+      "ordinary_whiffs": 52918,
+      "ordinary_whiffs_with_valid_miss_distance": 52152,
+      "source_rows": 487063
+    },
+    "validation": {
+      "ordinary_whiffs": 13093,
+      "ordinary_whiffs_with_valid_miss_distance": 12899,
+      "source_rows": 123373
+    }
+  },
+  "pitch_join_keys": [
+    "game_pk",
+    "at_bat_number",
+    "pitch_number"
+  ],
+  "pitch_join_keys_available": true,
+  "prior_event_coverage": {
+    "available": true,
+    "same_pa_recorded_successors_after_measured_ordinary_whiff": 48730,
+    "semantics": "Exactly preceding recorded event within the same PA; this count is not the final model-eligible shared experiment cohort."
+  },
+  "profile_exports": [
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "avg_swing_speed",
+        "fast_swing_rate",
+        "blasts_contact",
+        "blasts_swing",
+        "squared_up_contact",
+        "squared_up_swing",
+        "avg_swing_length",
+        "swords",
+        "attack_angle",
+        "attack_direction",
+        "ideal_angle_rate",
+        "vertical_swing_path"
+      ],
+      "filename": "bat_tracking.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "n_outs_above_average",
+        "n_fieldout_5stars",
+        "n_opp_5stars",
+        "n_5star_percent",
+        "n_fieldout_4stars",
+        "n_opp_4stars",
+        "n_4star_percent",
+        "n_fieldout_3stars",
+        "n_opp_3stars",
+        "n_3star_percent",
+        "n_fieldout_2stars",
+        "n_opp_2stars",
+        "n_2star_percent",
+        "n_fieldout_1stars",
+        "n_opp_1stars",
+        "n_1star_percent"
+      ],
+      "filename": "catch_probability.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "pop_2b_sba_count",
+        "pop_2b_sba",
+        "pop_2b_sb",
+        "pop_2b_cs",
+        "pop_3b_sba_count",
+        "pop_3b_sba",
+        "pop_3b_sb",
+        "pop_3b_cs",
+        "exchange_2b_3b_sba",
+        "maxeff_arm_2b_3b_sba"
+      ],
+      "filename": "catcher_poptime.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "exit_velocity_avg",
+        "launch_angle_avg",
+        "sweet_spot_percent",
+        "barrel",
+        "barrel_batted_rate",
+        "solidcontact_percent",
+        "flareburner_percent",
+        "poorlyunder_percent",
+        "poorlytopped_percent",
+        "poorlyweak_percent",
+        "hard_hit_percent",
+        "avg_best_speed",
+        "avg_hyper_speed"
+      ],
+      "filename": "contact.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "rel_league_reaction_distance",
+        "rel_league_burst_distance",
+        "rel_league_routing_distance",
+        "rel_league_bootup_distance",
+        "f_bootup_distance"
+      ],
+      "filename": "jump.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "z_swing_percent",
+        "z_swing_miss_percent",
+        "oz_swing_percent",
+        "oz_swing_miss_percent",
+        "oz_contact_percent",
+        "out_zone_swing_miss",
+        "out_zone_swing",
+        "out_zone_percent",
+        "out_zone",
+        "meatball_swing_percent",
+        "meatball_percent",
+        "pitch_count_offspeed",
+        "pitch_count_fastball",
+        "pitch_count_breaking",
+        "pitch_count",
+        "iz_contact_percent",
+        "in_zone_swing_miss",
+        "in_zone_swing",
+        "in_zone_percent",
+        "in_zone",
+        "edge_percent",
+        "edge",
+        "whiff_percent",
+        "swing_percent",
+        "pull_percent",
+        "straightaway_percent",
+        "opposite_percent",
+        "batted_ball",
+        "f_strike_percent",
+        "groundballs_percent",
+        "groundballs",
+        "flyballs_percent",
+        "flyballs",
+        "linedrives_percent",
+        "linedrives",
+        "popups_percent",
+        "popups"
+      ],
+      "filename": "location.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "n_bolts",
+        "hp_to_1b"
+      ],
+      "filename": "running.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "player_age",
+        "ab",
+        "pa",
+        "hit",
+        "single",
+        "double",
+        "triple",
+        "home_run",
+        "strikeout",
+        "walk",
+        "k_percent",
+        "bb_percent",
+        "batting_avg",
+        "slg_percent",
+        "on_base_percent",
+        "on_base_plus_slg",
+        "isolated_power",
+        "babip",
+        "b_rbi",
+        "b_lob",
+        "b_total_bases",
+        "r_total_caught_stealing",
+        "r_total_stolen_base",
+        "b_ab_scoring",
+        "b_ball",
+        "b_called_strike",
+        "b_catcher_interf",
+        "b_foul",
+        "b_foul_tip",
+        "b_game",
+        "b_gnd_into_dp",
+        "b_gnd_into_tp",
+        "b_gnd_rule_double",
+        "b_hit_by_pitch",
+        "b_hit_ground",
+        "b_hit_fly",
+        "b_hit_into_play",
+        "b_hit_line_drive",
+        "b_hit_popup",
+        "b_out_fly",
+        "b_out_ground",
+        "b_out_line_drive",
+        "b_out_popup",
+        "b_intent_ball",
+        "b_intent_walk",
+        "b_interference",
+        "b_pinch_hit",
+        "b_pinch_run",
+        "b_pitchout",
+        "b_played_dh",
+        "b_sac_bunt",
+        "b_sac_fly",
+        "b_swinging_strike",
+        "r_caught_stealing_2b",
+        "r_caught_stealing_3b",
+        "r_caught_stealing_home",
+        "r_defensive_indiff",
+        "r_interference",
+        "r_pickoff_1b",
+        "r_pickoff_2b",
+        "r_pickoff_3b",
+        "r_run",
+        "r_stolen_base_2b",
+        "r_stolen_base_3b",
+        "r_stolen_base_home",
+        "b_total_ball",
+        "b_total_sacrifices",
+        "b_total_strike",
+        "b_total_swinging_strike",
+        "b_total_pitches",
+        "r_stolen_base_pct",
+        "r_total_pickoff",
+        "b_reached_on_error",
+        "b_walkoff",
+        "b_reached_on_int"
+      ],
+      "filename": "standard.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    },
+    {
+      "columns": [
+        "last_name, first_name",
+        "player_id",
+        "year",
+        "xba",
+        "xslg",
+        "woba",
+        "xwoba",
+        "xobp",
+        "xiso",
+        "wobacon",
+        "xwobacon",
+        "bacon",
+        "xbacon",
+        "xbadiff",
+        "xslgdiff",
+        "wobadiff"
+      ],
+      "filename": "statcast.csv",
+      "grain": "player-season aggregate",
+      "pitch_event_key_present": false,
+      "player_season_duplicates": 0,
+      "player_season_key_present": true,
+      "reason": "A season profile has no unique game/PA/pitch join and can leak future season information into historical rows.",
+      "rows": 630,
+      "usable_as_previous_pitch_measurement": false
+    }
+  ],
+  "research_protocol": {
+    "core_loop_depends_on_tracking": false,
+    "experiment_splits": "March-July training; August development comparison only. September is a reused diagnostic benchmark, never a fresh combined-model test.",
+    "frozen_models_changed": false,
+    "no_early_late_inference_from_outcome": true,
+    "no_observed_future_measurements_in_simulated_history": true,
+    "no_timing_error_from_distance_divided_by_velocity": true,
+    "simulation_dependency": "Any future timing/miss feature requires its own coherent generation mechanism before simulated use."
+  },
+  "schema_version": 1,
+  "source": {
+    "bytes": 113557349,
+    "filename": "pitch_events.parquet",
+    "sha256": "a6930a710cfddc373db25394bb76bd3cc923f6267d2dbfd111efd38ac535d5df"
+  },
+  "source_columns": 130,
+  "source_description_counts": {
+    "automatic_ball": 2217,
+    "automatic_strike": 92,
+    "ball": 240992,
+    "blocked_ball": 14894,
+    "bunt_foul_tip": 28,
+    "called_strike": 115698,
+    "foul": 129126,
+    "foul_bunt": 1551,
+    "foul_tip": 7514,
+    "hit_by_pitch": 2119,
+    "hit_into_play": 124620,
+    "missed_bunt": 256,
+    "pitchout": 39,
+    "swinging_pitchout": 1,
+    "swinging_strike": 73737,
+    "swinging_strike_blocked": 3908
+  },
+  "source_rows": 716792,
+  "timing_candidate_fields_present": [],
+  "timing_status": "unavailable_in_current_pitch_source"
+}
