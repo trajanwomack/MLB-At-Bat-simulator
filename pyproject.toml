@@ -12,7 +12,8 @@ dependencies = ["pandas==2.2.3", "pyarrow==21.0.0"]
 [project.optional-dependencies]
 dev = ["pytest==8.4.2"]
 model = ["catboost==1.2.8", "scikit-learn==1.7.2", "scipy==1.16.3"]
-dashboard = ["streamlit==1.67.0"]
+dashboard = ["streamlit==1.67.0", "plotly==7.1.0"]
+reports = ["matplotlib==3.11.2"]
 
 [project.scripts]
 mlb-data = "mlb_at_bat.cli:main"

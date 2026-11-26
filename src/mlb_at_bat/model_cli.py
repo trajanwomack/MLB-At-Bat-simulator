@@ -12,6 +12,23 @@ from .model_reports import (PROJECT_ROOT, inspect_private_models, load_model_rep
 
 
 def register_model_commands(commands):
+    expanded = commands.add_parser('validate-expanded', help='Sprint 2.2 frozen-model validation with private resumable checkpoints')
+    expanded.add_argument('--input', type=Path, required=True)
+    expanded.add_argument('--pa-input', type=Path, required=True)
+    expanded.add_argument('--output', type=Path, required=True)
+    expanded.add_argument('--contexts', type=int, default=3000)
+    expanded.add_argument('--replicates', type=int, default=10)
+    expanded.add_argument('--seed', type=int, default=20261126)
+    expanded.add_argument('--workers', type=int, default=3)
+    expanded.add_argument('--batch-size', type=int, default=50)
+    expanded.add_argument('--max-events', type=int, default=100)
+    expanded.add_argument('--limit', type=int)
+    expanded.add_argument('--resume', action='store_true')
+    expanded.set_defaults(model_handler=_validate_expanded)
+    export = commands.add_parser('export-validation', help='Export completed Sprint 2.2 safe aggregates and figures')
+    export.add_argument('--run', type=Path, required=True)
+    export.add_argument('--output', type=Path, required=True)
+    export.set_defaults(model_handler=_export_validation)
     validate = commands.add_parser('validate-pa-simulation', help='Reused historical diagnostics with private full traces')
     validate.add_argument('--input', type=Path, required=True)
     validate.add_argument('--pa-input', type=Path, required=True)
@@ -234,4 +251,22 @@ def _predict(args):
     probabilities = predict_private_examples(args.model_kind, args.model_dir, args.features, args.output)
     print(f'Actual model predictions for {len(probabilities):,} prepared historical rows:')
     print(probabilities.head(10).to_string(index=False))
+    return 0
+
+
+def _validate_expanded(args):
+    from .expanded_validation import run_expanded_validation
+    result = run_expanded_validation(args.input, args.pa_input, args.output,
+        n_contexts=args.contexts, replicates=args.replicates, seed=args.seed,
+        workers=args.workers, batch_size=args.batch_size, max_events=args.max_events,
+        limit=args.limit, resume=args.resume)
+    print(json.dumps({key: result[key] for key in ['complete', 'completed_contexts', 'target', 'selected_population', 'runtime'] if key in result}, indent=2))
+    return 0
+
+
+def _export_validation(args):
+    from .validation_reporting import export_validation, render_figures
+    summary = export_validation(args.run, args.output)
+    render_figures(summary, args.output)
+    print(f'Aggregate validation exported to {args.output}; weights and detailed traces stay private.')
     return 0

@@ -63,3 +63,28 @@ private ignored `data/models/`. Only approved aggregate metrics, reliability
 bins, counts, feature importances, code and tests enter Git. No weights are
 published or fetched automatically. The pre-commit artifact guard inspects
 staged index content, including disguised binary signatures and archives.
+
+## Expanded validation and local visualization
+
+```mermaid
+flowchart LR
+  Logs[Immutable season tables] --> Cohort[Fixed September 0–0 PA sample]
+  Cohort --> Checkpoints[Bounded workers and private checkpoints]
+  Checkpoints --> Frozen[Frozen two-model PA engine]
+  Logs --> Real[Observed-history feature queries]
+  Real --> Score[Model 1 and actual-pitch Model 2 scoring]
+  Frozen --> Audit[Length, counts, failures and donor diagnostics]
+  Score --> Audit
+  Audit --> Reports[Approved aggregates and clustered uncertainty]
+  Catalog[Observed matchup catalog] --> UI[Local pitcher / hitter selectors]
+  UI --> Frozen
+  Frozen --> Trace[Private per-pitch trace]
+  Trace --> Display[Separate schematic display coordinates]
+  Display --> Scene[Rotatable 3D batter and numbered pitch markers]
+```
+
+Display coordinates have no edge back into features, state or model inputs.
+The dashboard distinguishes sampled PA-ending probabilities from measured
+historical accuracy. Arbitrary counterfactual matchups and hit/out resolution
+remain outside the supported historical-query interface. Expanded validation
+preserves the original policies and uses September as a reused diagnostic.

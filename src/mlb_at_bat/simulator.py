@@ -115,6 +115,7 @@ class PreparedModelAdapter:
     required_previous_measurements: frozenset[str] = frozenset()
     grouped_pitch_types: tuple[tuple[str, tuple[str, ...]], ...] = ()
     requires_previous_description: bool = False
+    inference_threads: int = -1
 
     @classmethod
     def from_model(cls, model) -> "PreparedModelAdapter":
@@ -165,7 +166,7 @@ class PreparedModelAdapter:
                     if features.empty:
                         return pd.DataFrame(index=features.index, columns=manifest['classes'], dtype=float)
                     probabilities = align_class_probabilities(
-                        self.model.model.predict_proba(features), self.model.model.classes_, manifest['classes'])
+                        self.model.model.predict_proba(features, thread_count=self.inference_threads), self.model.model.classes_, manifest['classes'])
                     return pd.DataFrame(probabilities, index=features.index, columns=manifest['classes'])
         return self.model.predict_proba(features)
 

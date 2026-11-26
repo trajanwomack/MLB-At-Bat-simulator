@@ -92,6 +92,110 @@ def _trained_simulation_panel():
                        'No hit/out resolution, runner advancement or scoring is performed. This trace stays in the local secure session.')
 
 
+
+@st.cache_data(show_spinner='Reading local matchup catalog...')
+def _matchup_catalog(pa_path, mtime):
+    from mlb_at_bat.pitch_visualization import matchup_catalog
+    return matchup_catalog(pd.read_parquet(pa_path))
+
+
+def _player_labels(kind):
+    path = PROJECT_ROOT / f'datasets/2026/views/{kind}.csv'
+    if not path.exists():
+        return {}
+    names = pd.read_csv(path, usecols=['player_id', 'player_name'])
+    return {int(row.player_id): str(row.player_name) for row in names.itertuples()}
+
+
+def _matchup_explorer():
+    from mlb_at_bat.pitch_visualization import DISPLAY_NOTICE, display_pitches, pitch_scene
+    st.subheader('Pitcher versus hitter · pitch-by-pitch explorer')
+    st.write('Choose a supported historical matchup and starting context, then sample the frozen models. '
+             'Selecting players does not measure accuracy; accuracy requires comparison with observed outcomes over many pitches.')
+    source = PROJECT_ROOT / 'data/processed/game_logs_2026/pitch_events.parquet'
+    pa_path = PROJECT_ROOT / 'data/processed/game_logs_2026/plate_appearances.parquet'
+    if not pa_path.is_file() or not source.is_file():
+        st.info('Install the season game tables locally to browse matchups. Private models are also required to simulate; no predictions are fabricated.')
+        return
+    catalog = _matchup_catalog(str(pa_path), pa_path.stat().st_mtime_ns)
+    if catalog.empty:
+        st.info('No supported September matchup contexts are available.')
+        return
+    pitchers, hitters = _player_labels('pitchers'), _player_labels('hitters')
+    def label(identity, names):
+        return f'{names.get(int(identity), "Player")} · {int(identity)}'
+    left, right = st.columns(2)
+    with left:
+        pitcher = st.selectbox('Pitcher', sorted(catalog.pitcher.astype(int).unique()), format_func=lambda x: label(x, pitchers))
+    matches = catalog.loc[catalog.pitcher.eq(pitcher)]
+    with right:
+        batter = st.selectbox('Hitter', sorted(matches.batter.astype(int).unique()), format_func=lambda x: label(x, hitters))
+    matches = matches.loc[matches.batter.eq(batter)].reset_index(drop=True)
+    index = st.selectbox('Historical starting context', list(range(len(matches))),
+        format_func=lambda i: f"{str(matches.iloc[i].game_date)[:10]} · game {int(matches.iloc[i].game_pk)} · PA {int(matches.iloc[i].at_bat_number)}")
+    row = matches.iloc[index]
+    st.caption('Only observed pitcher–hitter pairs are offered. This interface does not construct unsupported hypothetical matchups. '
+               'September is reused diagnostic data. Complete physical-pitch eligibility is checked again at execution.')
+    st.write(f"Count 0–0 · inning {int(row.inning)} ({row.inning_topbot}) · outs {int(row.outs_when_up)} · "
+             f"throwing/batting hand {row.p_throws}/{row.stand}")
+    st.write('Occupied bases:', ', '.join(str(i) for i in (1,2,3) if pd.notna(row[f'on_{i}b']) and row[f'on_{i}b'] != 0) or 'none',
+             ' · pitching team score lead:', int(row.fld_score-row.bat_score))
+    st.caption('Date, workload, rest, count, sequence and prior player histories are derived from this recorded context. '
+               'No current-pitch location input is needed or permitted for these predictions.')
+    n = st.number_input('PA simulations', min_value=1, max_value=250, value=20, step=1)
+    seed = st.number_input('Random seed', min_value=0, value=42, step=1)
+    signature = (int(row.game_pk), int(row.at_bat_number), int(row.starting_pitch_number), int(n), int(seed), source.stat().st_mtime_ns)
+    if st.button('Simulate selected matchup', type='primary'):
+        try:
+            workspace = _simulation_workspace(str(source), str(PROJECT_ROOT/'data/models/pitch_selection_catboost'),
+                str(PROJECT_ROOT/'data/models/pitch_result_catboost_2026_v1'), source.stat().st_mtime_ns, 20)
+            # Primary explorer starts at the actual 0–0 context; never invent a prefix.
+            provider, state = workspace.store.from_observed_query(signature[:3])
+            observed = workspace.store._games[int(row.game_pk)]
+            observed = observed.loc[observed.at_bat_number.eq(int(row.at_bat_number))]
+            from mlb_at_bat.pitch_result_labels import engineer_pitch_result_labels
+            if not engineer_pitch_result_labels(observed).result_eligible.all():
+                raise ValueError('This recorded PA has exceptional/excluded events. Choose another historical context.')
+            batch = workspace.simulate(signature[:3], n=int(n), seed=int(seed))
+            st.session_state['matchup_run'] = (signature, batch)
+        except (ValueError, OSError, RuntimeError, ImportError) as exc:
+            st.error(str(exc))
+    saved = st.session_state.get('matchup_run')
+    if not saved or saved[0] != signature:
+        st.info('Run the selected matchup to view actual model samples. Changing settings clears the displayed result.')
+        return
+    batch = saved[1]
+    st.write(f"Completed {batch.summary['completed_replicates']} / {int(n)} attempts")
+    st.bar_chart(pd.DataFrame.from_dict(batch.summary['terminal_event_probabilities'], orient='index', columns=['probability / all attempts']))
+    st.caption('These are sampled PA-ending probabilities, not measured matchup accuracy. Ball in play has no predicted hit/out result; failures remain missing mass.')
+    replicate = st.selectbox('Inspect simulated PA', list(range(int(n))), format_func=lambda r: f'PA {r+1}')
+    trace = batch.traces.loc[batch.traces.replicate.eq(replicate)]
+    displayed = display_pitches(trace, seed=int(seed)+replicate, batter_hand=str(row.stand))
+    st.info(DISPLAY_NOTICE)
+    if displayed.empty:
+        st.warning('This attempt failed before an applied pitch; no pitch location is invented.')
+    else:
+        maximum = int(displayed.pitch.max())
+        through = st.slider('Show pitches through number', 1, maximum, maximum) if maximum > 1 else 1
+        st.plotly_chart(pitch_scene(displayed, batter_hand=str(row.stand), through=through), width='stretch', key='matchup-scene')
+        st.caption('Drag to rotate; scroll to zoom. Pitch numbers show sequence order. Display coordinates never feed the models.')
+        st.dataframe(displayed.loc[displayed.pitch.le(through), ['pitch','pitch_type','result','pre_count','terminal']], hide_index=True, width='stretch')
+    last = trace.iloc[-1]
+    st.write('Attempt status:', str(last['status']), ' · ending:', str(last.get('terminal_event') or 'unresolved'))
+    if pd.notna(last.get('error')):
+        st.warning(str(last['error']))
+    with st.expander('Selected pitch probabilities and private trace'):
+        st.dataframe(trace, width='stretch')
+        st.caption('Model probabilities and donor measurements are separate from schematic display coordinates. This local session provides no trace export.')
+    report_path = PROJECT_ROOT / 'reports/sprint-22/validation.json'
+    if report_path.exists():
+        with st.expander('Expanded validation across historical matchups'):
+            report = json.loads(report_path.read_text())
+            st.write('Validation contexts:', report['selected_population']['pas'])
+            st.json(report['primary_paired_intervals'])
+            st.caption('Reused September diagnostic, not a fresh test or player-specific accuracy estimate.')
+
+
 def main():
     st.set_page_config(page_title='MLB Model Evaluation', layout='wide')
     st.title('MLB pitch model evaluation')
@@ -103,7 +207,10 @@ def main():
     options = {('Pitch Result' if 'result' in name else 'Pitch Selection') + f' · {name}': path
                for name, path in reports.items()}
     choice = st.sidebar.selectbox('Model report', list(options))
-    mode = st.sidebar.radio('Mode', ['Report only', 'Private historical predictions', 'Private trained PA simulation'])
+    mode = st.sidebar.radio('Mode', ['Report only', 'Matchup explorer', 'Private historical predictions', 'Private trained PA simulation'])
+    if mode == 'Matchup explorer':
+        _matchup_explorer()
+        return
     try:
         report = load_model_report(options[choice])
     except (ValueError, OSError) as exc:

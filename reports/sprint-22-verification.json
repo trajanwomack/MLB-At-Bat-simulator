@@ -1,0 +1,73 @@
+{
+  "actual_private_streamlit_check": {
+    "actual_private_models_used": true,
+    "completed": 2,
+    "errors": 0,
+    "plotly_scene_rendered": true,
+    "requested": 2,
+    "weights_or_traces_exported": false
+  },
+  "aggregate_exports_checked": true,
+  "baseline_preserved": true,
+  "batching_worker_count_trace_parity": {
+    "all_exactly_identical": true,
+    "compared_private_traces": 14
+  },
+  "benchmark": {
+    "contexts": 12,
+    "note": "All twelve contexts checkpointed; workers stopped during slow shutdown. Production reused the same fixed sample/seeds with two workers. Startup/shutdown dominate small benchmarks.",
+    "replicates": 10,
+    "workers": 3
+  },
+  "browser_visual_inspection": "Unverified: managed browser policy blocked standalone local-file preview. Streamlit AppTest exercised controls and actual models; 3D figure geometry is unit tested.",
+  "count_transition_mismatches": 0,
+  "frozen_training_features_generator_sources_unchanged": true,
+  "inference_probability_parity": {
+    "pitch_result_catboost_2026_v1": {
+      "identical": true,
+      "maximum_probability_difference": 0.0,
+      "rows": 64
+    },
+    "pitch_selection_catboost": {
+      "identical": true,
+      "maximum_probability_difference": 0.0,
+      "rows": 64
+    }
+  },
+  "model_retraining": false,
+  "observed_prefix_checks": {
+    "attempts": 2160,
+    "completed": 2160,
+    "contexts": 216
+  },
+  "original_artifact_checks": {
+    "pitch_result_catboost_2026_v1": {
+      "all_original_artifact_hashes_match": true,
+      "artifact_count": 34
+    },
+    "pitch_selection_catboost": {
+      "all_original_artifact_hashes_match": true,
+      "artifact_count": 27
+    },
+    "tables": {
+      "data_dictionary.csv": true,
+      "pa_exclusions.parquet": true,
+      "pitch_events.parquet": true,
+      "plate_appearances.parquet": true,
+      "quality_report.json": true,
+      "rejected_rows.parquet": true
+    }
+  },
+  "original_artifacts_unchanged": true,
+  "post_suite_report_checks": "5 passed in 3.81s",
+  "prior_reports_unchanged": true,
+  "production_attempts": 30000,
+  "production_completed": 29995,
+  "production_contexts": 3000,
+  "production_generation_failures": 5,
+  "production_run_exit_code": 0,
+  "production_shutdown": "Completed normally; all 3000 contexts and aggregate summary written.",
+  "test_suite": "339 passed in 27.34s",
+  "weights_or_private_traces_uploaded": false,
+  "workload_depth_mismatches": 0
+}

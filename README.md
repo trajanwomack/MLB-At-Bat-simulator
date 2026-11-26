@@ -516,3 +516,21 @@ applied to hitters. File rows without specialist measurements remain nullable;
 file coverage and actual measurements are separate flags. Signed OAA,
 expected-stat differences, angles, and jump metrics remain signed. The running
 export's home-to-first time and bolts are not relabeled as sprint speed.
+
+## Sprint 2.2: expanded validation and interactive matchups
+
+The frozen-model validation workflow expands to 3,000 distinct September PAs
+with ten simulations each, genuine-history model scoring, count transitions,
+PA-length hazards, donor-support audits and game-cluster uncertainty. Checkpoint
+and resume preserve keyed random streams. September remains reused diagnostic
+data. See [execution and interpretation](docs/validation-sprint-22.md).
+
+The optional Streamlit **Matchup explorer** lets you choose a pitcher, a supported
+historical hitter matchup and starting context, then inspect numbered pitches
+in a rotatable 3D batter/box scene. Display positions are schematic and never
+model inputs. See [installation and controls](docs/matchup-explorer.md).
+
+Read the [Sprint 2.2 findings and charts](reports/sprint-22.md) and
+[verification record](reports/sprint-22-verification.json). Aggregate exports
+under `reports/sprint-22/` run without private weights; actual matchup simulation
+requires the private modeling environment.
