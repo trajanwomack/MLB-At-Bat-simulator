@@ -1,0 +1,65 @@
+{
+  "actual_cli": {
+    "completed": 3,
+    "mode": "trained_models",
+    "query_kind": "constructed_matchup",
+    "requested": 3
+  },
+  "actual_streamlit": {
+    "actual_private_models_used": true,
+    "completed": 2,
+    "independent_selectors": true,
+    "plotly_scene_emitted": true,
+    "requested": 2,
+    "scenario_not_bound_to_game": true,
+    "stale_result_hidden": true,
+    "weights_or_traces_exported": false
+  },
+  "browser_visual_inspection": "Streamlit AppTest and Plotly geometry tests passed. No interactive browser visual inspection claimed.",
+  "diagnostic_restart": "Initial run retained privately after whole-season PA grouping was found wasteful. Completed run groups only selected target PAs while retaining full feature history; same sample, seeds, models, donor policy.",
+  "final_phase_guards": {
+    "evaluated_contexts": 200,
+    "sampled_game_phase_inconsistencies": 0,
+    "sampled_pa_phase_changes": 0
+  },
+  "frozen_training_features_labels_generator_state_engine_unchanged": true,
+  "implementation_source_hashes": {
+    "custom_dashboard.py": "0de2baa153d511675261c7d4bb9262977368db521bdbf0def640376ccc8f3b6a",
+    "custom_matchup.py": "3ec62b87607fa64c4a2c68dcaf72835b36a2b7d868400d0c12f79f5bbb08009a",
+    "feature_history.py": "54a338feaca8115e9a0ea4cccf5989e8b1de8467fb07a66b098f1eaab5681225",
+    "matchup_validation.py": "aec0be10a81a6174fc2e6b5026700c14f24d0c7b9c147ce386fdb6817ac82bb6",
+    "player_catalog.py": "50ce52d9f029dba7de890fde1097128693231cb9053d317f5efd8ffa4c7dbdb4",
+    "simulation_runner.py": "712f2b19a1fdc3e9815a9e6f40deee3783c6355b22d28377bfc60d7efc48043a"
+  },
+  "metadata": {
+    "limitation": "Current trait registry, not a point-in-time historical registry",
+    "source": "MLB Stats API /api/v1/people",
+    "unavailable_identity_records": 2,
+    "verified_identity_records": 1468
+  },
+  "original_model_artifacts": {
+    "pitch_result_catboost_2026_v1": {
+      "all_original_hashes_match": true,
+      "original_artifacts": 34
+    },
+    "pitch_selection_catboost": {
+      "all_original_hashes_match": true,
+      "original_artifacts": 27
+    }
+  },
+  "original_table_hashes_preserved": {
+    "data_dictionary.csv": true,
+    "pa_exclusions.parquet": true,
+    "pitch_events.parquet": true,
+    "plate_appearances.parquet": true,
+    "quality_report.json": true,
+    "rejected_rows.parquet": true
+  },
+  "prior_reports_unchanged": true,
+  "production_models_retrained": false,
+  "stricter_measurement_guard": {
+    "affected_evaluated_rows": 0
+  },
+  "test_suite": "385 passed in 21.47s",
+  "weights_full_predictions_prepared_inputs_and_traces_private": true
+}

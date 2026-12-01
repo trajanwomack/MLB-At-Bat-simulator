@@ -534,3 +534,23 @@ Read the [Sprint 2.2 findings and charts](reports/sprint-22.md) and
 [verification record](reports/sprint-22-verification.json). Aggregate exports
 under `reports/sprint-22/` run without private weights; actual matchup simulation
 requires the private modeling environment.
+
+## Sprint 2.3: independent pitcher–hitter scenarios
+
+**Custom matchup** in Streamlit selects supported pitcher and hitter identities
+independently, including pairs with no recorded meeting. Choose an explicit
+historical cutoff, inning, outs, bases and score. The initial policy is a fresh
+0–0 PA with zero current-game workload; advanced starts require genuine history.
+The frozen models and original per-model historical semantics are reused.
+
+See [setup, Python API, CLI commands and assumptions](docs/custom-matchups.md).
+The pitch-selection model uses batting side; the pitch-result model also uses
+hitter identity and pitch-type history. Initial same-side hitter changes need
+not alter pitch-selection probabilities. Sampled scenario outcomes are not
+measured matchup accuracy, and balls in play remain unresolved.
+
+Read the [Sprint 2.3 completion report](reports/sprint-23.md),
+[first-known-meeting diagnostics](reports/sprint-23-validation.json), and
+[verification record](reports/sprint-23-verification.json). The Custom matchup
+mode runs in the private modeling environment; Git pulls do not include weights,
+identity snapshots or complete game tables.

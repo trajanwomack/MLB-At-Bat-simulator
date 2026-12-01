@@ -88,3 +88,26 @@ The dashboard distinguishes sampled PA-ending probabilities from measured
 historical accuracy. Arbitrary counterfactual matchups and hit/out resolution
 remain outside the supported historical-query interface. Expanded validation
 preserves the original policies and uses September as a reused diagnostic.
+
+## Independent custom matchup queries
+
+```mermaid
+flowchart LR
+  Request[Typed player IDs, cutoff and situation] --> Init[Fresh appearance or verified game evidence]
+  Catalog[Verified identity and handedness catalog] --> Init
+  History[Immutable observed season history] --> M1[Original Model 1 snapshots]
+  History --> M2[Original Model 2 snapshots]
+  M1 --> Shared[Shared frozen feature formulas]
+  M2 --> Shared
+  Init --> Shared
+  Shared --> Select[Frozen pitch selection]
+  Select --> Result[Frozen pitch result]
+  Result --> Details[Unchanged conditional joint details]
+  Details --> State[PA state update]
+  State --> Shared
+```
+
+Recorded queries and constructed scenarios share formulas, not fabricated target
+rows. Player support is independent of prior head-to-head encounters. The
+selection model distinguishes batting side; the result model additionally uses
+hitter identity/history. See [custom-matchup policies](custom-matchups.md).

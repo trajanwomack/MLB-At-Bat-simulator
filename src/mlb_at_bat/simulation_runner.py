@@ -216,6 +216,34 @@ class TrainedSimulationWorkspace:
     def from_paths(cls, input, **kwargs):
         return cls.from_events(pd.read_parquet(input), **kwargs)
 
+    def matchup_service(self, catalog):
+        from .custom_matchup import MatchupHistoryService
+        if not hasattr(self, '_matchup_services'):
+            self._matchup_services = {}
+        if catalog.fingerprint not in self._matchup_services:
+            self._matchup_services[catalog.fingerprint] = MatchupHistoryService(self.store, catalog)
+        return self._matchup_services[catalog.fingerprint]
+
+    def simulate_matchup(self, request, catalog, *, game_history=None, n=100, seed=42, max_events=100):
+        """Construct an independent matchup; no observed target/game ID is needed."""
+        service = self.matchup_service(catalog)
+        features, state = service.prepare(request, game_history=game_history)
+        batch = simulate_context(self.selection, self.result, features,
+            _DatedDetails(self.details, features.query_date), state,
+            n=n, seed=seed, max_events=max_events, mode='trained_models')
+        batch.summary.update(query_kind='constructed_matchup', query_date=str(request.as_of),
+            evaluation_status='scenario_projection_not_measured_matchup_accuracy',
+            scenario=request.to_dict(), initial_batter_hand=state.batter_hand,
+            initial_pitcher_hand=state.pitcher_hand, historical_support=features.support,
+            query_provenance=features.provenance,
+            observed_game_evidence=({'prior_event_keys': game_history.prior_event_keys,
+                'pa_prefix_keys': game_history.pa_prefix_keys} if game_history is not None else None),
+            models={name: {'classes':len(adapter.classes),
+                'selected_feature_block':adapter.model.manifest['selected_feature_block'],
+                'model_sha256':adapter.model.manifest['model_sha256']}
+                for name,adapter in [('selection',self.selection),('result',self.result)]})
+        return batch
+
     def simulate(self, key, *, n=100, seed=42, max_events=100):
         features, state = self.store.from_observed_query(tuple(key))
         trained_before = max(pd.Timestamp(adapter.model.manifest['config']['train_end'])

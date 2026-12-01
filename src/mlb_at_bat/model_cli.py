@@ -12,6 +12,44 @@ from .model_reports import (PROJECT_ROOT, inspect_private_models, load_model_rep
 
 
 def register_model_commands(commands):
+    catalog = commands.add_parser('build-player-catalog', help='Explicitly fetch verified MLB identity/handedness metadata into private storage')
+    catalog.add_argument('--input', type=Path, required=True)
+    catalog.add_argument('--output', type=Path, required=True)
+    catalog.set_defaults(model_handler=_build_player_catalog)
+    custom = commands.add_parser('simulate-matchup', help='Independent supported pitcher/hitter scenario; no recorded matchup required')
+    custom.add_argument('--input', type=Path, required=True)
+    custom.add_argument('--catalog', type=Path, default=Path('data/models/player_catalog_2026_v1/catalog.json'))
+    custom.add_argument('--pitcher-id', type=int, required=True)
+    custom.add_argument('--batter-id', type=int, required=True)
+    custom.add_argument('--as-of', required=True)
+    custom.add_argument('--inning', type=int, default=1)
+    custom.add_argument('--inning-half', choices=['Top','Bot'], default='Top')
+    custom.add_argument('--outs', type=int, default=0)
+    custom.add_argument('--bases', choices=['empty','1','2','3','12','13','23','123'], default='empty')
+    custom.add_argument('--score-lead', type=int, default=0, help="Pitching team's score minus batting team's score")
+    custom.add_argument('--balls', type=int, default=0)
+    custom.add_argument('--strikes', type=int, default=0)
+    custom.add_argument('--workload', type=int, default=0)
+    custom.add_argument('--prior-encounters', type=int, default=0)
+    custom.add_argument('--batter-hand', choices=['L','R'])
+    custom.add_argument('--history', type=Path, help='Optional private JSON with complete genuine prior_event_keys/pa_prefix_keys')
+    custom.add_argument('--n', type=int, default=100)
+    custom.add_argument('--seed', type=int, default=42)
+    custom.add_argument('--max-events', type=int, default=100)
+    custom.add_argument('--selection-model', type=Path, default=Path('data/models/pitch_selection_catboost'))
+    custom.add_argument('--result-model', type=Path, default=Path('data/models/pitch_result_catboost_2026_v1'))
+    custom.add_argument('--output', type=Path, required=True)
+    custom.set_defaults(model_handler=_simulate_matchup)
+    meetings = commands.add_parser('validate-first-meetings', help='Bounded independent-query parity and first-known-meeting evaluation')
+    meetings.add_argument('--input', type=Path, required=True)
+    meetings.add_argument('--pa-input', type=Path, required=True)
+    meetings.add_argument('--catalog', type=Path, default=Path('data/models/player_catalog_2026_v1/catalog.json'))
+    meetings.add_argument('--output', type=Path, required=True)
+    meetings.add_argument('--contexts', type=int, default=200)
+    meetings.add_argument('--replicates', type=int, default=10)
+    meetings.add_argument('--seed', type=int, default=20261201)
+    meetings.add_argument('--report-output', type=Path)
+    meetings.set_defaults(model_handler=_validate_first_meetings)
     expanded = commands.add_parser('validate-expanded', help='Sprint 2.2 frozen-model validation with private resumable checkpoints')
     expanded.add_argument('--input', type=Path, required=True)
     expanded.add_argument('--pa-input', type=Path, required=True)
@@ -269,4 +307,55 @@ def _export_validation(args):
     summary = export_validation(args.run, args.output)
     render_figures(summary, args.output)
     print(f'Aggregate validation exported to {args.output}; weights and detailed traces stay private.')
+    return 0
+
+
+def _build_player_catalog(args):
+    from .player_catalog import build_player_catalog
+    frame = pd.read_parquet(args.input, columns=['pitcher','batter'])
+    identities = set(map(int,frame.pitcher)) | set(map(int,frame.batter))
+    result = build_player_catalog(identities,args.output)
+    print(json.dumps({key:result[key] for key in ['requested_players','available_players','unavailable_players','source','fetched_at']},indent=2))
+    return 0
+
+
+def _simulate_matchup(args):
+    from .artifact_security import require_private_model_directory
+    from .custom_matchup import MatchupRequest, ObservedGameHistory
+    from .player_catalog import PlayerCatalog
+    from .simulation_runner import TrainedSimulationWorkspace, save_simulation_batch, _json_value
+    output = require_private_model_directory(args.output)
+    if output.exists() and any(output.iterdir()):
+        raise ValueError('Preserve existing simulation runs; choose a new private output')
+    if args.n < 1 or args.max_events < 1:
+        raise ValueError('n and max-events must be positive')
+    request = MatchupRequest(args.pitcher_id,args.batter_id,args.as_of,
+        inning=args.inning,inning_half=args.inning_half,outs=args.outs,
+        occupied_bases=tuple(str(i) in args.bases for i in (1,2,3)),
+        pitcher_score_lead=args.score_lead,balls=args.balls,strikes=args.strikes,
+        physical_pitches_today=args.workload,prior_matchup_pa=args.prior_encounters,batter_hand=args.batter_hand)
+    history = None
+    if args.history:
+        path = private_artifact_path(args.history)
+        try:
+            history = ObservedGameHistory(**json.loads(path.read_text()))
+        except (TypeError,KeyError) as exc:
+            raise ValueError('History JSON requires only genuine prior_event_keys and pa_prefix_keys') from exc
+    if history is None and (request.balls or request.strikes or request.physical_pitches_today or request.prior_matchup_pa):
+        raise ValueError('Non-fresh starts require --history with complete genuine game/PA evidence')
+    catalog = PlayerCatalog.load(args.catalog)
+    print('Loading frozen models and prior-date history for the constructed scenario...',flush=True)
+    workspace = TrainedSimulationWorkspace.from_paths(args.input,
+        selection_directory=args.selection_model,result_directory=args.result_model)
+    batch = workspace.simulate_matchup(request,catalog,game_history=history,n=args.n,seed=args.seed,max_events=args.max_events)
+    save_simulation_batch(batch,output)
+    print(json.dumps(_json_value(batch.summary),indent=2,sort_keys=True,allow_nan=False))
+    return 0
+
+
+def _validate_first_meetings(args):
+    from .matchup_validation import run_matchup_validation
+    report = run_matchup_validation(args.input,args.pa_input,args.catalog,args.output,
+        contexts=args.contexts,replicates=args.replicates,seed=args.seed,report_output=args.report_output)
+    print(json.dumps({key:report[key] for key in ['parity','independent_pair_smoke','first_meeting_coverage','status_counts','elapsed_seconds']},indent=2))
     return 0

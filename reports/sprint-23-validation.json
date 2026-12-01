@@ -1,0 +1,5044 @@
+{
+  "elapsed_seconds": 654.480714456,
+  "failure_reasons": {},
+  "first_meeting_coverage": {
+    "ambiguous_first_date_pairs_all_dates": 1,
+    "distinct_evaluated_games": 150,
+    "eligible_september_pas": 27134,
+    "evaluated_contexts": 200,
+    "excluded_missing_prior_history_or_verified_identity": 302,
+    "first_known_meeting_pas": 12153,
+    "interpretation": "First meeting in available official-date records only; no lifetime head-to-head claim.",
+    "post_selection_exclusion_reasons": {},
+    "selected_contexts": 200,
+    "supported_candidate_pas": 11851
+  },
+  "first_meeting_scoring": {
+    "result": {
+      "accuracy": 0.358695652173913,
+      "calibration_bins": 15,
+      "class_counts": {
+        "ball": 287,
+        "called_strike": 137,
+        "foul": 172,
+        "foul_bunt": 1,
+        "foul_tip": 6,
+        "hit_by_pitch": 1,
+        "in_play": 133,
+        "swinging_strike": 91
+      },
+      "classwise_calibration": [
+        {
+          "absolute_gap": null,
+          "bin": 0,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.15405854713073328,
+          "bin": 2,
+          "class": "ball",
+          "count": 6,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.17927478620260004,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.011826015541859664,
+          "bin": 3,
+          "class": "ball",
+          "count": 70,
+          "lower": 0.2,
+          "mean_probability": 0.24039744411328823,
+          "observed_frequency": 0.22857142857142856,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.01889665789343442,
+          "bin": 4,
+          "class": "ball",
+          "count": 286,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30560994460672114,
+          "observed_frequency": 0.2867132867132867,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 7.760984120586123e-06,
+          "bin": 5,
+          "class": "ball",
+          "count": 307,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.36157127889943,
+          "observed_frequency": 0.36156351791530944,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.059810316095826266,
+          "bin": 6,
+          "class": "ball",
+          "count": 112,
+          "lower": 0.4,
+          "mean_probability": 0.4312611124756023,
+          "observed_frequency": 0.49107142857142855,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.013490647372891518,
+          "bin": 7,
+          "class": "ball",
+          "count": 42,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4896811235633677,
+          "observed_frequency": 0.47619047619047616,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.35635697238775793,
+          "bin": 8,
+          "class": "ball",
+          "count": 5,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5563569723877579,
+          "observed_frequency": 0.2,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "ball",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.012755253429951114,
+          "bin": 0,
+          "class": "called_strike",
+          "count": 261,
+          "lower": 0.0,
+          "mean_probability": 0.043406594426119695,
+          "observed_frequency": 0.03065134099616858,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.008079795860388234,
+          "bin": 1,
+          "class": "called_strike",
+          "count": 189,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09802688580747818,
+          "observed_frequency": 0.08994708994708994,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.031294304144655005,
+          "bin": 2,
+          "class": "called_strike",
+          "count": 108,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16315014029978944,
+          "observed_frequency": 0.19444444444444445,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.02115481997796892,
+          "bin": 3,
+          "class": "called_strike",
+          "count": 101,
+          "lower": 0.2,
+          "mean_probability": 0.2362709225962885,
+          "observed_frequency": 0.25742574257425743,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.12793689985199158,
+          "bin": 4,
+          "class": "called_strike",
+          "count": 98,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30063452871943697,
+          "observed_frequency": 0.42857142857142855,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.037700459356308835,
+          "bin": 5,
+          "class": "called_strike",
+          "count": 59,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.35973435766139356,
+          "observed_frequency": 0.3220338983050847,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.22286073876429702,
+          "bin": 6,
+          "class": "called_strike",
+          "count": 5,
+          "lower": 0.4,
+          "mean_probability": 0.42286073876429703,
+          "observed_frequency": 0.2,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.005923392951900253,
+          "bin": 7,
+          "class": "called_strike",
+          "count": 2,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.5059233929519003,
+          "observed_frequency": 0.5,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.5647663978415692,
+          "bin": 8,
+          "class": "called_strike",
+          "count": 3,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5647663978415692,
+          "observed_frequency": 0.0,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.3687015693898722,
+          "bin": 9,
+          "class": "called_strike",
+          "count": 2,
+          "lower": 0.6,
+          "mean_probability": 0.6312984306101278,
+          "observed_frequency": 1.0,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "called_strike",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "called_strike",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "called_strike",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "called_strike",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "called_strike",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.01061646157783995,
+          "bin": 0,
+          "class": "swinging_strike",
+          "count": 191,
+          "lower": 0.0,
+          "mean_probability": 0.04726567623752581,
+          "observed_frequency": 0.03664921465968586,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.015013851887210425,
+          "bin": 1,
+          "class": "swinging_strike",
+          "count": 328,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.10083980664937495,
+          "observed_frequency": 0.11585365853658537,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.01870750197798346,
+          "bin": 2,
+          "class": "swinging_strike",
+          "count": 250,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16270750197798345,
+          "observed_frequency": 0.144,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.05689376234060889,
+          "bin": 3,
+          "class": "swinging_strike",
+          "count": 54,
+          "lower": 0.2,
+          "mean_probability": 0.22356042900727555,
+          "observed_frequency": 0.16666666666666666,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.09318934123608963,
+          "bin": 4,
+          "class": "swinging_strike",
+          "count": 5,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.29318934123608964,
+          "observed_frequency": 0.2,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "swinging_strike",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.05263140685112119,
+          "bin": 0,
+          "class": "foul",
+          "count": 16,
+          "lower": 0.0,
+          "mean_probability": 0.05263140685112119,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.009016786867793766,
+          "bin": 1,
+          "class": "foul",
+          "count": 148,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.11036813821914512,
+          "observed_frequency": 0.10135135135135136,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.0009955831792566316,
+          "bin": 2,
+          "class": "foul",
+          "count": 318,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16567108348741003,
+          "observed_frequency": 0.16666666666666666,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.053663893883988456,
+          "bin": 3,
+          "class": "foul",
+          "count": 224,
+          "lower": 0.2,
+          "mean_probability": 0.23205039183029724,
+          "observed_frequency": 0.2857142857142857,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.016493958194056413,
+          "bin": 4,
+          "class": "foul",
+          "count": 104,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.2911983494982513,
+          "observed_frequency": 0.3076923076923077,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.09405571023956999,
+          "bin": 5,
+          "class": "foul",
+          "count": 18,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.35038873420487443,
+          "observed_frequency": 0.4444444444444444,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "foul",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.00117004736334664,
+          "bin": 0,
+          "class": "foul_bunt",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 0.0023777768319456737,
+          "observed_frequency": 0.0012077294685990338,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "foul_bunt",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.004562315374719396,
+          "bin": 0,
+          "class": "foul_tip",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 0.011808692186313599,
+          "observed_frequency": 0.007246376811594203,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "foul_tip",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.05135540825798385,
+          "bin": 0,
+          "class": "in_play",
+          "count": 18,
+          "lower": 0.0,
+          "mean_probability": 0.05135540825798385,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.003896620361188846,
+          "bin": 1,
+          "class": "in_play",
+          "count": 218,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.10940120751715215,
+          "observed_frequency": 0.10550458715596331,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.022366075289563248,
+          "bin": 2,
+          "class": "in_play",
+          "count": 333,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.1635072164307044,
+          "observed_frequency": 0.14114114114114115,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.004856357834478492,
+          "bin": 3,
+          "class": "in_play",
+          "count": 193,
+          "lower": 0.2,
+          "mean_probability": 0.22830426392717953,
+          "observed_frequency": 0.23316062176165803,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.04726272559935116,
+          "bin": 4,
+          "class": "in_play",
+          "count": 54,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.2880034663400919,
+          "observed_frequency": 0.24074074074074073,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.06275012648896616,
+          "bin": 5,
+          "class": "in_play",
+          "count": 12,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.3539165401777005,
+          "observed_frequency": 0.4166666666666667,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "in_play",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.001632208757932275,
+          "bin": 0,
+          "class": "hit_by_pitch",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 0.0028399382265313087,
+          "observed_frequency": 0.0012077294685990338,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "hit_by_pitch",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        }
+      ],
+      "classwise_ece": {
+        "ball": 0.01957264082692586,
+        "called_strike": 0.03465292310117796,
+        "foul": 0.021645252516379908,
+        "foul_bunt": 0.00117004736334664,
+        "foul_tip": 0.004562315374719396,
+        "hit_by_pitch": 0.001632208757932275,
+        "in_play": 0.016261146643833747,
+        "swinging_strike": 0.01831808326985706
+      },
+      "expected_counts": {
+        "ball": 287.95993323366076,
+        "called_strike": 128.1093383484303,
+        "foul": 158.43090484854025,
+        "foul_bunt": 1.9687992168510178,
+        "foul_tip": 9.77759713026766,
+        "hit_by_pitch": 2.3514688515679234,
+        "in_play": 143.08367226125046,
+        "swinging_strike": 96.31828610943161
+      },
+      "game_cluster_95_intervals": {
+        "accuracy": [
+          0.32958726106310554,
+          0.38952608965309005
+        ],
+        "multiclass_brier": [
+          0.7256260010477414,
+          0.751934141972036
+        ],
+        "multiclass_log_loss": [
+          1.4478254185605968,
+          1.523604014745976
+        ]
+      },
+      "macro_classwise_ece": 0.014726827231771607,
+      "multiclass_brier": 0.7383453260473749,
+      "multiclass_log_loss": 1.4822444618182935,
+      "n_rows": 828,
+      "top_calibration": [
+        {
+          "absolute_gap": null,
+          "bin": 0,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.1385691377579799,
+          "bin": 3,
+          "class": "top_label",
+          "count": 10,
+          "lower": 0.2,
+          "mean_probability": 0.2614308622420201,
+          "observed_frequency": 0.4,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.015344386701176382,
+          "bin": 4,
+          "class": "top_label",
+          "count": 302,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30673511517799756,
+          "observed_frequency": 0.2913907284768212,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.0008600052964676252,
+          "bin": 5,
+          "class": "top_label",
+          "count": 345,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.3614588352832425,
+          "observed_frequency": 0.36231884057971014,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.04773035648641927,
+          "bin": 6,
+          "class": "top_label",
+          "count": 117,
+          "lower": 0.4,
+          "mean_probability": 0.4309021221460594,
+          "observed_frequency": 0.47863247863247865,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.013146681262846405,
+          "bin": 7,
+          "class": "top_label",
+          "count": 44,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4904194085355737,
+          "observed_frequency": 0.4772727272727273,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.43451050693293714,
+          "bin": 8,
+          "class": "top_label",
+          "count": 8,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5595105069329371,
+          "observed_frequency": 0.125,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.3687015693898722,
+          "bin": 9,
+          "class": "top_label",
+          "count": 2,
+          "lower": 0.6,
+          "mean_probability": 0.6312984306101278,
+          "observed_frequency": 1.0,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        }
+      ],
+      "top_label_ece": 0.020160375443642433
+    },
+    "selection": {
+      "accuracy": 0.49033816425120774,
+      "calibration_bins": 15,
+      "class_counts": {
+        "CH": 96,
+        "CU": 39,
+        "EP": 0,
+        "FA": 0,
+        "FC": 57,
+        "FF": 294,
+        "FO": 0,
+        "FS": 14,
+        "KC": 5,
+        "KN": 0,
+        "OTHER": 0,
+        "SI": 126,
+        "SL": 119,
+        "ST": 77,
+        "SV": 1
+      },
+      "classwise_calibration": [
+        {
+          "absolute_gap": 0.0027339159171943933,
+          "bin": 0,
+          "class": "CH",
+          "count": 526,
+          "lower": 0.0,
+          "mean_probability": 0.014140760023658272,
+          "observed_frequency": 0.011406844106463879,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.022966920757555978,
+          "bin": 1,
+          "class": "CH",
+          "count": 73,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.10032075047532073,
+          "observed_frequency": 0.1232876712328767,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.008782535110536699,
+          "bin": 2,
+          "class": "CH",
+          "count": 44,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.1678734442014458,
+          "observed_frequency": 0.1590909090909091,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.043507594893569534,
+          "bin": 3,
+          "class": "CH",
+          "count": 48,
+          "lower": 0.2,
+          "mean_probability": 0.22732573843976378,
+          "observed_frequency": 0.2708333333333333,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.03592194976217483,
+          "bin": 4,
+          "class": "CH",
+          "count": 56,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30336376452353947,
+          "observed_frequency": 0.3392857142857143,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.133688483595566,
+          "bin": 5,
+          "class": "CH",
+          "count": 34,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.366311516404434,
+          "observed_frequency": 0.5,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.0913801173763013,
+          "bin": 6,
+          "class": "CH",
+          "count": 29,
+          "lower": 0.4,
+          "mean_probability": 0.42586126193404356,
+          "observed_frequency": 0.5172413793103449,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.05153480246734832,
+          "bin": 7,
+          "class": "CH",
+          "count": 9,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.5040207530882073,
+          "observed_frequency": 0.5555555555555556,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.011380860259971648,
+          "bin": 8,
+          "class": "CH",
+          "count": 7,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5600477111685997,
+          "observed_frequency": 0.5714285714285714,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.13425547769492097,
+          "bin": 9,
+          "class": "CH",
+          "count": 2,
+          "lower": 0.6,
+          "mean_probability": 0.634255477694921,
+          "observed_frequency": 0.5,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "CH",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "CH",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "CH",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "CH",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "CH",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.002213659073221812,
+          "bin": 0,
+          "class": "CU",
+          "count": 595,
+          "lower": 0.0,
+          "mean_probability": 0.008936348148852065,
+          "observed_frequency": 0.0067226890756302525,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.009053968362050524,
+          "bin": 1,
+          "class": "CU",
+          "count": 85,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09682838457912595,
+          "observed_frequency": 0.10588235294117647,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.052022647579803516,
+          "bin": 2,
+          "class": "CU",
+          "count": 68,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16966970640333293,
+          "observed_frequency": 0.11764705882352941,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.01878102363977799,
+          "bin": 3,
+          "class": "CU",
+          "count": 36,
+          "lower": 0.2,
+          "mean_probability": 0.231218976360222,
+          "observed_frequency": 0.25,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.1663105380716806,
+          "bin": 4,
+          "class": "CU",
+          "count": 29,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30424157255443923,
+          "observed_frequency": 0.13793103448275862,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.02875302589772788,
+          "bin": 5,
+          "class": "CU",
+          "count": 9,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.3620863592310612,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.0940463901028733,
+          "bin": 6,
+          "class": "CU",
+          "count": 6,
+          "lower": 0.4,
+          "mean_probability": 0.4273797234362066,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "CU",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 2.0485748578195746e-05,
+          "bin": 0,
+          "class": "EP",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 2.0485748578195746e-05,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "EP",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 2.2903997990655618e-05,
+          "bin": 0,
+          "class": "FA",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 2.2903997990655618e-05,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "FA",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.007598513385377437,
+          "bin": 0,
+          "class": "FC",
+          "count": 560,
+          "lower": 0.0,
+          "mean_probability": 0.007598513385377437,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.015681172797568144,
+          "bin": 1,
+          "class": "FC",
+          "count": 73,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09787295361948595,
+          "observed_frequency": 0.0821917808219178,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.04365865986386053,
+          "bin": 2,
+          "class": "FC",
+          "count": 67,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16529656401673648,
+          "observed_frequency": 0.208955223880597,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.044815311867408364,
+          "bin": 3,
+          "class": "FC",
+          "count": 48,
+          "lower": 0.2,
+          "mean_probability": 0.23231531186740836,
+          "observed_frequency": 0.1875,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.019032004392020352,
+          "bin": 4,
+          "class": "FC",
+          "count": 32,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30028200439202035,
+          "observed_frequency": 0.28125,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.030540242248647764,
+          "bin": 5,
+          "class": "FC",
+          "count": 18,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.3638735755819811,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.24434286855665005,
+          "bin": 6,
+          "class": "FC",
+          "count": 11,
+          "lower": 0.4,
+          "mean_probability": 0.4261610503748319,
+          "observed_frequency": 0.18181818181818182,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.03068561462835362,
+          "bin": 7,
+          "class": "FC",
+          "count": 2,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4693143853716464,
+          "observed_frequency": 0.5,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.04904581653453133,
+          "bin": 8,
+          "class": "FC",
+          "count": 8,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5759541834654687,
+          "observed_frequency": 0.625,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.6173281451481254,
+          "bin": 9,
+          "class": "FC",
+          "count": 2,
+          "lower": 0.6,
+          "mean_probability": 0.6173281451481254,
+          "observed_frequency": 0.0,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "FC",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": 0.4282269945590144,
+          "bin": 11,
+          "class": "FC",
+          "count": 3,
+          "lower": 0.7333333333333333,
+          "mean_probability": 0.7615603278923477,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": 0.1630168086606797,
+          "bin": 12,
+          "class": "FC",
+          "count": 4,
+          "lower": 0.8,
+          "mean_probability": 0.8369831913393203,
+          "observed_frequency": 1.0,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "FC",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "FC",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.01160467156591056,
+          "bin": 0,
+          "class": "FF",
+          "count": 79,
+          "lower": 0.0,
+          "mean_probability": 0.024262899414011826,
+          "observed_frequency": 0.012658227848101266,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.024925414808900495,
+          "bin": 1,
+          "class": "FF",
+          "count": 70,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.10364601376252806,
+          "observed_frequency": 0.12857142857142856,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.0778785121905573,
+          "bin": 2,
+          "class": "FF",
+          "count": 74,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16536473105268595,
+          "observed_frequency": 0.24324324324324326,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.09440060485586155,
+          "bin": 3,
+          "class": "FF",
+          "count": 79,
+          "lower": 0.2,
+          "mean_probability": 0.23364111118497546,
+          "observed_frequency": 0.13924050632911392,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.022321771325241824,
+          "bin": 4,
+          "class": "FF",
+          "count": 75,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.2976782286747582,
+          "observed_frequency": 0.32,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.06207884782372636,
+          "bin": 5,
+          "class": "FF",
+          "count": 97,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.37091084289792314,
+          "observed_frequency": 0.4329896907216495,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.011172618193288741,
+          "bin": 6,
+          "class": "FF",
+          "count": 109,
+          "lower": 0.4,
+          "mean_probability": 0.4291943542837755,
+          "observed_frequency": 0.44036697247706424,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.027432549511986037,
+          "bin": 7,
+          "class": "FF",
+          "count": 100,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.497432549511986,
+          "observed_frequency": 0.47,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.012034028932163876,
+          "bin": 8,
+          "class": "FF",
+          "count": 58,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5637581668631984,
+          "observed_frequency": 0.5517241379310345,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.015261569513915663,
+          "bin": 9,
+          "class": "FF",
+          "count": 34,
+          "lower": 0.6,
+          "mean_probability": 0.6329086283374451,
+          "observed_frequency": 0.6176470588235294,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": 0.041676802085152787,
+          "bin": 10,
+          "class": "FF",
+          "count": 23,
+          "lower": 0.6666666666666666,
+          "mean_probability": 0.6974536326974559,
+          "observed_frequency": 0.7391304347826086,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": 0.04396862702082771,
+          "bin": 11,
+          "class": "FF",
+          "count": 21,
+          "lower": 0.7333333333333333,
+          "mean_probability": 0.7655551825029818,
+          "observed_frequency": 0.8095238095238095,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": 0.22696187058504924,
+          "bin": 12,
+          "class": "FF",
+          "count": 5,
+          "lower": 0.8,
+          "mean_probability": 0.8269618705850492,
+          "observed_frequency": 0.6,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": 0.09377202390633832,
+          "bin": 13,
+          "class": "FF",
+          "count": 3,
+          "lower": 0.8666666666666667,
+          "mean_probability": 0.9062279760936617,
+          "observed_frequency": 1.0,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": 0.06623500397987225,
+          "bin": 14,
+          "class": "FF",
+          "count": 1,
+          "lower": 0.9333333333333333,
+          "mean_probability": 0.9337649960201277,
+          "observed_frequency": 1.0,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 8.869541377579548e-05,
+          "bin": 0,
+          "class": "FO",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 8.869541377579548e-05,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "FO",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.0004086536207100269,
+          "bin": 0,
+          "class": "FS",
+          "count": 763,
+          "lower": 0.0,
+          "mean_probability": 0.0022125783583201173,
+          "observed_frequency": 0.002621231979030144,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.049916146568688397,
+          "bin": 1,
+          "class": "FS",
+          "count": 27,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09823200157945974,
+          "observed_frequency": 0.14814814814814814,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.014049843663686973,
+          "bin": 2,
+          "class": "FS",
+          "count": 21,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.15690698652082982,
+          "observed_frequency": 0.14285714285714285,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.2903733677119301,
+          "bin": 3,
+          "class": "FS",
+          "count": 4,
+          "lower": 0.2,
+          "mean_probability": 0.20962663228806985,
+          "observed_frequency": 0.5,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.02718324821439161,
+          "bin": 4,
+          "class": "FS",
+          "count": 3,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.3061500851189417,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.385771419961605,
+          "bin": 5,
+          "class": "FS",
+          "count": 2,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.385771419961605,
+          "observed_frequency": 0.0,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.45132829791892237,
+          "bin": 6,
+          "class": "FS",
+          "count": 2,
+          "lower": 0.4,
+          "mean_probability": 0.45132829791892237,
+          "observed_frequency": 0.0,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.012909247590921102,
+          "bin": 7,
+          "class": "FS",
+          "count": 4,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4870907524090789,
+          "observed_frequency": 0.5,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.575648787395212,
+          "bin": 8,
+          "class": "FS",
+          "count": 2,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.575648787395212,
+          "observed_frequency": 0.0,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "FS",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.0007293975149999716,
+          "bin": 0,
+          "class": "KC",
+          "count": 787,
+          "lower": 0.0,
+          "mean_probability": 0.0007293975149999716,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.11292100112009326,
+          "bin": 1,
+          "class": "KC",
+          "count": 7,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.11292100112009326,
+          "observed_frequency": 0.0,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.06673633129084292,
+          "bin": 2,
+          "class": "KC",
+          "count": 10,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16673633129084292,
+          "observed_frequency": 0.1,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.23607196338118022,
+          "bin": 3,
+          "class": "KC",
+          "count": 7,
+          "lower": 0.2,
+          "mean_probability": 0.23607196338118022,
+          "observed_frequency": 0.0,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.031228075436883773,
+          "bin": 4,
+          "class": "KC",
+          "count": 6,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30210525789644954,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.13796053263739388,
+          "bin": 5,
+          "class": "KC",
+          "count": 5,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.3379605326373939,
+          "observed_frequency": 0.2,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.18164082007878096,
+          "bin": 6,
+          "class": "KC",
+          "count": 4,
+          "lower": 0.4,
+          "mean_probability": 0.43164082007878096,
+          "observed_frequency": 0.25,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.5137186385908153,
+          "bin": 7,
+          "class": "KC",
+          "count": 1,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.5137186385908153,
+          "observed_frequency": 0.0,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.578888466666266,
+          "bin": 8,
+          "class": "KC",
+          "count": 1,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.578888466666266,
+          "observed_frequency": 0.0,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "KC",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 4.847887966115852e-05,
+          "bin": 0,
+          "class": "KN",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 4.847887966115852e-05,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "KN",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 6.0071857302652745e-05,
+          "bin": 0,
+          "class": "OTHER",
+          "count": 828,
+          "lower": 0.0,
+          "mean_probability": 6.0071857302652745e-05,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": null,
+          "bin": 3,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.2,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "OTHER",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.005553267060108787,
+          "bin": 0,
+          "class": "SI",
+          "count": 388,
+          "lower": 0.0,
+          "mean_probability": 0.020219928816179872,
+          "observed_frequency": 0.02577319587628866,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.025792434183666016,
+          "bin": 1,
+          "class": "SI",
+          "count": 108,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09457793618670435,
+          "observed_frequency": 0.12037037037037036,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.01107079725034918,
+          "bin": 2,
+          "class": "SI",
+          "count": 81,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16176870892249032,
+          "observed_frequency": 0.1728395061728395,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.062024406655219966,
+          "bin": 3,
+          "class": "SI",
+          "count": 71,
+          "lower": 0.2,
+          "mean_probability": 0.23103849116226222,
+          "observed_frequency": 0.16901408450704225,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.01515208476448826,
+          "bin": 4,
+          "class": "SI",
+          "count": 46,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.29776078041666215,
+          "observed_frequency": 0.2826086956521739,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.04268684809272644,
+          "bin": 5,
+          "class": "SI",
+          "count": 42,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.36207505666917833,
+          "observed_frequency": 0.40476190476190477,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.17271868737349272,
+          "bin": 6,
+          "class": "SI",
+          "count": 30,
+          "lower": 0.4,
+          "mean_probability": 0.42728131262650726,
+          "observed_frequency": 0.6,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.11072733587881622,
+          "bin": 7,
+          "class": "SI",
+          "count": 31,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4978241100723646,
+          "observed_frequency": 0.3870967741935484,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.18460871824092961,
+          "bin": 8,
+          "class": "SI",
+          "count": 16,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5596087182409296,
+          "observed_frequency": 0.375,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.29109503990480495,
+          "bin": 9,
+          "class": "SI",
+          "count": 3,
+          "lower": 0.6,
+          "mean_probability": 0.6244283732381383,
+          "observed_frequency": 0.3333333333333333,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": 0.1252074311128072,
+          "bin": 10,
+          "class": "SI",
+          "count": 6,
+          "lower": 0.6666666666666666,
+          "mean_probability": 0.7081259022205262,
+          "observed_frequency": 0.8333333333333334,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": 0.23191762806896088,
+          "bin": 11,
+          "class": "SI",
+          "count": 1,
+          "lower": 0.7333333333333333,
+          "mean_probability": 0.7680823719310391,
+          "observed_frequency": 1.0,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": 0.3357331876452273,
+          "bin": 12,
+          "class": "SI",
+          "count": 2,
+          "lower": 0.8,
+          "mean_probability": 0.8357331876452273,
+          "observed_frequency": 0.5,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": 0.11735183810853211,
+          "bin": 13,
+          "class": "SI",
+          "count": 2,
+          "lower": 0.8666666666666667,
+          "mean_probability": 0.8826481618914679,
+          "observed_frequency": 1.0,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": 0.04729059025842519,
+          "bin": 14,
+          "class": "SI",
+          "count": 1,
+          "lower": 0.9333333333333333,
+          "mean_probability": 0.9527094097415748,
+          "observed_frequency": 1.0,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.00027362344971315275,
+          "bin": 0,
+          "class": "SL",
+          "count": 388,
+          "lower": 0.0,
+          "mean_probability": 0.015190294076060044,
+          "observed_frequency": 0.015463917525773196,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.01561957488978985,
+          "bin": 1,
+          "class": "SL",
+          "count": 109,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.0981883822292394,
+          "observed_frequency": 0.08256880733944955,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.026178198284881826,
+          "bin": 2,
+          "class": "SL",
+          "count": 80,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.16367819828488184,
+          "observed_frequency": 0.1375,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.020228173226554708,
+          "bin": 3,
+          "class": "SL",
+          "count": 71,
+          "lower": 0.2,
+          "mean_probability": 0.23329295353400867,
+          "observed_frequency": 0.2535211267605634,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.08616415870969624,
+          "bin": 4,
+          "class": "SL",
+          "count": 70,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.2995501270045895,
+          "observed_frequency": 0.38571428571428573,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.07710307628444985,
+          "bin": 5,
+          "class": "SL",
+          "count": 48,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.36876974295111653,
+          "observed_frequency": 0.2916666666666667,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.024482433338050058,
+          "bin": 6,
+          "class": "SL",
+          "count": 24,
+          "lower": 0.4,
+          "mean_probability": 0.43385089999528326,
+          "observed_frequency": 0.4583333333333333,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.17271248546716667,
+          "bin": 7,
+          "class": "SL",
+          "count": 21,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.49395418119949996,
+          "observed_frequency": 0.6666666666666666,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.06215055266828562,
+          "bin": 8,
+          "class": "SL",
+          "count": 6,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5621505526682856,
+          "observed_frequency": 0.5,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.05498789389578229,
+          "bin": 9,
+          "class": "SL",
+          "count": 7,
+          "lower": 0.6,
+          "mean_probability": 0.6264164653243537,
+          "observed_frequency": 0.5714285714285714,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": 0.03174160864979958,
+          "bin": 10,
+          "class": "SL",
+          "count": 3,
+          "lower": 0.6666666666666666,
+          "mean_probability": 0.6984082753164662,
+          "observed_frequency": 0.6666666666666666,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": 0.7637140150337817,
+          "bin": 11,
+          "class": "SL",
+          "count": 1,
+          "lower": 0.7333333333333333,
+          "mean_probability": 0.7637140150337817,
+          "observed_frequency": 0.0,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "SL",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "SL",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "SL",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.00023781035095497144,
+          "bin": 0,
+          "class": "ST",
+          "count": 560,
+          "lower": 0.0,
+          "mean_probability": 0.0091663817795264,
+          "observed_frequency": 0.008928571428571428,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.001578622953753106,
+          "bin": 1,
+          "class": "ST",
+          "count": 63,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.09681671819184834,
+          "observed_frequency": 0.09523809523809523,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.01849176485684703,
+          "bin": 2,
+          "class": "ST",
+          "count": 60,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.1648415684764863,
+          "observed_frequency": 0.18333333333333332,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.04649038576493056,
+          "bin": 3,
+          "class": "ST",
+          "count": 43,
+          "lower": 0.2,
+          "mean_probability": 0.23253689739283753,
+          "observed_frequency": 0.18604651162790697,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.016854802810863267,
+          "bin": 4,
+          "class": "ST",
+          "count": 35,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.297430911474851,
+          "observed_frequency": 0.3142857142857143,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.021735854484485895,
+          "bin": 5,
+          "class": "ST",
+          "count": 26,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.36287953013089874,
+          "observed_frequency": 0.38461538461538464,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.07162816102850372,
+          "bin": 6,
+          "class": "ST",
+          "count": 18,
+          "lower": 0.4,
+          "mean_probability": 0.4283718389714963,
+          "observed_frequency": 0.5,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.23369572709963288,
+          "bin": 7,
+          "class": "ST",
+          "count": 11,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4935770001730944,
+          "observed_frequency": 0.7272727272727273,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.18301218276606213,
+          "bin": 8,
+          "class": "ST",
+          "count": 8,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5669878172339379,
+          "observed_frequency": 0.75,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.37446182900376945,
+          "bin": 9,
+          "class": "ST",
+          "count": 2,
+          "lower": 0.6,
+          "mean_probability": 0.6255381709962305,
+          "observed_frequency": 1.0,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": 0.18270975920036825,
+          "bin": 10,
+          "class": "ST",
+          "count": 2,
+          "lower": 0.6666666666666666,
+          "mean_probability": 0.6827097592003682,
+          "observed_frequency": 0.5,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "ST",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "ST",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "ST",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "ST",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        },
+        {
+          "absolute_gap": 0.00038702815308451797,
+          "bin": 0,
+          "class": "SV",
+          "count": 818,
+          "lower": 0.0,
+          "mean_probability": 0.00038702815308451797,
+          "observed_frequency": 0.0,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": 0.10517575998732825,
+          "bin": 1,
+          "class": "SV",
+          "count": 4,
+          "lower": 0.06666666666666667,
+          "mean_probability": 0.10517575998732825,
+          "observed_frequency": 0.0,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": 0.04468387570052801,
+          "bin": 2,
+          "class": "SV",
+          "count": 5,
+          "lower": 0.13333333333333333,
+          "mean_probability": 0.155316124299472,
+          "observed_frequency": 0.2,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.2367207353580309,
+          "bin": 3,
+          "class": "SV",
+          "count": 1,
+          "lower": 0.2,
+          "mean_probability": 0.2367207353580309,
+          "observed_frequency": 0.0,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 4,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.26666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 5,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.3333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": null,
+          "bin": 6,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.4,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 7,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.4666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 8,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.5333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": null,
+          "bin": 9,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.6,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": null,
+          "bin": 10,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.6666666666666666,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 11,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.7333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": null,
+          "bin": 12,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.8,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 13,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.8666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 14,
+          "class": "SV",
+          "count": 0,
+          "lower": 0.9333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 1.0
+        }
+      ],
+      "classwise_ece": {
+        "CH": 0.01885081198038689,
+        "CU": 0.014428058603351992,
+        "EP": 2.0485748578195746e-05,
+        "FA": 2.2903997990655618e-05,
+        "FC": 0.021676111854879863,
+        "FF": 0.03879250275865291,
+        "FO": 8.869541377579548e-05,
+        "FS": 0.0073366698107485764,
+        "KC": 0.0077061490460178725,
+        "KN": 4.847887966115852e-05,
+        "OTHER": 6.0071857302652745e-05,
+        "SI": 0.032739513262738086,
+        "SL": 0.02524503925588301,
+        "ST": 0.013206123637737576,
+        "SV": 0.0014461741340979705
+      },
+      "expected_counts": {
+        "CH": 84.57749222563507,
+        "CU": 48.055024199962844,
+        "EP": 0.016962199822746077,
+        "FA": 0.01896451033626285,
+        "FC": 66.88595020173186,
+        "FF": 288.81850408180037,
+        "FO": 0.07343980260635866,
+        "FS": 14.166324851677988,
+        "KC": 11.005954504860194,
+        "KN": 0.04014051235943926,
+        "OTHER": 0.049739497846596474,
+        "SI": 124.95521736003312,
+        "SL": 116.32609669951808,
+        "ST": 71.25959592578124,
+        "SV": 1.750593426027839
+      },
+      "game_cluster_95_intervals": {
+        "accuracy": [
+          0.4534726728900426,
+          0.5244661465151594
+        ],
+        "multiclass_brier": [
+          0.6121510765927292,
+          0.6632889870538431
+        ],
+        "multiclass_log_loss": [
+          1.148488197975071,
+          1.277223995858823
+        ]
+      },
+      "macro_classwise_ece": 0.012111186016120212,
+      "multiclass_brier": 0.6378130611901914,
+      "multiclass_log_loss": 1.211095061408925,
+      "n_rows": 828,
+      "top_calibration": [
+        {
+          "absolute_gap": null,
+          "bin": 0,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.06666666666666667
+        },
+        {
+          "absolute_gap": null,
+          "bin": 1,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.06666666666666667,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.13333333333333333
+        },
+        {
+          "absolute_gap": null,
+          "bin": 2,
+          "class": "top_label",
+          "count": 0,
+          "lower": 0.13333333333333333,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "upper": 0.2
+        },
+        {
+          "absolute_gap": 0.01808319808077899,
+          "bin": 3,
+          "class": "top_label",
+          "count": 9,
+          "lower": 0.2,
+          "mean_probability": 0.2403054203030012,
+          "observed_frequency": 0.2222222222222222,
+          "upper": 0.26666666666666666
+        },
+        {
+          "absolute_gap": 0.02338107236218223,
+          "bin": 4,
+          "class": "top_label",
+          "count": 79,
+          "lower": 0.26666666666666666,
+          "mean_probability": 0.30573285168845066,
+          "observed_frequency": 0.3291139240506329,
+          "upper": 0.3333333333333333
+        },
+        {
+          "absolute_gap": 0.044028720699282986,
+          "bin": 5,
+          "class": "top_label",
+          "count": 147,
+          "lower": 0.3333333333333333,
+          "mean_probability": 0.37093726569527485,
+          "observed_frequency": 0.41496598639455784,
+          "upper": 0.4
+        },
+        {
+          "absolute_gap": 0.03030073084109819,
+          "bin": 6,
+          "class": "top_label",
+          "count": 186,
+          "lower": 0.4,
+          "mean_probability": 0.43206486055675125,
+          "observed_frequency": 0.46236559139784944,
+          "upper": 0.4666666666666667
+        },
+        {
+          "absolute_gap": 0.005458390175736072,
+          "bin": 7,
+          "class": "top_label",
+          "count": 173,
+          "lower": 0.4666666666666667,
+          "mean_probability": 0.4974317832346686,
+          "observed_frequency": 0.5028901734104047,
+          "upper": 0.5333333333333333
+        },
+        {
+          "absolute_gap": 0.036025212369454995,
+          "bin": 8,
+          "class": "top_label",
+          "count": 106,
+          "lower": 0.5333333333333333,
+          "mean_probability": 0.5643270991619078,
+          "observed_frequency": 0.5283018867924528,
+          "upper": 0.6
+        },
+        {
+          "absolute_gap": 0.050626746562731584,
+          "bin": 9,
+          "class": "top_label",
+          "count": 50,
+          "lower": 0.6,
+          "mean_probability": 0.6306267465627315,
+          "observed_frequency": 0.58,
+          "upper": 0.6666666666666666
+        },
+        {
+          "absolute_gap": 0.0367401967730947,
+          "bin": 10,
+          "class": "top_label",
+          "count": 34,
+          "lower": 0.6666666666666666,
+          "mean_probability": 0.6985539208739642,
+          "observed_frequency": 0.7352941176470589,
+          "upper": 0.7333333333333333
+        },
+        {
+          "absolute_gap": 0.03435139243094165,
+          "bin": 11,
+          "class": "top_label",
+          "count": 26,
+          "lower": 0.7333333333333333,
+          "mean_probability": 0.7651206232001724,
+          "observed_frequency": 0.7307692307692307,
+          "upper": 0.8
+        },
+        {
+          "absolute_gap": 0.10492804487027108,
+          "bin": 12,
+          "class": "top_label",
+          "count": 11,
+          "lower": 0.8,
+          "mean_probability": 0.8322007721429984,
+          "observed_frequency": 0.7272727272727273,
+          "upper": 0.8666666666666667
+        },
+        {
+          "absolute_gap": 0.1032039495872159,
+          "bin": 13,
+          "class": "top_label",
+          "count": 5,
+          "lower": 0.8666666666666667,
+          "mean_probability": 0.8967960504127841,
+          "observed_frequency": 1.0,
+          "upper": 0.9333333333333333
+        },
+        {
+          "absolute_gap": 0.05676279711914867,
+          "bin": 14,
+          "class": "top_label",
+          "count": 2,
+          "lower": 0.9333333333333333,
+          "mean_probability": 0.9432372028808513,
+          "observed_frequency": 1.0,
+          "upper": 1.0
+        }
+      ],
+      "top_label_ece": 0.030601907545309757
+    }
+  },
+  "first_meeting_simulation": {
+    "observed": {
+      "attempts": 200,
+      "completed": 200,
+      "counts": {
+        "0-0": {
+          "pitch_share": 0.24154589371980675,
+          "pitch_support": 200,
+          "reach_probability": 1.0,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.335,
+            "called_strike": 0.34,
+            "foul": 0.125,
+            "foul_bunt": 0.005,
+            "foul_tip": 0.01,
+            "hit_by_pitch": 0.005,
+            "in_play": 0.11,
+            "swinging_strike": 0.07
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "0-1": 0.55,
+            "1-0": 0.335,
+            "ball_in_play": 0.11,
+            "hit_by_pitch": 0.005
+          },
+          "visits_per_pa": 1.0
+        },
+        "0-1": {
+          "pitch_share": 0.13285024154589373,
+          "pitch_support": 110,
+          "reach_probability": 0.55,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.4,
+            "called_strike": 0.12727272727272726,
+            "foul": 0.20909090909090908,
+            "foul_tip": 0.01818181818181818,
+            "in_play": 0.10909090909090909,
+            "swinging_strike": 0.13636363636363635
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "0-2": 0.4909090909090909,
+            "1-1": 0.4,
+            "ball_in_play": 0.10909090909090909
+          },
+          "visits_per_pa": 0.55
+        },
+        "0-2": {
+          "pitch_share": 0.08574879227053141,
+          "pitch_support": 71,
+          "reach_probability": 0.27,
+          "repeated_visits_per_pa": 0.085,
+          "result_probabilities": {
+            "ball": 0.36619718309859156,
+            "called_strike": 0.04225352112676056,
+            "foul": 0.23943661971830985,
+            "foul_tip": 0.014084507042253521,
+            "in_play": 0.16901408450704225,
+            "swinging_strike": 0.16901408450704225
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "0-2": 0.23943661971830985,
+            "1-2": 0.36619718309859156,
+            "ball_in_play": 0.16901408450704225,
+            "strikeout": 0.22535211267605634
+          },
+          "visits_per_pa": 0.355
+        },
+        "1-0": {
+          "pitch_share": 0.08091787439613526,
+          "pitch_support": 67,
+          "reach_probability": 0.335,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.417910447761194,
+            "called_strike": 0.29850746268656714,
+            "foul": 0.13432835820895522,
+            "in_play": 0.1044776119402985,
+            "swinging_strike": 0.04477611940298507
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "1-1": 0.47761194029850745,
+            "2-0": 0.417910447761194,
+            "ball_in_play": 0.1044776119402985
+          },
+          "visits_per_pa": 0.335
+        },
+        "1-1": {
+          "pitch_share": 0.09178743961352658,
+          "pitch_support": 76,
+          "reach_probability": 0.38,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.32894736842105265,
+            "called_strike": 0.10526315789473684,
+            "foul": 0.23684210526315788,
+            "in_play": 0.2236842105263158,
+            "swinging_strike": 0.10526315789473684
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "1-2": 0.4473684210526316,
+            "2-1": 0.32894736842105265,
+            "ball_in_play": 0.2236842105263158
+          },
+          "visits_per_pa": 0.38
+        },
+        "1-2": {
+          "pitch_share": 0.10265700483091787,
+          "pitch_support": 85,
+          "reach_probability": 0.3,
+          "repeated_visits_per_pa": 0.125,
+          "result_probabilities": {
+            "ball": 0.38823529411764707,
+            "called_strike": 0.047058823529411764,
+            "foul": 0.29411764705882354,
+            "foul_tip": 0.011764705882352941,
+            "in_play": 0.17647058823529413,
+            "swinging_strike": 0.08235294117647059
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "1-2": 0.29411764705882354,
+            "2-2": 0.38823529411764707,
+            "ball_in_play": 0.17647058823529413,
+            "strikeout": 0.1411764705882353
+          },
+          "visits_per_pa": 0.425
+        },
+        "2-0": {
+          "pitch_share": 0.033816425120772944,
+          "pitch_support": 28,
+          "reach_probability": 0.14,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.32142857142857145,
+            "called_strike": 0.21428571428571427,
+            "foul": 0.25,
+            "in_play": 0.10714285714285714,
+            "swinging_strike": 0.10714285714285714
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "2-1": 0.5714285714285714,
+            "3-0": 0.32142857142857145,
+            "ball_in_play": 0.10714285714285714
+          },
+          "visits_per_pa": 0.14
+        },
+        "2-1": {
+          "pitch_share": 0.049516908212560384,
+          "pitch_support": 41,
+          "reach_probability": 0.205,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.36585365853658536,
+            "called_strike": 0.07317073170731707,
+            "foul": 0.0975609756097561,
+            "in_play": 0.2682926829268293,
+            "swinging_strike": 0.1951219512195122
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "2-2": 0.36585365853658536,
+            "3-1": 0.36585365853658536,
+            "ball_in_play": 0.2682926829268293
+          },
+          "visits_per_pa": 0.205
+        },
+        "2-2": {
+          "pitch_share": 0.08454106280193237,
+          "pitch_support": 70,
+          "reach_probability": 0.24,
+          "repeated_visits_per_pa": 0.11,
+          "result_probabilities": {
+            "ball": 0.3142857142857143,
+            "called_strike": 0.014285714285714285,
+            "foul": 0.3142857142857143,
+            "in_play": 0.18571428571428572,
+            "swinging_strike": 0.17142857142857143
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "2-2": 0.3142857142857143,
+            "3-2": 0.3142857142857143,
+            "ball_in_play": 0.18571428571428572,
+            "strikeout": 0.18571428571428572
+          },
+          "visits_per_pa": 0.35
+        },
+        "3-0": {
+          "pitch_share": 0.010869565217391304,
+          "pitch_support": 9,
+          "reach_probability": 0.045,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.4444444444444444,
+            "called_strike": 0.5555555555555556
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "3-1": 0.5555555555555556,
+            "walk": 0.4444444444444444
+          },
+          "visits_per_pa": 0.045
+        },
+        "3-1": {
+          "pitch_share": 0.024154589371980676,
+          "pitch_support": 20,
+          "reach_probability": 0.1,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.15,
+            "called_strike": 0.15,
+            "foul": 0.3,
+            "in_play": 0.2,
+            "swinging_strike": 0.2
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "3-2": 0.65,
+            "ball_in_play": 0.2,
+            "walk": 0.15
+          },
+          "visits_per_pa": 0.1
+        },
+        "3-2": {
+          "pitch_share": 0.06159420289855073,
+          "pitch_support": 51,
+          "reach_probability": 0.175,
+          "repeated_visits_per_pa": 0.08,
+          "result_probabilities": {
+            "ball": 0.21568627450980393,
+            "called_strike": 0.0392156862745098,
+            "foul": 0.3137254901960784,
+            "in_play": 0.3333333333333333,
+            "swinging_strike": 0.09803921568627451
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "3-2": 0.3137254901960784,
+            "ball_in_play": 0.3333333333333333,
+            "strikeout": 0.13725490196078433,
+            "walk": 0.21568627450980393
+          },
+          "visits_per_pa": 0.255
+        }
+      },
+      "donor_support_bins": {},
+      "donor_tiers": {},
+      "endings_all_attempts": {
+        "ball_in_play": 0.665,
+        "hit_by_pitch": 0.005,
+        "strikeout": 0.24,
+        "walk": 0.09
+      },
+      "full_length_counts_completed_only": {
+        "1": 23,
+        "10": 1,
+        "2": 19,
+        "3": 43,
+        "4": 32,
+        "5": 32,
+        "6": 21,
+        "7": 19,
+        "8": 9,
+        "9": 1
+      },
+      "invalid_updates": 0,
+      "length_frequencies_all_attempts": {
+        "1": 0.115,
+        "2": 0.095,
+        "3": 0.215,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.105,
+        "7+": 0.15
+      },
+      "length_quantiles_completed_only": {
+        "0.5": 4.0,
+        "0.75": 6.0,
+        "0.9": 7.0,
+        "0.95": 8.0,
+        "0.99": 8.009999999999991
+      },
+      "mean_length_completed_only": 4.14,
+      "noncompletion": 0.0,
+      "pitch_numbers": {
+        "1": {
+          "ended": 23,
+          "ending_hazard": 0.115,
+          "endings_per_attempt": {
+            "ball_in_play": 0.11,
+            "hit_by_pitch": 0.005,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 1.0,
+          "reached": 200
+        },
+        "10": {
+          "ended": 1,
+          "ending_hazard": 1.0,
+          "endings_per_attempt": {
+            "ball_in_play": 0.005,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 0.005,
+          "reached": 1
+        },
+        "2": {
+          "ended": 19,
+          "ending_hazard": 0.10734463276836158,
+          "endings_per_attempt": {
+            "ball_in_play": 0.095,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 0.885,
+          "reached": 177
+        },
+        "3": {
+          "ended": 43,
+          "ending_hazard": 0.2721518987341772,
+          "endings_per_attempt": {
+            "ball_in_play": 0.145,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.07,
+            "walk": 0.0
+          },
+          "reach_probability": 0.79,
+          "reached": 158
+        },
+        "4": {
+          "ended": 32,
+          "ending_hazard": 0.2782608695652174,
+          "endings_per_attempt": {
+            "ball_in_play": 0.11,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.03,
+            "walk": 0.02
+          },
+          "reach_probability": 0.575,
+          "reached": 115
+        },
+        "5": {
+          "ended": 32,
+          "ending_hazard": 0.3855421686746988,
+          "endings_per_attempt": {
+            "ball_in_play": 0.08,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.065,
+            "walk": 0.015
+          },
+          "reach_probability": 0.415,
+          "reached": 83
+        },
+        "6": {
+          "ended": 21,
+          "ending_hazard": 0.4117647058823529,
+          "endings_per_attempt": {
+            "ball_in_play": 0.045,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.035,
+            "walk": 0.025
+          },
+          "reach_probability": 0.255,
+          "reached": 51
+        },
+        "7": {
+          "ended": 19,
+          "ending_hazard": 0.6333333333333333,
+          "endings_per_attempt": {
+            "ball_in_play": 0.045,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.03,
+            "walk": 0.02
+          },
+          "reach_probability": 0.15,
+          "reached": 30
+        },
+        "8": {
+          "ended": 9,
+          "ending_hazard": 0.8181818181818182,
+          "endings_per_attempt": {
+            "ball_in_play": 0.025,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.01,
+            "walk": 0.01
+          },
+          "reach_probability": 0.055,
+          "reached": 11
+        },
+        "9": {
+          "ended": 1,
+          "ending_hazard": 0.5,
+          "endings_per_attempt": {
+            "ball_in_play": 0.005,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 0.01,
+          "reached": 2
+        }
+      },
+      "pitcher_identity_lost_fraction": 0.0,
+      "results_by_pitch_number": {
+        "pitch:10|in_play": 1,
+        "pitch:1|ball": 67,
+        "pitch:1|called_strike": 68,
+        "pitch:1|foul": 25,
+        "pitch:1|foul_bunt": 1,
+        "pitch:1|foul_tip": 2,
+        "pitch:1|hit_by_pitch": 1,
+        "pitch:1|in_play": 22,
+        "pitch:1|swinging_strike": 14,
+        "pitch:2|ball": 72,
+        "pitch:2|called_strike": 34,
+        "pitch:2|foul": 32,
+        "pitch:2|foul_tip": 2,
+        "pitch:2|in_play": 19,
+        "pitch:2|swinging_strike": 18,
+        "pitch:3|ball": 51,
+        "pitch:3|called_strike": 15,
+        "pitch:3|foul": 39,
+        "pitch:3|foul_tip": 1,
+        "pitch:3|in_play": 29,
+        "pitch:3|swinging_strike": 23,
+        "pitch:4|ball": 50,
+        "pitch:4|called_strike": 11,
+        "pitch:4|foul": 21,
+        "pitch:4|in_play": 22,
+        "pitch:4|swinging_strike": 11,
+        "pitch:5|ball": 20,
+        "pitch:5|called_strike": 5,
+        "pitch:5|foul": 27,
+        "pitch:5|in_play": 16,
+        "pitch:5|swinging_strike": 15,
+        "pitch:6|ball": 17,
+        "pitch:6|called_strike": 3,
+        "pitch:6|foul": 18,
+        "pitch:6|foul_tip": 1,
+        "pitch:6|in_play": 9,
+        "pitch:6|swinging_strike": 3,
+        "pitch:7|ball": 8,
+        "pitch:7|called_strike": 1,
+        "pitch:7|foul": 7,
+        "pitch:7|in_play": 9,
+        "pitch:7|swinging_strike": 5,
+        "pitch:8|ball": 2,
+        "pitch:8|foul": 2,
+        "pitch:8|in_play": 5,
+        "pitch:8|swinging_strike": 2,
+        "pitch:9|foul": 1,
+        "pitch:9|in_play": 1
+      },
+      "sparse_fraction": 0.0
+    },
+    "simulated": {
+      "attempts": 2000,
+      "completed": 2000,
+      "counts": {
+        "0-0": {
+          "pitch_share": 0.24915908807773762,
+          "pitch_support": 2000,
+          "reach_probability": 1.0,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.3865,
+            "called_strike": 0.286,
+            "foul": 0.1355,
+            "foul_bunt": 0.004,
+            "foul_tip": 0.008,
+            "hit_by_pitch": 0.0025,
+            "in_play": 0.1005,
+            "swinging_strike": 0.077
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "0-1": 0.5105,
+            "1-0": 0.3865,
+            "ball_in_play": 0.1005,
+            "hit_by_pitch": 0.0025
+          },
+          "visits_per_pa": 1.0
+        },
+        "0-1": {
+          "pitch_share": 0.12719571446368505,
+          "pitch_support": 1021,
+          "reach_probability": 0.5105,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.3731635651322233,
+            "called_strike": 0.12438785504407443,
+            "foul": 0.17531831537708129,
+            "foul_bunt": 0.004897159647404506,
+            "foul_tip": 0.012732615083251714,
+            "hit_by_pitch": 0.002938295788442703,
+            "in_play": 0.16748285994123407,
+            "swinging_strike": 0.13907933398628794
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "0-2": 0.4564152791380999,
+            "1-1": 0.3731635651322233,
+            "ball_in_play": 0.16748285994123407,
+            "hit_by_pitch": 0.002938295788442703
+          },
+          "visits_per_pa": 0.5105
+        },
+        "0-2": {
+          "pitch_share": 0.07499688551139903,
+          "pitch_support": 602,
+          "reach_probability": 0.233,
+          "repeated_visits_per_pa": 0.068,
+          "result_probabilities": {
+            "ball": 0.41029900332225916,
+            "called_strike": 0.03986710963455149,
+            "foul": 0.22591362126245848,
+            "foul_tip": 0.006644518272425249,
+            "hit_by_pitch": 0.0049833887043189366,
+            "in_play": 0.17275747508305647,
+            "swinging_strike": 0.13953488372093023
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "0-2": 0.22591362126245848,
+            "1-2": 0.41029900332225916,
+            "ball_in_play": 0.17275747508305647,
+            "hit_by_pitch": 0.0049833887043189366,
+            "strikeout": 0.18604651162790697
+          },
+          "visits_per_pa": 0.301
+        },
+        "1-0": {
+          "pitch_share": 0.09629998754204559,
+          "pitch_support": 773,
+          "reach_probability": 0.3865,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.3208279430789133,
+            "called_strike": 0.2069857697283312,
+            "foul": 0.17335058214747737,
+            "foul_tip": 0.009055627425614488,
+            "hit_by_pitch": 0.00129366106080207,
+            "in_play": 0.16688227684346701,
+            "swinging_strike": 0.12160413971539456
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "1-1": 0.5109961190168176,
+            "2-0": 0.3208279430789133,
+            "ball_in_play": 0.16688227684346701,
+            "hit_by_pitch": 0.00129366106080207
+          },
+          "visits_per_pa": 0.3865
+        },
+        "1-1": {
+          "pitch_share": 0.0966737261741622,
+          "pitch_support": 776,
+          "reach_probability": 0.388,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.37242268041237114,
+            "called_strike": 0.08634020618556701,
+            "foul": 0.20876288659793815,
+            "foul_bunt": 0.001288659793814433,
+            "foul_tip": 0.014175257731958763,
+            "in_play": 0.18170103092783504,
+            "swinging_strike": 0.13530927835051546
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "1-2": 0.44587628865979384,
+            "2-1": 0.37242268041237114,
+            "ball_in_play": 0.18170103092783504
+          },
+          "visits_per_pa": 0.388
+        },
+        "1-2": {
+          "pitch_share": 0.09555251027781238,
+          "pitch_support": 767,
+          "reach_probability": 0.2965,
+          "repeated_visits_per_pa": 0.087,
+          "result_probabilities": {
+            "ball": 0.3833116036505867,
+            "called_strike": 0.03911342894393742,
+            "foul": 0.22685788787483702,
+            "foul_bunt": 0.002607561929595828,
+            "foul_tip": 0.01303780964797914,
+            "hit_by_pitch": 0.005215123859191656,
+            "in_play": 0.17861799217731422,
+            "swinging_strike": 0.15123859191655803
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "1-2": 0.22685788787483702,
+            "2-2": 0.3833116036505867,
+            "ball_in_play": 0.17861799217731422,
+            "hit_by_pitch": 0.005215123859191656,
+            "strikeout": 0.20599739243807041
+          },
+          "visits_per_pa": 0.3835
+        },
+        "2-0": {
+          "pitch_share": 0.030895726921639468,
+          "pitch_support": 248,
+          "reach_probability": 0.124,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.3225806451612903,
+            "called_strike": 0.25806451612903225,
+            "foul": 0.18951612903225806,
+            "foul_bunt": 0.004032258064516129,
+            "in_play": 0.15725806451612903,
+            "swinging_strike": 0.06854838709677419
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "2-1": 0.5201612903225806,
+            "3-0": 0.3225806451612903,
+            "ball_in_play": 0.15725806451612903
+          },
+          "visits_per_pa": 0.124
+        },
+        "2-1": {
+          "pitch_share": 0.05207424940824717,
+          "pitch_support": 418,
+          "reach_probability": 0.209,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.3014354066985646,
+            "called_strike": 0.14354066985645933,
+            "foul": 0.23205741626794257,
+            "foul_bunt": 0.0023923444976076554,
+            "foul_tip": 0.009569377990430622,
+            "hit_by_pitch": 0.004784688995215311,
+            "in_play": 0.1674641148325359,
+            "swinging_strike": 0.13875598086124402
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "2-2": 0.5263157894736842,
+            "3-1": 0.3014354066985646,
+            "ball_in_play": 0.1674641148325359,
+            "hit_by_pitch": 0.004784688995215311
+          },
+          "visits_per_pa": 0.209
+        },
+        "2-2": {
+          "pitch_share": 0.08757941945932478,
+          "pitch_support": 703,
+          "reach_probability": 0.257,
+          "repeated_visits_per_pa": 0.0945,
+          "result_probabilities": {
+            "ball": 0.3129445234708393,
+            "called_strike": 0.05689900426742532,
+            "foul": 0.26884779516358465,
+            "foul_tip": 0.017069701280227598,
+            "hit_by_pitch": 0.002844950213371266,
+            "in_play": 0.20768136557610242,
+            "swinging_strike": 0.1337126600284495
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "2-2": 0.26884779516358465,
+            "3-2": 0.3129445234708393,
+            "ball_in_play": 0.20768136557610242,
+            "hit_by_pitch": 0.002844950213371266,
+            "strikeout": 0.20768136557610242
+          },
+          "visits_per_pa": 0.3515
+        },
+        "3-0": {
+          "pitch_share": 0.009966363523109506,
+          "pitch_support": 80,
+          "reach_probability": 0.04,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.325,
+            "called_strike": 0.55,
+            "foul": 0.0625,
+            "foul_tip": 0.0125,
+            "in_play": 0.05
+          },
+          "small_sample": true,
+          "transition_probabilities": {
+            "3-1": 0.625,
+            "ball_in_play": 0.05,
+            "walk": 0.325
+          },
+          "visits_per_pa": 0.04
+        },
+        "3-1": {
+          "pitch_share": 0.021925999750840912,
+          "pitch_support": 176,
+          "reach_probability": 0.088,
+          "repeated_visits_per_pa": 0.0,
+          "result_probabilities": {
+            "ball": 0.23295454545454544,
+            "called_strike": 0.1534090909090909,
+            "foul": 0.2840909090909091,
+            "foul_tip": 0.028409090909090908,
+            "in_play": 0.2159090909090909,
+            "swinging_strike": 0.08522727272727272
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "3-2": 0.5511363636363636,
+            "ball_in_play": 0.2159090909090909,
+            "walk": 0.23295454545454544
+          },
+          "visits_per_pa": 0.088
+        },
+        "3-2": {
+          "pitch_share": 0.05768032888999626,
+          "pitch_support": 463,
+          "reach_probability": 0.1585,
+          "repeated_visits_per_pa": 0.073,
+          "result_probabilities": {
+            "ball": 0.24622030237580994,
+            "called_strike": 0.056155507559395246,
+            "foul": 0.31533477321814257,
+            "foul_tip": 0.01511879049676026,
+            "hit_by_pitch": 0.0021598272138228943,
+            "in_play": 0.27213822894168466,
+            "swinging_strike": 0.09287257019438445
+          },
+          "small_sample": false,
+          "transition_probabilities": {
+            "3-2": 0.31533477321814257,
+            "ball_in_play": 0.27213822894168466,
+            "hit_by_pitch": 0.0021598272138228943,
+            "strikeout": 0.16414686825053995,
+            "walk": 0.24622030237580994
+          },
+          "visits_per_pa": 0.2315
+        }
+      },
+      "donor_support_bins": {
+        "1-19": 3,
+        "100+": 4050,
+        "20-99": 3974
+      },
+      "donor_tiers": {
+        "native_result_count_hands": 4231,
+        "native_result_hands": 90,
+        "native_result_pitcher_hand": 12,
+        "pitcher_native_result_count_hands": 298,
+        "pitcher_native_result_hands": 3396
+      },
+      "endings_all_attempts": {
+        "ball_in_play": 0.653,
+        "hit_by_pitch": 0.0105,
+        "strikeout": 0.246,
+        "walk": 0.0905
+      },
+      "full_length_counts_completed_only": {
+        "1": 206,
+        "10": 6,
+        "11": 3,
+        "12": 3,
+        "2": 304,
+        "3": 347,
+        "4": 347,
+        "5": 328,
+        "6": 268,
+        "7": 120,
+        "8": 45,
+        "9": 23
+      },
+      "invalid_updates": 0,
+      "length_frequencies_all_attempts": {
+        "1": 0.103,
+        "2": 0.152,
+        "3": 0.1735,
+        "4": 0.1735,
+        "5": 0.164,
+        "6": 0.134,
+        "7+": 0.1
+      },
+      "length_quantiles_completed_only": {
+        "0.5": 4.0,
+        "0.75": 5.0,
+        "0.9": 6.100000000000136,
+        "0.95": 7.0,
+        "0.99": 9.0
+      },
+      "mean_length_completed_only": 4.0135,
+      "noncompletion": 0.0,
+      "pitch_numbers": {
+        "1": {
+          "ended": 206,
+          "ending_hazard": 0.103,
+          "endings_per_attempt": {
+            "ball_in_play": 0.1005,
+            "hit_by_pitch": 0.0025,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 1.0,
+          "reached": 2000
+        },
+        "10": {
+          "ended": 6,
+          "ending_hazard": 0.5,
+          "endings_per_attempt": {
+            "ball_in_play": 0.002,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.001,
+            "walk": 0.0
+          },
+          "reach_probability": 0.006,
+          "reached": 12
+        },
+        "11": {
+          "ended": 3,
+          "ending_hazard": 0.5,
+          "endings_per_attempt": {
+            "ball_in_play": 0.001,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0,
+            "walk": 0.0005
+          },
+          "reach_probability": 0.003,
+          "reached": 6
+        },
+        "12": {
+          "ended": 3,
+          "ending_hazard": 1.0,
+          "endings_per_attempt": {
+            "ball_in_play": 0.0015,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 0.0015,
+          "reached": 3
+        },
+        "2": {
+          "ended": 304,
+          "ending_hazard": 0.16945373467112598,
+          "endings_per_attempt": {
+            "ball_in_play": 0.15,
+            "hit_by_pitch": 0.002,
+            "strikeout": 0.0,
+            "walk": 0.0
+          },
+          "reach_probability": 0.897,
+          "reached": 1794
+        },
+        "3": {
+          "ended": 347,
+          "ending_hazard": 0.23288590604026846,
+          "endings_per_attempt": {
+            "ball_in_play": 0.127,
+            "hit_by_pitch": 0.001,
+            "strikeout": 0.0455,
+            "walk": 0.0
+          },
+          "reach_probability": 0.745,
+          "reached": 1490
+        },
+        "4": {
+          "ended": 347,
+          "ending_hazard": 0.30358705161854765,
+          "endings_per_attempt": {
+            "ball_in_play": 0.095,
+            "hit_by_pitch": 0.003,
+            "strikeout": 0.0625,
+            "walk": 0.013
+          },
+          "reach_probability": 0.5715,
+          "reached": 1143
+        },
+        "5": {
+          "ended": 328,
+          "ending_hazard": 0.4120603015075377,
+          "endings_per_attempt": {
+            "ball_in_play": 0.0745,
+            "hit_by_pitch": 0.0015,
+            "strikeout": 0.0675,
+            "walk": 0.0205
+          },
+          "reach_probability": 0.398,
+          "reached": 796
+        },
+        "6": {
+          "ended": 268,
+          "ending_hazard": 0.5726495726495726,
+          "endings_per_attempt": {
+            "ball_in_play": 0.0605,
+            "hit_by_pitch": 0.0005,
+            "strikeout": 0.0415,
+            "walk": 0.0315
+          },
+          "reach_probability": 0.234,
+          "reached": 468
+        },
+        "7": {
+          "ended": 120,
+          "ending_hazard": 0.6,
+          "endings_per_attempt": {
+            "ball_in_play": 0.0275,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0165,
+            "walk": 0.016
+          },
+          "reach_probability": 0.1,
+          "reached": 200
+        },
+        "8": {
+          "ended": 45,
+          "ending_hazard": 0.5625,
+          "endings_per_attempt": {
+            "ball_in_play": 0.0085,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.0075,
+            "walk": 0.0065
+          },
+          "reach_probability": 0.04,
+          "reached": 80
+        },
+        "9": {
+          "ended": 23,
+          "ending_hazard": 0.6571428571428571,
+          "endings_per_attempt": {
+            "ball_in_play": 0.005,
+            "hit_by_pitch": 0.0,
+            "strikeout": 0.004,
+            "walk": 0.0025
+          },
+          "reach_probability": 0.0175,
+          "reached": 35
+        }
+      },
+      "pitcher_identity_lost_fraction": 0.5398031643204186,
+      "results_by_pitch_number": {
+        "pitch:10|foul": 6,
+        "pitch:10|in_play": 4,
+        "pitch:10|swinging_strike": 2,
+        "pitch:11|ball": 2,
+        "pitch:11|foul": 2,
+        "pitch:11|in_play": 2,
+        "pitch:12|in_play": 3,
+        "pitch:1|ball": 773,
+        "pitch:1|called_strike": 572,
+        "pitch:1|foul": 271,
+        "pitch:1|foul_bunt": 8,
+        "pitch:1|foul_tip": 16,
+        "pitch:1|hit_by_pitch": 5,
+        "pitch:1|in_play": 201,
+        "pitch:1|swinging_strike": 154,
+        "pitch:2|ball": 629,
+        "pitch:2|called_strike": 287,
+        "pitch:2|foul": 313,
+        "pitch:2|foul_bunt": 5,
+        "pitch:2|foul_tip": 20,
+        "pitch:2|hit_by_pitch": 4,
+        "pitch:2|in_play": 300,
+        "pitch:2|swinging_strike": 236,
+        "pitch:3|ball": 560,
+        "pitch:3|called_strike": 149,
+        "pitch:3|foul": 317,
+        "pitch:3|foul_bunt": 2,
+        "pitch:3|foul_tip": 14,
+        "pitch:3|hit_by_pitch": 2,
+        "pitch:3|in_play": 254,
+        "pitch:3|swinging_strike": 192,
+        "pitch:4|ball": 410,
+        "pitch:4|called_strike": 125,
+        "pitch:4|foul": 244,
+        "pitch:4|foul_bunt": 2,
+        "pitch:4|foul_tip": 14,
+        "pitch:4|hit_by_pitch": 6,
+        "pitch:4|in_play": 190,
+        "pitch:4|swinging_strike": 152,
+        "pitch:5|ball": 248,
+        "pitch:5|called_strike": 68,
+        "pitch:5|foul": 214,
+        "pitch:5|foul_bunt": 1,
+        "pitch:5|foul_tip": 12,
+        "pitch:5|hit_by_pitch": 3,
+        "pitch:5|in_play": 149,
+        "pitch:5|swinging_strike": 101,
+        "pitch:6|ball": 139,
+        "pitch:6|called_strike": 21,
+        "pitch:6|foul": 124,
+        "pitch:6|foul_tip": 9,
+        "pitch:6|hit_by_pitch": 1,
+        "pitch:6|in_play": 121,
+        "pitch:6|swinging_strike": 53,
+        "pitch:7|ball": 57,
+        "pitch:7|called_strike": 12,
+        "pitch:7|foul": 55,
+        "pitch:7|foul_tip": 4,
+        "pitch:7|in_play": 55,
+        "pitch:7|swinging_strike": 17,
+        "pitch:8|ball": 16,
+        "pitch:8|called_strike": 7,
+        "pitch:8|foul": 32,
+        "pitch:8|in_play": 17,
+        "pitch:8|swinging_strike": 8,
+        "pitch:9|ball": 5,
+        "pitch:9|foul": 12,
+        "pitch:9|foul_tip": 1,
+        "pitch:9|in_play": 10,
+        "pitch:9|swinging_strike": 7
+      },
+      "sparse_fraction": 0.00037373863211660643
+    }
+  },
+  "format_version": 1,
+  "fresh_test": false,
+  "independent_pair_smoke": {
+    "completed": 100,
+    "models_loaded": true,
+    "observed_matchup_required": false,
+    "occupied_scenario_completed": 100,
+    "pair_never_meets_in_available_source": true,
+    "private_results_only": true,
+    "replicates": 100,
+    "same_seed_trace_exact": true
+  },
+  "kind": "sprint23_constructed_matchup_validation",
+  "limitations": [
+    "September reused diagnostic; not a fresh test or evidence of accuracy for an unobserved hypothetical outcome.",
+    "First known meeting in available official-date records, not lifetime first; history before source start is unavailable.",
+    "Actual-pitch Model 2 scoring conditions on the observed pitch type; free-running simulation samples it.",
+    "Historical evaluation supplies genuine prior-game and PA history; independent fresh scenarios assume zero current-game workload.",
+    "Verified catalog contains current identity traits, not a point-in-time historical trait registry. Historical side is supplied for replay when compatible.",
+    "Balls in play remain unresolved; bases/outs/score are fixed within a simulated PA.",
+    "Unsupported native/result donors can fail; no probability masking or opposite-arm/type borrowing is added."
+  ],
+  "paired_discrepancy_intervals": {
+    "ending:ball_in_play": {
+      "conditional_monte_carlo_standard_error": 0.010619688214715994,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        -0.08051132404181185,
+        0.06135192716158104
+      ],
+      "simulated_minus_observed": -0.012000000000000005
+    },
+    "ending:hit_by_pitch": {
+      "conditional_monte_carlo_standard_error": 0.002279132388529557,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        -0.006796370660295837,
+        0.013370580253811161
+      ],
+      "simulated_minus_observed": 0.0055000000000000005
+    },
+    "ending:strikeout": {
+      "conditional_monte_carlo_standard_error": 0.009597453365925311,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        -0.0573657898784802,
+        0.0605131684415435
+      ],
+      "simulated_minus_observed": 0.006000000000000003
+    },
+    "ending:walk": {
+      "conditional_monte_carlo_standard_error": 0.006431260460524913,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        -0.04344751866491001,
+        0.03784311140408699
+      ],
+      "simulated_minus_observed": 0.0005000000000000026
+    },
+    "mean_length_completed_only": {
+      "conditional_monte_carlo_standard_error": 0.04411443452355854,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        -0.4061185121317368,
+        0.17167472586049345
+      ],
+      "simulated_minus_observed": -0.12649999999999997
+    },
+    "two_pitch_frequency": {
+      "conditional_monte_carlo_standard_error": 0.008003471469028647,
+      "contexts_with_value": 200,
+      "game_cluster_95_interval": [
+        0.018038737446198,
+        0.09536863104678828
+      ],
+      "simulated_minus_observed": 0.05700000000000001
+    }
+  },
+  "parity": {
+    "categorical_mismatches": 0,
+    "compared_model_feature_rows": 204,
+    "compared_probability_rows": 204,
+    "exact_trace_regression_contexts": 20,
+    "feature_parity_is_not_predictive_accuracy": true,
+    "maximum_numeric_difference": 0.0,
+    "maximum_probability_difference": 0.0,
+    "previous_serving_commit": "8bdad8c",
+    "reference_source_sha256": "3bb7922820f2815761559b12dd0f8f6b4d0cebac69bcce055636ab93568cede6",
+    "regression_replicates_per_context": 5,
+    "selected_pa_contexts": 60,
+    "unsupported_query_reasons": {}
+  },
+  "protocol": {
+    "catalog_sha256": "539755dc800a01901aee8b0f1ca182e5b4ba5c6dba5825882440d74b980ed4e8",
+    "first_meeting_definition": "earliest observed PA per pair in available official-date source records; not lifetime first",
+    "initialization": "fresh independent scenarios for smoke; genuine prior-game/PA evidence for historical evaluation",
+    "model_hashes": {
+      "result": "b90e52cf7da2cd5e5c7acd885eb418fd2642655871b6ba8596fd9cd8171266b6",
+      "selection": "36c49621a7c3ce6cbeb68909e432d13a5b99f6d08c7bc80e8cc7b5aea208222a"
+    },
+    "pa_sha256": "94a040e67db8127940f4a72d92316bb60e65dfdc6abb3b0005039fffe6640d72",
+    "replicates": 10,
+    "requested_contexts": 200,
+    "seed": 20261201,
+    "source_sha256": "a6930a710cfddc373db25394bb76bd3cc923f6267d2dbfd111efd38ac535d5df"
+  },
+  "status_counts": {
+    "terminal": 2000
+  },
+  "supported_candidate_reference": {
+    "mean_physical_pa_length": 3.9222850392371953,
+    "observed_outcome_frequencies": {
+      "ball_in_play": 0.6580879250696143,
+      "hit_by_pitch": 0.012150873344021602,
+      "strikeout": 0.2440300396591005,
+      "walk": 0.08573116192726352
+    },
+    "supported_candidate_pas": 11851,
+    "two_pitch_frequency": 0.15230782212471522
+  }
+}

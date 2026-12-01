@@ -207,7 +207,11 @@ def main():
     options = {('Pitch Result' if 'result' in name else 'Pitch Selection') + f' · {name}': path
                for name, path in reports.items()}
     choice = st.sidebar.selectbox('Model report', list(options))
-    mode = st.sidebar.radio('Mode', ['Report only', 'Matchup explorer', 'Private historical predictions', 'Private trained PA simulation'])
+    mode = st.sidebar.radio('Mode', ['Report only', 'Matchup explorer', 'Custom matchup', 'Private historical predictions', 'Private trained PA simulation'])
+    if mode == 'Custom matchup':
+        from mlb_at_bat.custom_dashboard import render_custom_matchup
+        render_custom_matchup(PROJECT_ROOT, _simulation_workspace)
+        return
     if mode == 'Matchup explorer':
         _matchup_explorer()
         return

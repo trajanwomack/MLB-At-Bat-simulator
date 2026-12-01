@@ -137,23 +137,8 @@ class FeatureHistoryStore:
             self._snapshots[date] = (m1, m2)
         return self._snapshots[date]
 
-    def from_observed_query(self, key):
-        """Return a provider and true pre-pitch state; ignore the query outcome.
-
-        Unsupported observed prefix records fail explicitly rather than being
-        replaced with fabricated pitch codes, outcomes or measurements.
-        """
-        key = tuple(int(x) for x in key)
-        if key not in self._keys:
-            raise ValueError(f'Historical pitch key unavailable: {key}')
-        i = self._keys[key]
-        row = self._frame.iloc[i]
-        if int(row.game_pk) in EXCLUDED_RESUMED_GAMES:
-            raise ValueError('Known resumed game is unsupported by the frozen Model 2 schema')
-        game = self._games[row.game_pk]
-        prefix = game.loc[(game.at_bat_number.lt(row.at_bat_number)) |
-                          (game.at_bat_number.eq(row.at_bat_number) & game.pitch_number.lt(row.pitch_number))]
-        pa_prefix = prefix.loc[prefix.at_bat_number.eq(row.at_bat_number)]
+    def records_for_prefix(self, pa_prefix):
+        """Validate genuine observed PA records with the original sequence rules."""
         records = []
         for _, observed in pa_prefix.iterrows():
             reason = self._result_labels.loc[observed.name, 'exclusion_reason']
@@ -173,6 +158,26 @@ class FeatureHistoryStore:
             measurements = [pd.to_numeric(observed.get(name, np.nan), errors='coerce') for name in MEASUREMENTS]
             chars = PitchCharacteristics(*map(float, measurements)) if not automatic and np.isfinite(measurements).all() else None
             records.append(PitchRecord(None if automatic else str(native), PitchResult(outcome), chars, description, int(observed.pitcher)))
+        return tuple(records)
+
+    def from_observed_query(self, key):
+        """Return a provider and true pre-pitch state; ignore the query outcome.
+
+        Unsupported observed prefix records fail explicitly rather than being
+        replaced with fabricated pitch codes, outcomes or measurements.
+        """
+        key = tuple(int(x) for x in key)
+        if key not in self._keys:
+            raise ValueError(f'Historical pitch key unavailable: {key}')
+        i = self._keys[key]
+        row = self._frame.iloc[i]
+        if int(row.game_pk) in EXCLUDED_RESUMED_GAMES:
+            raise ValueError('Known resumed game is unsupported by the frozen Model 2 schema')
+        game = self._games[row.game_pk]
+        prefix = game.loc[(game.at_bat_number.lt(row.at_bat_number)) |
+                          (game.at_bat_number.eq(row.at_bat_number) & game.pitch_number.lt(row.pitch_number))]
+        pa_prefix = prefix.loc[prefix.at_bat_number.eq(row.at_bat_number)]
+        records = self.records_for_prefix(pa_prefix)
         count = prefix.loc[prefix.pitcher.eq(row.pitcher)]
         physical_load = int(_physical(count).sum())
         earlier_pa = prefix.loc[prefix.at_bat_number.lt(row.at_bat_number) & prefix.pitcher.eq(row.pitcher) & prefix.batter.eq(row.batter)]
@@ -190,31 +195,8 @@ class FeatureHistoryStore:
         return provider, state
 
 
-class HistoricalFeatureProvider:
-    """Prepared-feature provider bound to one historical date/game/matchup."""
-    def __init__(self, store, key, row, prefix, pa_prefix):
-        self.store = store
-        self.query_key = key
-        self.query_date = row.game_date
-        self.pitcher_id, self.batter_id = int(row.pitcher), int(row.batter)
-        self.observed_history_length = len(pa_prefix)
-        self._pa_prefix = pa_prefix.copy()
-        self._before_pa = prefix.loc[prefix.at_bat_number.lt(row.at_bat_number)].copy()
-        self._m1, self._m2 = store._daily(self.query_date)
-
-    @classmethod
-    def from_observed_query(cls, events, key, selection_manifest, result_manifest):
-        return FeatureHistoryStore(events, selection_manifest, result_manifest).from_observed_query(key)
-
-    def _check(self, state):
-        if state.terminal:
-            raise ValueError('Cannot build next-pitch features after PA termination')
-        if state.pitcher_id != self.pitcher_id or state.batter_id != self.batter_id:
-            raise ValueError('Historical provider is bound to its observed pitcher/batter matchup')
-        if len(state.history) < self.observed_history_length:
-            raise ValueError('State lost required observed PA prefix history')
-        if tuple(state.history[:self.observed_history_length]) != self._observed_records:
-            raise ValueError('State observed PA prefix differs from the bound historical snapshot')
+class PrePitchFeatureProvider:
+    """Shared frozen formulas; subclasses supply explicit query/history context."""
 
     def _context(self, state):
         self._check(state)
@@ -394,3 +376,30 @@ class HistoricalFeatureProvider:
             pd.DataFrame(numeric.reshape(1, -1), columns=numeric_names),
             pd.DataFrame(categories.reshape(1, -1), columns=category_names),
         ], axis=1).loc[:, columns]
+
+
+class HistoricalFeatureProvider(PrePitchFeatureProvider):
+    """Prepared-feature provider bound to one historical date/game/matchup."""
+    def __init__(self, store, key, row, prefix, pa_prefix):
+        self.store = store
+        self.query_key = key
+        self.query_date = row.game_date
+        self.pitcher_id, self.batter_id = int(row.pitcher), int(row.batter)
+        self.observed_history_length = len(pa_prefix)
+        self._pa_prefix = pa_prefix.copy()
+        self._before_pa = prefix.loc[prefix.at_bat_number.lt(row.at_bat_number)].copy()
+        self._m1, self._m2 = store._daily(self.query_date)
+
+    @classmethod
+    def from_observed_query(cls, events, key, selection_manifest, result_manifest):
+        return FeatureHistoryStore(events, selection_manifest, result_manifest).from_observed_query(key)
+
+    def _check(self, state):
+        if state.terminal:
+            raise ValueError('Cannot build next-pitch features after PA termination')
+        if state.pitcher_id != self.pitcher_id or state.batter_id != self.batter_id:
+            raise ValueError('Historical provider is bound to its observed pitcher/batter matchup')
+        if len(state.history) < self.observed_history_length:
+            raise ValueError('State lost required observed PA prefix history')
+        if tuple(state.history[:self.observed_history_length]) != self._observed_records:
+            raise ValueError('State observed PA prefix differs from the bound historical snapshot')
