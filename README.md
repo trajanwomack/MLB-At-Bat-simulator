@@ -104,6 +104,11 @@ modest conditional pitch-result gains, not a validated complete PA simulator.
 See [the sprint completion report](reports/sprint-2.md) and
 [the full model evaluation](reports/pitch-result-2026.md).
 
+The [hitter experiment workflow](docs/hitter-experiments.md) isolates identity,
+overall offense and pitch-specific tendencies for each model. See the
+[frozen replay and statistical comparison](reports/hitter-audit-2026.md).
+The default simulator continues to use the original weights.
+
 The immutable PA state engine and seeded mock harness cover count transitions
 and terminal events. They keep batted-ball and runner/out resolution separate.
 Typed adapters stop when required history, previous measurements, raw result

@@ -124,6 +124,7 @@ def build_pitch_features(
     pitch_type_mapping: Mapping[str, str] | None = None,
     smoothing: float = 20.0,
     recent_window: int = 50,
+    include_batter: bool = True,
 ) -> PitchFeatureBundle:
     """Build four cumulative feature blocks with a caller-owned label taxonomy.
 
@@ -133,6 +134,8 @@ def build_pitch_features(
     prediction time. PO/UN/UNKNOWN and missing codes are always ineligible.
     Missing current measurements are harmless: only lagged measurements enter X.
     No entire-season profile table is used. The function does not mutate events.
+    Set include_batter=False to skip the unused legacy batter block when
+    replaying the frozen sequence model.
     """
     classes = list(pitch_classes)
     if not classes or len(set(classes)) != len(classes) or any(not isinstance(c, str) or not c for c in classes):
@@ -283,11 +286,12 @@ def build_pitch_features(
             add("batter", f"batter_{name}_support_{suffix}", batter[name], "Prior-date denominator support for this marginal batter group.")
 
     # All candidate classes are exposed. The current target never selects a rate.
-    for code in classes:
-        batter_rates(outcomes.mul(labels.eq(code).fillna(False).astype(int), axis=0), [], code)
-    # Marginal count histories complement pitch-type vectors without a sparse
-    # batter x pitch type x count interaction in the first sprint.
-    batter_rates(outcomes, ["_count"], "count")
+    if include_batter:
+        for code in classes:
+            batter_rates(outcomes.mul(labels.eq(code).fillna(False).astype(int), axis=0), [], code)
+        # Marginal counts complement pitch-type vectors without a sparse
+        # batter x pitch type x count interaction in the first sprint.
+        batter_rates(outcomes, ["_count"], "count")
 
     selected = np.flatnonzero(eligible.to_numpy(dtype=bool))
     X = pd.DataFrame(columns).iloc[selected].reset_index(drop=True)

@@ -292,6 +292,16 @@ class PitchSelectionModel:
         return pd.DataFrame(probs, index=frame.index, columns=self.manifest["classes"])
 
 
+def _selection_classifier(classes, config):
+    return _catboost().CatBoostClassifier(
+        loss_function="MultiClass", eval_metric="MultiClass", class_names=classes,
+        iterations=config.iterations, depth=config.depth, learning_rate=config.learning_rate,
+        l2_leaf_reg=config.l2_leaf_reg, random_seed=config.seed, thread_count=config.threads,
+        task_type="CPU", boosting_type="Plain", bootstrap_type="Bernoulli", subsample=0.8,
+        max_ctr_complexity=1, counter_calc_method="SkipTest", allow_writing_files=False,
+    )
+
+
 def train_pitch_model(
     events: pd.DataFrame, output: str | Path, *, config: TrainingConfig | None = None,
     source_metadata: dict | None = None,
@@ -367,13 +377,7 @@ def train_pitch_model(
         validation_pool = catboost.Pool(validation_frame,
                                         label=bundle.y.loc[masks["validation"]].astype(str),
                                         cat_features=cats)
-        model = catboost.CatBoostClassifier(
-            loss_function="MultiClass", eval_metric="MultiClass", class_names=classes,
-            iterations=config.iterations, depth=config.depth, learning_rate=config.learning_rate,
-            l2_leaf_reg=config.l2_leaf_reg, random_seed=config.seed, thread_count=config.threads,
-            task_type="CPU", boosting_type="Plain", bootstrap_type="Bernoulli", subsample=0.8,
-            max_ctr_complexity=1, counter_calc_method="SkipTest", allow_writing_files=False,
-        )
+        model = _selection_classifier(classes, config)
         block_started = time.monotonic()
         print(f"Training cumulative block {block}: {len(cumulative)} features", flush=True)
         model.fit(train_pool, eval_set=validation_pool, use_best_model=True,

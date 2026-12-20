@@ -119,6 +119,22 @@ class FeatureHistoryStore:
         self._m1_labels = _type_labels(self._frame, self.selection_manifest).where(_physical(self._frame))
         self._result_labels = engineer_pitch_result_labels(self._frame)
         self._m2_labels = self._result_labels.pitch_result.where(self._result_labels.result_eligible)
+        self._hitter_profiles = {}
+        for kind, manifest in [('selection', selection_manifest), ('result', result_manifest)]:
+            if 'hitter_contract' not in manifest:
+                continue
+            from .hitter_profiles import HitterProfiles, contract, profile_names
+            spec = manifest['hitter_contract']
+            if spec != contract(kind, spec['arm'], selection_manifest):
+                raise ValueError('Incompatible hitter feature contract')
+            columns = manifest['feature_columns']
+            needs_id = (kind == 'selection') == (spec['arm'] == 'identity')
+            if (('batter_id' in columns) != needs_id or
+                    ('batter_id' in manifest['categorical_columns']) != needs_id or
+                    [col for col in columns if col.startswith('h_')] != profile_names(spec)):
+                raise ValueError('Hitter feature schema differs from experiment')
+            if spec['arm'] != 'identity':
+                self._hitter_profiles[kind] = HitterProfiles(events, spec)
         self._snapshots = {}
         self._games = {game: rows for game, rows in self._frame.groupby('game_pk', sort=False)}
 
@@ -264,6 +280,20 @@ class PrePitchFeatureProvider:
         probabilities = (counts + smoothing * prior) / (counts.sum() + smoothing)
         return probabilities.astype('float32'), len(history), int(counts.sum())
 
+    def _profile(self, kind, state, pitch_type=None):
+        profiles = self.store._hitter_profiles.get(kind)
+        if profiles is None:
+            return {}
+        if profiles.spec['arm'] == 'offense':
+            pitch_type = None
+        # The provider is bound to one scenario. No observed table is updated.
+        if not hasattr(self, '_profile_cache'):
+            self._profile_cache = {}
+        key = kind, state.batter_id, state.pitcher_hand, pitch_type
+        if key not in self._profile_cache:
+            self._profile_cache[key] = profiles.lookup(self.query_date, *key[1:])
+        return self._profile_cache[key]
+
     def selection_features(self, state):
         manifest = self.store.selection_manifest
         classes, alpha = manifest['classes'], manifest['config'].get('smoothing', 20.)
@@ -281,6 +311,7 @@ class PrePitchFeatureProvider:
         row.update(pitcher_prior_support=c.sum(), pitcher_hand_prior_support=hand.sum())
         date = self._m1.rest_dates.get(p)
         row['pitcher_days_since_appearance'] = (self.query_date-date).days if date is not None else np.nan
+        row.update(self._profile('selection', state))
         row.update(self._previous(state, 1))
         recent, support, known = self._recent(state, 1, pitcher)
         window = manifest['config'].get('recent_window', 50)
@@ -342,6 +373,7 @@ class PrePitchFeatureProvider:
         row['matchup_chase_difference'] = rates['pitcher', 'chase']-rates['batter', 'chase']
         row['matchup_contact_product'] = rates['pitcher', 'contact']*rates['batter', 'contact']
         row['matchup_support_min'] = min(pitcher_c.sum(), batter_c.sum())
+        row.update(self._profile('result', state, pitch_type))
         row.update(self._previous(state, 2))
         recent, support, known = self._recent(state, 2, pitcher)
         window = manifest['config'].get('recent_window', 50)
