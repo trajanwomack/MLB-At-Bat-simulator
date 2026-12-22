@@ -16,6 +16,38 @@ PA_RATES = {'hr': 'pa', 'iso': 'ab', 'obp': 'obp_den', 'walk': 'pa', 'k': 'pa'}
 DISCIPLINE = {'swing': 'pitches', 'contact': 'swings', 'chase': 'outside'}
 
 
+GROUPS = ('identity', 'power', 'discipline', 'contact', 'outcomes', 'tendencies', 'lineup', 'speed')
+ZONE_RATES = {'zone_swing': 'inside', 'zone_contact': 'inside_swings',
+              'outside_contact': 'outside_swings'}
+
+
+def profile_contract(selection, groups):
+    if not groups or set(groups) - set(GROUPS) or len(set(groups)) != len(groups):
+        raise ValueError('Choose unique nonempty profile groups')
+    spec = contract('selection', 'offense', selection)
+    spec.update(arm='profile', profile_version=1, groups=[g for g in GROUPS if g in groups])
+    if 'speed' in groups:
+        spec.update(speed_season=2025, speed_snapshot_sha256=SPEED_DIGEST)
+    if 'lineup' in groups:
+        spec['lineup_policy'] = 'prior-turns-with-returning-player-anchors-v1'
+    return spec
+
+
+def group_columns(spec):
+    return {
+        'identity': ['batter_id'],
+        'power': ['h_hr', 'h_iso', 'h_pa', 'h_ab'],
+        'discipline': ['h_swing', 'h_chase', 'h_zone_swing', 'h_pitches', 'h_zone_known',
+                       'h_inside', 'h_outside'],
+        'contact': ['h_contact', 'h_zone_contact', 'h_outside_contact', 'h_swings',
+                    'h_inside_swings', 'h_outside_swings'],
+        'outcomes': ['h_walk', 'h_k', 'h_obp', 'h_pa', 'h_obp_den'],
+        'tendencies': profile_names(dict(spec, arm='tendencies')),
+        'lineup': ['h_lineup_slot'],
+        'speed': ['h_sprint_speed', 'h_competitive_runs'],
+    }
+
+
 def contract(kind, arm, selection):
     if kind not in ('selection', 'result') or arm not in ARMS:
         raise ValueError('Expected one isolated hitter experiment')
@@ -31,6 +63,9 @@ def contract(kind, arm, selection):
 def schema(base, spec):
     """Exactly one change to the frozen schema, including identity removal."""
     columns, cats = list(base['feature_columns']), list(base['categorical_columns'])
+    if 'identity' in spec.get('groups', []):
+        columns.append('batter_id')
+        cats.append('batter_id')
     if spec['arm'] == 'identity':
         for names in (columns, cats):
             if spec['kind'] == 'selection':
@@ -43,6 +78,12 @@ def schema(base, spec):
 
 
 def profile_names(spec):
+    if spec['arm'] == 'profile':
+        mapping = group_columns(spec)
+        return list(dict.fromkeys(c for g in spec['groups'] for c in mapping[g] if c != 'batter_id'))
+    if spec['arm'] == 'overall':
+        return profile_names(dict(spec, arm='offense')) + ['h_' + name for name in
+            (*ZONE_RATES, *ZONE_RATES.values())]
     if spec['arm'] == 'lineup':
         return ['h_lineup_slot']
     if spec['arm'] == 'speed':
@@ -127,6 +168,14 @@ class HitterProfiles:
 
     def __init__(self, events, spec):
         self.spec = spec
+        if spec['arm'] == 'profile':
+            groups = spec['groups']
+            parts = ['overall'] if set(groups) & {'power','discipline','contact','outcomes'} else []
+            parts.extend(g for g in ('tendencies','speed') if g in groups)
+            self.parts = [HitterProfiles(events, dict(spec, arm=g)) for g in parts]
+            if 'lineup' in groups:
+                self.slots = lineup_slots(events)
+            return
         if spec['arm'] == 'speed':
             self.speed = speed_table(spec['prior_weight'])
             return
@@ -146,7 +195,16 @@ class HitterProfiles:
                      & ~frame.pitch_type.isin(['PO', 'UN', 'UNKNOWN']))
         physical = frame.loc[valid].reset_index(drop=True)
         stats = discipline(physical)
-        if spec['arm'] in ('offense', 'power', 'discipline'):
+        if spec['arm'] == 'overall':
+            inside = physical.zone.isin(range(1, 10)) & stats.pitches.eq(1)
+            outside = stats.outside.eq(1)
+            stats['inside'] = inside.astype(float)
+            stats['inside_swings'] = stats.swings * inside
+            stats['outside_swings'] = stats.swings * outside
+            stats['zone_swing'] = stats.inside_swings
+            stats['zone_contact'] = stats.contact * inside
+            stats['outside_contact'] = stats.contact * outside
+        if spec['arm'] in ('offense', 'power', 'discipline', 'overall'):
             stats.index = frame.index[valid]
             values = pd.concat([pa_counts(frame), stats.reindex(frame.index, fill_value=0)], axis=1)
             self.league = cumulative(frame, values, [])
@@ -177,6 +235,14 @@ class HitterProfiles:
         return pd.concat(parts, axis=1).copy()
 
     def transform(self, query):
+        if self.spec['arm'] == 'profile':
+            out = pd.DataFrame(index=query.index)
+            if self.parts:
+                out = pd.concat([part.transform(query) for part in self.parts], axis=1)
+            if hasattr(self, 'slots'):
+                out['h_lineup_slot'] = (query.h_lineup_slot if 'h_lineup_slot' in query else
+                    self.slots.reindex(pd.MultiIndex.from_frame(query[KEY])).to_numpy())
+            return out[profile_names(self.spec)]
         if self.spec['arm'] == 'lineup':
             slots = self.slots.reindex(pd.MultiIndex.from_frame(query[KEY]))
             return pd.DataFrame({'h_lineup_slot': slots.to_numpy()}, index=query.index)
@@ -190,10 +256,13 @@ class HitterProfiles:
         counts = earlier(self.player, query, self.keys)
         weight = self.spec['prior_weight']
         output = {}
-        if self.spec['arm'] in ('offense', 'power', 'discipline'):
+        if self.spec['arm'] in ('offense', 'power', 'discipline', 'overall'):
             league = earlier(self.league, query, [])
             output['h_zone_known'] = counts.zone_known
-            for name, den in (PA_RATES | DISCIPLINE).items():
+            rates = PA_RATES | DISCIPLINE
+            if self.spec['arm'] == 'overall':
+                rates.update(ZONE_RATES)
+            for name, den in rates.items():
                 prior = league[name] / league[den].replace(0, np.nan)
                 output['h_' + name] = (counts[name] + weight * prior) / (counts[den] + weight)
                 output['h_' + den] = counts[den]
@@ -219,6 +288,6 @@ class HitterProfiles:
                         output[key] = value
         return pd.DataFrame(output, index=query.index, dtype='float32')[profile_names(self.spec)]
 
-    def lookup(self, date, batter, hand, pitch_type):
-        query = pd.DataFrame([dict(game_date=date, batter=batter, p_throws=hand, pitch_type=pitch_type)])
+    def lookup(self, date, batter, hand, pitch_type, slot=np.nan):
+        query = pd.DataFrame([dict(game_date=date, batter=batter, p_throws=hand, pitch_type=pitch_type, h_lineup_slot=slot)])
         return self.transform(query).iloc[0].to_dict()

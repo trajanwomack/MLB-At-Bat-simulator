@@ -123,12 +123,17 @@ class FeatureHistoryStore:
         for kind, manifest in [('selection', selection_manifest), ('result', result_manifest)]:
             if 'hitter_contract' not in manifest:
                 continue
-            from .hitter_profiles import HitterProfiles, contract, profile_names
+            from .hitter_profiles import HitterProfiles, contract, profile_names, profile_contract
             spec = manifest['hitter_contract']
-            if spec != contract(kind, spec['arm'], selection_manifest):
+            expected = (profile_contract(selection_manifest, spec['groups'])
+                        if kind == 'selection' and spec['arm'] == 'profile'
+                        else contract(kind, spec['arm'], selection_manifest))
+            if spec != expected:
                 raise ValueError('Incompatible hitter feature contract')
             columns = manifest['feature_columns']
             needs_id = (kind == 'selection') == (spec['arm'] == 'identity')
+            if spec['arm'] == 'profile':
+                needs_id = 'identity' in spec['groups']
             if (('batter_id' in columns) != needs_id or
                     ('batter_id' in manifest['categorical_columns']) != needs_id or
                     [col for col in columns if col.startswith('h_')] != profile_names(spec)):
@@ -140,7 +145,7 @@ class FeatureHistoryStore:
 
     def lineup_slot(self, key):
         for profile in self._hitter_profiles.values():
-            if profile.spec['arm'] == 'lineup':
+            if hasattr(profile, 'slots'):
                 value = profile.slots.at[key]
                 return None if pd.isna(value) else int(value)
         return None
@@ -291,9 +296,12 @@ class PrePitchFeatureProvider:
         profiles = self.store._hitter_profiles.get(kind)
         if profiles is None:
             return {}
-        if profiles.spec['arm'] == 'lineup':
+        slot = np.nan
+        if hasattr(profiles, 'slots'):
             slot = self.request.lineup_slot if self.query_key is None else self.store.lineup_slot(self.query_key)
-            return {'h_lineup_slot': np.nan if slot is None else slot}
+            slot = np.nan if slot is None else slot
+            if profiles.spec['arm'] == 'lineup':
+                return {'h_lineup_slot': slot}
         if profiles.spec['arm'] != 'tendencies':
             pitch_type = None
         # The provider is bound to one scenario. No observed table is updated.
@@ -301,7 +309,7 @@ class PrePitchFeatureProvider:
             self._profile_cache = {}
         key = kind, state.batter_id, state.pitcher_hand, pitch_type
         if key not in self._profile_cache:
-            self._profile_cache[key] = profiles.lookup(self.query_date, *key[1:])
+            self._profile_cache[key] = profiles.lookup(self.query_date, *key[1:], slot=slot)
         return self._profile_cache[key]
 
     def selection_features(self, state):

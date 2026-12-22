@@ -86,10 +86,13 @@ def augment(events, bundle, spec):
     extra = pd.concat(chunks)
     if not extra.index.equals(bundle.X.index):
         raise ValueError('Misaligned hitter rows')
-    return pd.concat([bundle.X, extra], axis=1)
+    result = pd.concat([bundle.X, extra], axis=1)
+    if 'identity' in spec.get('groups', []):
+        result['batter_id'] = bundle.metadata.batter.astype('string').astype(str)
+    return result
 
 
-def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_root=None):
+def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_root=None, timings=None):
     directory = require_private_model_directory(directory, project_root=project_root)
     root = Path(project_root or PROJECT_ROOT).resolve()
     if directory.is_relative_to(root / DEFAULT_RESULT):
@@ -108,8 +111,12 @@ def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_ro
         x = prepare_model_frame(frame.loc[mask], columns, cats)
         return _catboost().Pool(x, label=y.loc[mask].astype(str), cat_features=cats, thread_count=threads)
 
-    model.fit(pool(parts['train']), eval_set=pool(parts[PERIODS[0]]), use_best_model=True,
+    train, development = pool(parts['train']), pool(parts[PERIODS[0]])
+    started = perf_counter()
+    model.fit(train, eval_set=development, use_best_model=True,
               early_stopping_rounds=config.early_stopping_rounds, verbose=50)
+    if timings is not None:
+        timings['fit_seconds'] = perf_counter() - started
     directory.mkdir()
     model.save_model(str(directory / 'model.cbm'))
     # Save only a small schema-matched example for private historical inference.

@@ -90,7 +90,7 @@ class LocalArtifacts:
         for kind, path in [('selection', selection), ('result', result)]:
             if (path / 'model_manifest.json').is_file():
                 manifest = self.manifest(kind)
-                if manifest.get('hitter_contract', {}).get('arm') == 'speed':
+                if 'speed_snapshot_sha256' in manifest.get('hitter_contract', {}):
                     from .hitter_context import SPEED_FILE
                     files.append(SPEED_FILE)
         return str(source), str(selection), str(result), tuple(map(stamp, files))
@@ -100,7 +100,7 @@ class LocalArtifacts:
         import pyarrow.parquet as pq
         if key in ('selection', 'result'):
             manifest = self.manifest(key)
-            if manifest.get('hitter_contract', {}).get('arm') == 'speed':
+            if 'speed_snapshot_sha256' in manifest.get('hitter_contract', {}):
                 from .hitter_context import speed_table
                 speed_table(manifest['hitter_contract']['prior_weight'])
             weights = self.model(key) / 'model.cbm'

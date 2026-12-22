@@ -16,7 +16,7 @@ from .expanded_validation import context_seed, digest, write_json
 from .feature_history import FeatureHistoryStore
 from .hitter_evaluation import paired_gain
 from .hitter_experiment import EVENTS, LOGS, SOURCE_COLUMNS, PERIODS, frozen_models, new_run
-from .hitter_profiles import VERSION, HitterProfiles, contract, schema
+from .hitter_profiles import VERSION, HitterProfiles, contract, profile_contract, schema
 from .matchup_validation import first_known_meeting_cohort
 from .simulation_runner import TrainedSimulationWorkspace
 from .simulation_validation import ENDINGS
@@ -31,7 +31,10 @@ def load_evaluated(path, models):
     kind, arm = spec['kind'], spec['arm']
     base = models[kind].model.manifest
     evaluated = report['arms'][arm]
-    if (spec != contract(kind, arm, models['selection'].model.manifest)
+    selection = models['selection'].model.manifest
+    expected = (profile_contract(selection, spec['groups']) if arm == 'profile' and kind == 'selection'
+                else contract(kind, arm, selection))
+    if (spec != expected
             or report['version'] != VERSION or report['kind'] != kind
             or not all(period in evaluated for period in PERIODS)
             or report['baseline_sha256'] != base['model_sha256']
@@ -42,7 +45,7 @@ def load_evaluated(path, models):
             or manifest['classes'] != base['classes']
             or manifest.get('taxonomy') != base.get('taxonomy')
             or schema(base, spec) != (manifest['feature_columns'], manifest['categorical_columns'])):
-        raise ValueError('Expected a scored single-arm challenger against the frozen baseline')
+        raise ValueError('Expected a scored challenger against the frozen baseline')
     loader = (PreparedModelAdapter.from_pitch_selection if kind == 'selection'
               else PreparedModelAdapter.from_pitch_result)
     return kind, loader(path)
