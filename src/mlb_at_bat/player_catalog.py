@@ -63,7 +63,7 @@ class PlayerCatalog:
             if Path(name).name != name:
                 raise ValueError('Catalog source response path must remain within its snapshot')
             source_path = path.parent / name
-            if not source_path.is_file() or hashlib.sha256(source_path.read_bytes()).hexdigest() != expected:
+            if source_path.is_symlink() or not source_path.is_file() or hashlib.sha256(source_path.read_bytes()).hexdigest() != expected:
                 raise ValueError('Verified catalog source response checksum mismatch')
         return cls([PlayerIdentity(**p) for p in data['players']], source=data['source'], fetched_at=data['fetched_at'])
 

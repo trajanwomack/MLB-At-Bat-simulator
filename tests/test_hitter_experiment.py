@@ -38,7 +38,11 @@ def test_pa_bookkeeping():
 
 @pytest.mark.parametrize('arm', ARMS)
 @pytest.mark.parametrize('kind', ['selection', 'result'])
-def test_training_serving_parity_and_fixed_simulated_profiles(kind, arm):
+def test_training_serving_parity_and_fixed_simulated_profiles(kind, arm, monkeypatch):
+    if arm == 'speed':
+        fixture = pd.DataFrame(dict(h_sprint_speed=[27.2], h_competitive_runs=[25]),
+                               index=[20], dtype='float32')
+        monkeypatch.setattr('mlb_at_bat.hitter_profiles.speed_table', lambda _: fixture)
     m1, m2 = manifests()
     frame = source()
     spec = contract(kind, arm, m1)
@@ -71,7 +75,7 @@ def test_training_serving_parity_and_fixed_simulated_profiles(kind, arm):
 
 
 @pytest.mark.parametrize('kind', ['selection', 'result'])
-@pytest.mark.parametrize('arm', ['offense', 'tendencies'])
+@pytest.mark.parametrize('arm', ['offense', 'power', 'discipline', 'tendencies'])
 def test_cutoffs_doubleheaders_missing_support_and_future_mutation(kind, arm):
     frame = source()
     spec = contract(kind, arm, manifests()[0])
@@ -84,7 +88,11 @@ def test_cutoffs_doubleheaders_missing_support_and_future_mutation(kind, arm):
     modified = HitterProfiles(changed, spec)
     a = original.lookup(date, 20, 'R', 'FF')
     pd.testing.assert_series_equal(pd.Series(a), pd.Series(modified.lookup(date, 20, 'R', 'FF')))
-    if arm == 'offense':
+    if arm == 'power':
+        assert a['h_pa'] == 0 and original.lookup(date, 21, 'R', 'FF')['h_ab'] == 1
+    elif arm == 'discipline':
+        assert a['h_swings'] == 1 and a['h_zone_known'] == 1
+    elif arm == 'offense':
         assert a['h_outside'] == 0 and a['h_pa'] == 0 and a['h_zone_known'] == 1
         assert original.lookup(date, 21, 'R', 'FF')['h_iso'] == 1
         assert np.isnan(original.lookup(date, 21, 'R', 'FF')['h_chase'])
@@ -166,6 +174,9 @@ def test_tiny_synthetic_private_fit_reload(tmp_path, kind):
     p, _ = predict(adapter, frame, parts['september_repeated_diagnostic'], 1)
     np.testing.assert_allclose(p.sum(axis=1), 1)
     assert adapter.model.manifest['hitter_contract'] == spec
+    examples = pd.read_parquet(directory / kind / 'example_features.parquet')
+    assert list(examples) == adapter.model.manifest['feature_columns']
+    np.testing.assert_allclose(adapter.predict_proba(examples), p)
     with pytest.raises(ValueError):
         new_run(tmp_path / 'public')
 

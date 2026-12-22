@@ -105,7 +105,8 @@ See [the sprint completion report](reports/sprint-2.md) and
 [the full model evaluation](reports/pitch-result-2026.md).
 
 The [hitter experiment workflow](docs/hitter-experiments.md) isolates identity,
-overall offense and pitch-specific tendencies for each model. See the
+power, discipline, pitch-specific tendencies, lineup slot and sprint speed.
+See the [feature coverage and lineup audit](reports/hitter-context-2026.md) and the
 [frozen replay and statistical comparison](reports/hitter-audit-2026.md).
 The default simulator continues to use the original weights.
 
@@ -130,8 +131,10 @@ streamlit run scripts/model_dashboard.py --server.address 127.0.0.1 --browser.ga
 ```
 
 Report-only mode reads approved aggregate summaries and requires no weights.
-Private historical prediction mode requires explicitly supplied private model
-and prepared-feature paths. Nothing is downloaded or fabricated when missing.
+Open [Local artifact settings](docs/local-artifacts.md) in the sidebar to
+select local model directories, verified catalog, event and PA tables, and
+optional prepared features across all four private modes. Relative paths
+start at the repository root. The dashboard never downloads missing files.
 VS Code review cells in `exploratory analysis.py` open Sprint 2 aggregate results
 without retraining.
 

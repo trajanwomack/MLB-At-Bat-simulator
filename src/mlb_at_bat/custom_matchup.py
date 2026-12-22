@@ -42,6 +42,7 @@ class MatchupRequest:
     physical_pitches_today: int = 0
     prior_matchup_pa: int = 0
     batter_hand: str | None = None
+    lineup_slot: int | None = None
 
     def __post_init__(self):
         object.__setattr__(self, 'as_of', _date(self.as_of).date())
@@ -51,6 +52,11 @@ class MatchupRequest:
             occupied_bases=self.occupied_bases, pitcher_score_lead=self.pitcher_score_lead,
             physical_pitches_today=self.physical_pitches_today, prior_matchup_pa=self.prior_matchup_pa)
         object.__setattr__(self, 'occupied_bases', tuple(self.occupied_bases))
+        if self.lineup_slot is not None:
+            if (isinstance(self.lineup_slot, bool) or not isinstance(self.lineup_slot, Integral)
+                    or not 1 <= self.lineup_slot <= 9):
+                raise ValueError('Lineup slot must be 1–9 or unavailable')
+            object.__setattr__(self, 'lineup_slot', int(self.lineup_slot))
         if self.pitcher_id == self.batter_id:
             raise ValueError('Pitcher and hitter must be different players in a matchup')
         if self.batter_hand not in {None, 'L', 'R'}:
@@ -297,7 +303,7 @@ def observed_context_request(store, key):
         pitcher_score_lead=int(row.fld_score-row.bat_score),balls=int(row.balls),strikes=int(row.strikes),
         physical_pitches_today=int((_physical(supplied)&supplied.pitcher.eq(row.pitcher)).sum()),
         prior_matchup_pa=int(before.loc[before.pitcher.eq(row.pitcher)&before.batter.eq(row.batter),'at_bat_number'].nunique()),
-        batter_hand=str(row.stand))
+        batter_hand=str(row.stand), lineup_slot=store.lineup_slot(key))
     return request, ObservedGameHistory(_keys(before),_keys(prefix))
 
 

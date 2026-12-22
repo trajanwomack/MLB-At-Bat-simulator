@@ -98,8 +98,8 @@ mlb-data build-player-catalog --input data/processed/game_logs_2026/pitch_events
 ```
 
 Existing snapshots are preserved. For a later refresh choose a new versioned
-directory and pass its catalog to CLI/API or the dashboard's local metadata
-settings. Only this explicit preparation command contacts the metadata API;
+directory and pass its catalog to CLI/API or the dashboard's
+[Local artifact settings](local-artifacts.md). Only this explicit preparation command contacts the metadata API;
 browsing and simulating do not automatically fetch metadata.
 
 For example, choose available supported IDs and run:

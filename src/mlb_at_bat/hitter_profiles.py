@@ -5,11 +5,13 @@ import numpy as np
 import pandas as pd
 
 from .data import OUTCOMES
-from .pitch_features import SWINGS, WHIFFS, TAKES, _prior_daily
+from .hitter_context import SPEED_DIGEST, lineup_slots, speed_table
+from .pitch_features import KEY, SWINGS, WHIFFS, TAKES, _prior_daily
 from .pitch_result_labels import EXCLUDED_RESUMED_GAMES, engineer_pitch_result_labels
 
 VERSION = 'hitter-2026-v1'
-ARMS = ('identity', 'offense', 'tendencies')
+SCREEN_ARMS = ('identity', 'power', 'discipline', 'tendencies', 'lineup', 'speed')
+ARMS = (*SCREEN_ARMS, 'offense')  # Legacy combined block is opt-in only.
 PA_RATES = {'hr': 'pa', 'iso': 'ab', 'obp': 'obp_den', 'walk': 'pa', 'k': 'pa'}
 DISCIPLINE = {'swing': 'pitches', 'contact': 'swings', 'chase': 'outside'}
 
@@ -17,8 +19,13 @@ DISCIPLINE = {'swing': 'pitches', 'contact': 'swings', 'chase': 'outside'}
 def contract(kind, arm, selection):
     if kind not in ('selection', 'result') or arm not in ARMS:
         raise ValueError('Expected one isolated hitter experiment')
-    return dict(version=VERSION, kind=kind, arm=arm, pitch_classes=selection['classes'],
+    spec = dict(version=VERSION, kind=kind, arm=arm, pitch_classes=selection['classes'],
                 mapping=selection['taxonomy']['mapping'], prior_weight=20)
+    if arm == 'speed':
+        spec.update(speed_season=2025, speed_snapshot_sha256=SPEED_DIGEST)
+    if arm == 'lineup':
+        spec['lineup_policy'] = 'prior-turns-with-returning-player-anchors-v1'
+    return spec
 
 
 def schema(base, spec):
@@ -36,6 +43,15 @@ def schema(base, spec):
 
 
 def profile_names(spec):
+    if spec['arm'] == 'lineup':
+        return ['h_lineup_slot']
+    if spec['arm'] == 'speed':
+        return ['h_sprint_speed', 'h_competitive_runs']
+    if spec['arm'] == 'power':
+        return ['h_hr', 'h_iso', 'h_pa', 'h_ab']
+    if spec['arm'] == 'discipline':
+        return ['h_walk', 'h_k', 'h_swing', 'h_contact', 'h_chase', 'h_pa',
+                'h_pitches', 'h_swings', 'h_zone_known', 'h_outside']
     if spec['arm'] == 'offense':
         return ['h_' + k for k in (*PA_RATES, *DISCIPLINE, 'pa', 'ab', 'obp_den',
                                     'pitches', 'swings', 'zone_known', 'outside')]
@@ -111,6 +127,12 @@ class HitterProfiles:
 
     def __init__(self, events, spec):
         self.spec = spec
+        if spec['arm'] == 'speed':
+            self.speed = speed_table(spec['prior_weight'])
+            return
+        if spec['arm'] == 'lineup':
+            self.slots = lineup_slots(events)
+            return
         self.keys = ['batter']
         frame = events.reset_index(drop=True).copy(deep=False)
         frame['game_date'] = pd.to_datetime(frame.game_date).dt.normalize()
@@ -124,7 +146,7 @@ class HitterProfiles:
                      & ~frame.pitch_type.isin(['PO', 'UN', 'UNKNOWN']))
         physical = frame.loc[valid].reset_index(drop=True)
         stats = discipline(physical)
-        if spec['arm'] == 'offense':
+        if spec['arm'] in ('offense', 'power', 'discipline'):
             stats.index = frame.index[valid]
             values = pd.concat([pa_counts(frame), stats.reindex(frame.index, fill_value=0)], axis=1)
             self.league = cumulative(frame, values, [])
@@ -155,10 +177,20 @@ class HitterProfiles:
         return pd.concat(parts, axis=1).copy()
 
     def transform(self, query):
+        if self.spec['arm'] == 'lineup':
+            slots = self.slots.reindex(pd.MultiIndex.from_frame(query[KEY]))
+            return pd.DataFrame({'h_lineup_slot': slots.to_numpy()}, index=query.index)
+        if self.spec['arm'] == 'speed':
+            rows = self.speed.reindex(query.batter)
+            rows.index = query.index
+            # Entire prior-year snapshot must predate the scenario.
+            rows.loc[~pd.to_datetime(query.game_date).dt.year.gt(self.spec['speed_season'])] = np.nan
+            rows['h_competitive_runs'] = rows.h_competitive_runs.fillna(0)
+            return rows
         counts = earlier(self.player, query, self.keys)
         weight = self.spec['prior_weight']
         output = {}
-        if self.spec['arm'] == 'offense':
+        if self.spec['arm'] in ('offense', 'power', 'discipline'):
             league = earlier(self.league, query, [])
             output['h_zone_known'] = counts.zone_known
             for name, den in (PA_RATES | DISCIPLINE).items():

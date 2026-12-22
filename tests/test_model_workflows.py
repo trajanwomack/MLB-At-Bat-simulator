@@ -187,4 +187,4 @@ def test_optional_dashboard_report_and_idle_prediction_modes_do_not_load_weights
     assert len(app.dataframe) >= 3
     app.sidebar.radio[0].set_value('Private historical predictions').run(timeout=20)
     assert not app.exception
-    assert len(app.button) == 1
+    assert len(app.main.button) == 1

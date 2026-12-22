@@ -32,6 +32,8 @@ def register_model_commands(commands):
     custom.add_argument('--workload', type=int, default=0)
     custom.add_argument('--prior-encounters', type=int, default=0)
     custom.add_argument('--batter-hand', choices=['L','R'])
+    custom.add_argument('--lineup-slot', type=int, choices=range(1, 10),
+                        help='Explicit batting order for lineup models. Omit when unknown.')
     custom.add_argument('--history', type=Path, help='Optional private JSON with complete genuine prior_event_keys/pa_prefix_keys')
     custom.add_argument('--n', type=int, default=100)
     custom.add_argument('--seed', type=int, default=42)
@@ -333,7 +335,7 @@ def _simulate_matchup(args):
         inning=args.inning,inning_half=args.inning_half,outs=args.outs,
         occupied_bases=tuple(str(i) in args.bases for i in (1,2,3)),
         pitcher_score_lead=args.score_lead,balls=args.balls,strikes=args.strikes,
-        physical_pitches_today=args.workload,prior_matchup_pa=args.prior_encounters,batter_hand=args.batter_hand)
+        physical_pitches_today=args.workload,prior_matchup_pa=args.prior_encounters,batter_hand=args.batter_hand,lineup_slot=args.lineup_slot)
     history = None
     if args.history:
         path = private_artifact_path(args.history)

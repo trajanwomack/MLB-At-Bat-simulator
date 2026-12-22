@@ -1,5 +1,4 @@
 """Optional local model report dashboard; launch with Streamlit, not Python."""
-from pathlib import Path
 import json
 
 import pandas as pd
@@ -7,6 +6,8 @@ import streamlit as st
 
 from mlb_at_bat.model_reports import PROJECT_ROOT, discover_reports, load_model_report
 from mlb_at_bat.model_cli import predict_private_examples
+from mlb_at_bat.local_artifacts import render_settings, stamp
+from mlb_at_bat.player_catalog import PlayerCatalog
 
 
 def _sprint21_diagnostics():
@@ -43,21 +44,18 @@ def _sprint21_diagnostics():
             st.caption('September was examined previously. Noncompletion remains missing mass; completed-only lengths can be biased. Ball in play is unresolved, and empirical details are not validated physical trajectories.')
 
 
-@st.cache_resource(show_spinner='Loading private models and historical snapshots...')
-def _simulation_workspace(input_path, selection_dir, result_dir, source_mtime, min_support):
+@st.cache_resource(max_entries=1, show_spinner='Loading private models and historical snapshots...')
+def _simulation_workspace(input_path, selection_dir, result_dir, file_stamps, min_support):
     # Only called after the explicit trained-simulation button is pressed.
     from mlb_at_bat.simulation_runner import TrainedSimulationWorkspace
     return TrainedSimulationWorkspace.from_paths(input_path,
         selection_directory=selection_dir, result_directory=result_dir, min_support=min_support)
 
 
-def _trained_simulation_panel():
+def _trained_simulation_panel(settings):
     st.subheader('Private trained-model PA simulation')
     st.write('This mode samples the actual available frozen models and empirical training-only detail donors. '
              'Ball in play remains unresolved. It is a diagnostic statistical simulation, not a validated physical model.')
-    input_path = st.text_input('Complete observed event history', 'data/processed/game_logs_2026/pitch_events.parquet')
-    selection_dir = st.text_input('Selection model directory', 'data/models/pitch_selection_catboost')
-    result_dir = st.text_input('Result model directory', 'data/models/pitch_result_catboost_2026_v1')
     game_pk = st.number_input('Game ID', min_value=1, value=1, step=1)
     at_bat = st.number_input('PA number', min_value=1, value=1, step=1)
     pitch_number = st.number_input('Starting pitch number', min_value=1, value=1, step=1)
@@ -67,11 +65,10 @@ def _trained_simulation_panel():
     min_support = st.number_input('Preferred donor support', min_value=1, value=20, step=1)
     if st.button('Run trained-model PA simulation'):
         try:
-            source = Path(input_path)
+            source = settings.table('events')
             if not source.is_file():
                 raise ValueError('Observed history is unavailable; supply the private event table. No download is attempted.')
-            workspace = _simulation_workspace(str(source.resolve()), selection_dir, result_dir,
-                                             source.stat().st_mtime_ns, int(min_support))
+            workspace = _simulation_workspace(*settings.workspace_args(), int(min_support))
             batch = workspace.simulate((int(game_pk), int(at_bat), int(pitch_number)),
                                        n=int(n), seed=int(seed), max_events=int(max_events))
         except (ValueError, OSError, RuntimeError, ImportError) as exc:
@@ -107,21 +104,26 @@ def _player_labels(kind):
     return {int(row.player_id): str(row.player_name) for row in names.itertuples()}
 
 
-def _matchup_explorer():
+def _matchup_explorer(settings):
     from mlb_at_bat.pitch_visualization import DISPLAY_NOTICE, display_pitches, pitch_scene
     st.subheader('Pitcher versus hitter · pitch-by-pitch explorer')
     st.write('Choose a supported historical matchup and starting context, then sample the frozen models. '
              'Selecting players does not measure accuracy; accuracy requires comparison with observed outcomes over many pitches.')
-    source = PROJECT_ROOT / 'data/processed/game_logs_2026/pitch_events.parquet'
-    pa_path = PROJECT_ROOT / 'data/processed/game_logs_2026/plate_appearances.parquet'
+    source, pa_path = settings.table('events'), settings.table('pa')
+    catalog_path = settings.private('catalog')
     if not pa_path.is_file() or not source.is_file():
         st.info('Install the season game tables locally to browse matchups. Private models are also required to simulate; no predictions are fabricated.')
         return
-    catalog = _matchup_catalog(str(pa_path), pa_path.stat().st_mtime_ns)
+    catalog = _matchup_catalog(str(pa_path), stamp(pa_path))
     if catalog.empty:
         st.info('No supported September matchup contexts are available.')
         return
-    pitchers, hitters = _player_labels('pitchers'), _player_labels('hitters')
+    if catalog_path.is_file():
+        verified = PlayerCatalog.load(catalog_path, project_root=settings.root)
+        pitchers = hitters = {k: v.name for k, v in verified.players.items()}
+    else:
+        st.caption('Verified catalog unavailable. Historical labels use local player exports and IDs.')
+        pitchers, hitters = _player_labels('pitchers'), _player_labels('hitters')
     def label(identity, names):
         return f'{names.get(int(identity), "Player")} · {int(identity)}'
     left, right = st.columns(2)
@@ -144,13 +146,19 @@ def _matchup_explorer():
                'No current-pitch location input is needed or permitted for these predictions.')
     n = st.number_input('PA simulations', min_value=1, max_value=250, value=20, step=1)
     seed = st.number_input('Random seed', min_value=0, value=42, step=1)
-    signature = (int(row.game_pk), int(row.at_bat_number), int(row.starting_pitch_number), int(n), int(seed), source.stat().st_mtime_ns)
+    workspace_args = settings.workspace_args()
+    signature = (int(row.game_pk), int(row.at_bat_number), int(row.starting_pitch_number),
+                 int(n), int(seed), workspace_args, stamp(pa_path), stamp(catalog_path))
     if st.button('Simulate selected matchup', type='primary'):
         try:
-            workspace = _simulation_workspace(str(source), str(PROJECT_ROOT/'data/models/pitch_selection_catboost'),
-                str(PROJECT_ROOT/'data/models/pitch_result_catboost_2026_v1'), source.stat().st_mtime_ns, 20)
+            st.session_state.pop('matchup_run', None)
+            workspace = _simulation_workspace(*workspace_args, 20)
             # Primary explorer starts at the actual 0–0 context; never invent a prefix.
             provider, state = workspace.store.from_observed_query(signature[:3])
+            if (state.pitcher_id, state.batter_id) != (int(row.pitcher), int(row.batter)):
+                raise ValueError('Player identities disagree between the PA and pitch-event tables.')
+            if provider is not None and pd.Timestamp(provider.query_date) != pd.Timestamp(row.game_date):
+                raise ValueError('Game dates disagree between the PA and pitch-event tables.')
             observed = workspace.store._games[int(row.game_pk)]
             observed = observed.loc[observed.at_bat_number.eq(int(row.at_bat_number))]
             from mlb_at_bat.pitch_result_labels import engineer_pitch_result_labels
@@ -196,10 +204,40 @@ def _matchup_explorer():
             st.caption('Reused September diagnostic, not a fresh test or player-specific accuracy estimate.')
 
 
+def _historical_predictions(settings):
+    st.subheader('Prepared historical examples')
+    st.write('Choose a model and use compatible pre-pitch features. Raw game logs cannot replace prepared examples.')
+    kind = st.selectbox('Private model kind', ['selection', 'result'])
+    directory, features = settings.model(kind), settings.prepared(kind)
+    st.caption(f'Model · {directory.relative_to(settings.root)}')
+    st.caption(f'Prepared features · {features.relative_to(settings.root)}')
+    if st.button('Run actual historical predictions'):
+        settings.manifest(kind)
+        probabilities = predict_private_examples(kind, directory, features)
+        st.dataframe(probabilities.head(100), width='stretch')
+        st.caption(f'Displaying up to 100 of {len(probabilities):,} pitch-event predictions.')
+
+
 def main():
     st.set_page_config(page_title='MLB Model Evaluation', layout='wide')
     st.title('MLB pitch model evaluation')
     st.caption('Historical model evaluation and private repeated-pitch PA simulation. Balls in play remain unresolved; combined predictive quality requires further validation.')
+    mode = st.sidebar.radio('Mode', ['Report only', 'Matchup explorer', 'Custom matchup', 'Private historical predictions', 'Private trained PA simulation'])
+    settings = render_settings(st, PROJECT_ROOT)
+    if mode != 'Report only':
+        try:
+            if mode == 'Custom matchup':
+                from mlb_at_bat.custom_dashboard import render_custom_matchup
+                render_custom_matchup(settings, _simulation_workspace)
+            elif mode == 'Matchup explorer':
+                _matchup_explorer(settings)
+            elif mode == 'Private trained PA simulation':
+                _trained_simulation_panel(settings)
+            else:
+                _historical_predictions(settings)
+        except (ValueError, OSError, RuntimeError, ImportError, TypeError, KeyError, AttributeError) as exc:
+            st.error(f'Check Local artifact settings. {exc}')
+        return
     reports = discover_reports(PROJECT_ROOT / 'reports')
     if not reports:
         st.info('No aggregate reports found. Export evaluation summaries into reports/ first.')
@@ -207,14 +245,6 @@ def main():
     options = {('Pitch Result' if 'result' in name else 'Pitch Selection') + f' · {name}': path
                for name, path in reports.items()}
     choice = st.sidebar.selectbox('Model report', list(options))
-    mode = st.sidebar.radio('Mode', ['Report only', 'Matchup explorer', 'Custom matchup', 'Private historical predictions', 'Private trained PA simulation'])
-    if mode == 'Custom matchup':
-        from mlb_at_bat.custom_dashboard import render_custom_matchup
-        render_custom_matchup(PROJECT_ROOT, _simulation_workspace)
-        return
-    if mode == 'Matchup explorer':
-        _matchup_explorer()
-        return
     try:
         report = load_model_report(options[choice])
     except (ValueError, OSError) as exc:
@@ -257,23 +287,6 @@ def main():
         st.line_chart(populated.set_index('mean_probability')[['observed_frequency', 'perfect_calibration']])
         st.dataframe(frame[['lower', 'upper', 'count', 'mean_probability', 'observed_frequency', 'absolute_gap']], width='stretch')
     st.caption('Aggregate calibration does not guarantee calibration for rare outcomes or a particular matchup. Empty or small bins require care. Observed history advances between dates while model parameters stay frozen.')
-    if mode == 'Private historical predictions':
-        st.subheader('Prepared historical examples')
-        st.write('This mode requires local private weights and already prepared pre-pitch feature rows. Missing history or weights produces an error, never invented predictions. Raw logs are not an interchangeable input.')
-        model_kind = st.selectbox('Private model kind', ['selection', 'result'])
-        default_name = 'pitch_selection_catboost' if model_kind == 'selection' else 'pitch_result_catboost_2026_v1'
-        model_dir = st.text_input('Private model directory', f'data/models/{default_name}')
-        features = st.text_input('Prepared feature Parquet', f'data/models/{default_name}/example_features.parquet')
-        if st.button('Run actual historical predictions'):
-            try:
-                probabilities = predict_private_examples(model_kind, Path(model_dir), Path(features))
-            except (ValueError, OSError, RuntimeError, ImportError) as exc:
-                st.error(str(exc))
-            else:
-                st.dataframe(probabilities.head(100), width='stretch')
-                st.caption(f'Displaying up to 100 of {len(probabilities):,} actual prediction rows. Probabilities describe pitch events; they are not PA-outcome forecasts.')
-    elif mode == 'Private trained PA simulation':
-        _trained_simulation_panel()
     _sprint21_diagnostics()
     st.info('Private trained simulation uses explicit historical snapshots and training-only empirical joint details. It can stop on unsupported donor combinations; successful execution alone does not validate physical realism or future matchup accuracy.')
 

@@ -12,7 +12,7 @@ import pandas as pd
 from .artifact_security import PROJECT_ROOT, require_private_model_directory
 from .expanded_validation import digest, write_json
 from .hitter_evaluation import compare, review_period, statistical_comparator
-from .hitter_profiles import ARMS, VERSION, HitterProfiles, contract, schema
+from .hitter_profiles import ARMS, SCREEN_ARMS, VERSION, HitterProfiles, contract, schema
 from .pitch_features import build_pitch_features
 from .pitch_model import (TrainingConfig, _catboost, _selection_classifier,
                           evaluate_probabilities, prepare_model_frame)
@@ -112,6 +112,10 @@ def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_ro
               early_stopping_rounds=config.early_stopping_rounds, verbose=50)
     directory.mkdir()
     model.save_model(str(directory / 'model.cbm'))
+    # Save only a small schema-matched example for private historical inference.
+    example_index = y.loc[parts[PERIODS[1]]].index[:64]
+    examples = prepare_model_frame(frame.loc[example_index], columns, cats)
+    examples.to_parquet(directory / 'example_features.parquet', index=False)
     # Explicit allowlist avoids inheriting obsolete block definitions and provenance.
     manifest = {k: base[k] for k in ('classes', 'source', 'history_protocol')}
     if selection:
@@ -122,7 +126,7 @@ def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_ro
         feature_columns=columns, categorical_columns=cats, selected_feature_block=spec['arm'],
         refit_after_selection=False, catboost_version=_catboost().__version__,
         implementation_sha256={name: digest(Path(__file__).with_name(name + '.py'))
-            for name in ('hitter_experiment', 'hitter_profiles', 'feature_history',
+            for name in ('hitter_experiment', 'hitter_profiles', 'hitter_context', 'feature_history',
                          'pitch_features', 'pitch_result_features', 'pitch_model', 'pitch_result_model')})
     write_json(directory / 'model_manifest.json', manifest)
     loader = (PreparedModelAdapter.from_pitch_selection if selection else
@@ -143,6 +147,9 @@ def predict(adapter, frame, mask, threads):
 
 
 def run_screen(kind, output, arms, threads):
+    if 'speed' in arms:
+        from .hitter_context import speed_table
+        speed_table(20)  # Fail before fitting any arm if the private snapshot is unavailable.
     models = frozen_models()
     base = models[kind].model.manifest
     selection = models['selection'].model.manifest
@@ -219,7 +226,7 @@ def main(argv=None):
         from .hitter_match import run_match
         run_match(args.candidate, args.output, args.contexts, args.replicates, args.seed)
     else:
-        arms = () if args.mode == 'audit' else ([args.arm] if args.arm else ARMS)
+        arms = () if args.mode == 'audit' else ([args.arm] if args.arm else SCREEN_ARMS)
         run_screen(args.kind, args.output, arms, args.threads)
     print(f'Aggregate results in {args.output}/aggregate.json')
 

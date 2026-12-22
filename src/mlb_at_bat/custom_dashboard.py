@@ -10,6 +10,7 @@ import streamlit as st
 
 from .custom_matchup import MatchupRequest, independent_player_choices
 from .player_catalog import PlayerCatalog
+from .local_artifacts import stamp
 from .pitch_visualization import DISPLAY_NOTICE, display_pitches, pitch_scene
 
 
@@ -31,14 +32,11 @@ def _history_bounds(path,mtime):
     return pd.Timestamp(dates.min()).date(),pd.Timestamp(dates.max()).date()
 
 
-def render_custom_matchup(project_root, load_workspace):
-    root=Path(project_root)
-    source=root/'data/processed/game_logs_2026/pitch_events.parquet'
-    with st.expander('Local metadata settings'):
-        catalog_value=st.text_input('Verified player catalog',str(root/'data/models/player_catalog_2026_v1/catalog.json'))
-    catalog_path=Path(catalog_value)
-    if not catalog_path.is_absolute():catalog_path=root/catalog_path
-    schema=root/'reports/pitch-model-2026/model_manifest.json'
+def render_custom_matchup(settings, load_workspace):
+    root = settings.root
+    source = settings.table('events')
+    catalog_path = settings.private('catalog')
+    schema = settings.model('selection') / 'model_manifest.json'
     st.subheader('Custom matchup · independent pitcher and hitter')
     st.write('Choose two supported players independently. A recorded matchup or prior meeting is not required. '
         'This mode begins a fresh 0–0 PA with zero pitches thrown in the hypothetical game and no earlier encounters in that game.')
@@ -47,17 +45,19 @@ def render_custom_matchup(project_root, load_workspace):
             'Run build-player-catalog explicitly to prepare metadata. No weights, metadata or predictions are fetched automatically.')
         return
     try:
-        _,last=_history_bounds(str(source),source.stat().st_mtime_ns)
-        train_end=date.fromisoformat(json.loads(schema.read_text())['config']['train_end'])
+        workspace_args = settings.workspace_args()
+        manifests = [settings.manifest(kind) for kind in ('selection', 'result')]
+        _,last = _history_bounds(str(source),stamp(source))
+        train_end = max(date.fromisoformat(m['config']['train_end']) for m in manifests)
         if last+timedelta(days=1)<train_end:
             st.info('Available history ends before the trained-model forecast window. Install later complete history.');return
         as_of=st.date_input('Profiles as of (exclusive cutoff)',value=last+timedelta(days=1),min_value=train_end,max_value=last+timedelta(days=1))
         if as_of is None:
             st.info('Choose an explicit historical cutoff date.');return
-        choices=_choices(str(source),source.stat().st_mtime_ns,str(catalog_path),catalog_path.stat().st_mtime_ns,
-            as_of.isoformat(),str(schema),schema.stat().st_mtime_ns,str(root))
+        choices=_choices(str(source),stamp(source),str(catalog_path),stamp(catalog_path),
+            as_of.isoformat(),str(schema),stamp(schema),str(root))
         catalog=PlayerCatalog.load(catalog_path,project_root=root)
-        if as_of<date.fromisoformat(json.loads(schema.read_text())['config']['validation_end']):
+        if as_of<max(date.fromisoformat(m['config']['validation_end']) for m in manifests):
             st.warning('This date falls in the frozen models’ model-selection period. Treat it as a retrospective scenario, not an honest historical test.')
     except (ValueError,OSError,ImportError) as exc:
         st.error(str(exc));return
@@ -94,8 +94,12 @@ def render_custom_matchup(project_root, load_workspace):
         if st.button('Bases empty preset'):
             st.session_state['custom_bases']=[]
         bases=st.multiselect('Occupied bases',[1,2,3],default=[],key='custom_bases')
-    st.caption('At the same initial state, the frozen pitch-selection model distinguishes hitters by batting side, '
-        'not identity. The pitch-result model also uses hitter identity and pitch-type history; later sequences can diverge.')
+    lineup_slot = None
+    if any('h_lineup_slot' in m['feature_columns'] for m in manifests):
+        slot = st.selectbox('Batting order', ['Unavailable', *range(1, 10)])
+        lineup_slot = None if slot == 'Unavailable' else int(slot)
+    identity = ['yes' if 'batter_id' in m['feature_columns'] else 'no' for m in manifests]
+    st.caption(f'Hitter ID used by selection model · {identity[0]}   /   result model · {identity[1]}')
     st.caption('Fresh appearance policy: count 0–0; workload 0; earlier encounters this game 0; no PA prefix. '
         'Rest and recent usage derive from each model’s prior-date history. '
         'Nonzero workload or intermediate counts require genuine history through the advanced API/CLI. '
@@ -105,17 +109,16 @@ def render_custom_matchup(project_root, load_workspace):
     seed=st.number_input('Custom random seed',min_value=0,value=42,step=1)
     try:
         request=MatchupRequest(int(pitcher),int(batter),as_of,inning=int(inning),inning_half=half,outs=int(outs),
-            occupied_bases=tuple(i in bases for i in (1,2,3)),pitcher_score_lead=int(score),batter_hand=side)
+            occupied_bases=tuple(i in bases for i in (1,2,3)),pitcher_score_lead=int(score),batter_hand=side,lineup_slot=lineup_slot)
     except ValueError as exc:
         st.error(str(exc));return
-    signature=(json.dumps(request.to_dict(),sort_keys=True),int(n),int(seed),source.stat().st_mtime_ns,
-        catalog.fingerprint,schema.stat().st_mtime_ns)
+    signature = (json.dumps(request.to_dict(), sort_keys=True), int(n), int(seed),
+                 catalog.fingerprint, workspace_args)
     if st.button('Simulate custom matchup',type='primary'):
         st.session_state.pop('custom_matchup_result',None)
         try:
             with st.spinner('Preparing profiles and sampling the frozen models...'):
-                workspace=load_workspace(str(source),str(root/'data/models/pitch_selection_catboost'),
-                    str(root/'data/models/pitch_result_catboost_2026_v1'),source.stat().st_mtime_ns,20)
+                workspace=load_workspace(*workspace_args, 20)
                 batch=workspace.simulate_matchup(request,catalog,n=int(n),seed=int(seed))
             st.session_state['custom_matchup_result']=(signature,batch)
         except (ValueError,OSError,RuntimeError,ImportError) as exc:

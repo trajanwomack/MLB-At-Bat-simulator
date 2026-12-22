@@ -138,6 +138,13 @@ class FeatureHistoryStore:
         self._snapshots = {}
         self._games = {game: rows for game, rows in self._frame.groupby('game_pk', sort=False)}
 
+    def lineup_slot(self, key):
+        for profile in self._hitter_profiles.values():
+            if profile.spec['arm'] == 'lineup':
+                value = profile.slots.at[key]
+                return None if pd.isna(value) else int(value)
+        return None
+
     def _daily(self, date):
         date = pd.Timestamp(date).normalize()
         if date not in self._snapshots:
@@ -284,7 +291,10 @@ class PrePitchFeatureProvider:
         profiles = self.store._hitter_profiles.get(kind)
         if profiles is None:
             return {}
-        if profiles.spec['arm'] == 'offense':
+        if profiles.spec['arm'] == 'lineup':
+            slot = self.request.lineup_slot if self.query_key is None else self.store.lineup_slot(self.query_key)
+            return {'h_lineup_slot': np.nan if slot is None else slot}
+        if profiles.spec['arm'] != 'tendencies':
             pitch_type = None
         # The provider is bound to one scenario. No observed table is updated.
         if not hasattr(self, '_profile_cache'):

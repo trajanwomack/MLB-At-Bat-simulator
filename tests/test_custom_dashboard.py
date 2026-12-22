@@ -19,8 +19,10 @@ def test_custom_ui_independent_selectors_explicit_run_cache_and_stale_hiding(mon
     private=tmp_path/'data/models/player_catalog_2026_v1';private.mkdir(parents=True)
     from dataclasses import asdict
     c=catalog();(private/'catalog.json').write_text(json.dumps(dict(format_version=1,source=c.source,fetched_at=c.fetched_at,players=[asdict(p) for p in c.players.values()])))
-    schema=tmp_path/'reports/pitch-model-2026';schema.mkdir(parents=True)
-    (schema/'model_manifest.json').write_text(json.dumps(manifests()[0]))
+    for name, manifest in zip(['pitch_selection_catboost', 'pitch_result_catboost_2026_v1'], manifests()):
+        schema = tmp_path / 'data/models' / name
+        schema.mkdir()
+        (schema / 'model_manifest.json').write_text(json.dumps(dict(manifest, model_file='model.cbm')))
     loads=[];requests=[]
     class Workspace:
         def __init__(self):self.service=MatchupHistoryService(FeatureHistoryStore(frame,*manifests()),c)

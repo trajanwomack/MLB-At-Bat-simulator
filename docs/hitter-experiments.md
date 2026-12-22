@@ -3,7 +3,8 @@
 The production defaults remain the frozen 74-feature pitch-selection model and
 78-feature pitch-result model. The [replay report](../reports/hitter-audit-2026.md)
 covers the existing weights and a statistical comparator. No challenger has
-been selected.
+been selected. See the [batting order and speed audit](../reports/hitter-context-2026.md)
+for source coverage and validation against official box scores.
 
 ## Protocol
 
@@ -15,8 +16,15 @@ feature list. The following changes are independent.
 | Arm | Model 1 selection | Model 2 result |
 | --- | --- | --- |
 | A · identity | Add categorical batter ID | Remove only categorical batter ID |
-| B · offense | Add overall historical rates and supports | Add the same block while retaining the existing hitter features |
-| C · tendencies | Add every candidate pitch class in parallel | Add the selected pitch class only, retaining the native type in existing features |
+| B · power | HR/PA, ISO, PA and AB support | Same four features |
+| C · discipline | BB/PA, K/PA, swing, chase, contact and supports | Same ten features |
+| D · tendencies | All candidate pitch classes in parallel | Selected class only, retaining the existing native type |
+| E · lineup | Reconstructed pre-pitch slot | Same slot |
+| F · speed | Prior-season sprint speed and competitive runs | Same two features |
+
+The original combined `offense` block is still available by explicit request.
+The independent power and discipline blocks share only the PA denominator.
+OBP combines multiple skills and remains in the combined block.
 
 A positive gain in Model 2 arm A favors **removing** identity. Negate the gain
 to describe the contribution of retaining identity. No group is combined
@@ -31,11 +39,9 @@ before separate evidence warrants it.
   advance history only after the date ends. Earlier events in a game can still
   update workload, count and sequence. Model 2 excludes the resumed game from
   targets and history. Model 1 retains its original historical policy.
-- No 2025 rows are used. A future previous-season initialization must seed
-  profiles separately from any expansion of the supervised training set.
-- Lineup and speed remain unavailable. No inference from batting order,
-  substitution patterns or season totals is made. The experiment does not
-  change pitch location generation or resolve balls in play into hits or outs.
+- The speed arm uses a 2025 player snapshot as historical metadata. No
+  previous-season pitches are supervised examples. No final 2026 totals
+  enter an earlier game. The detail generator and ball-in-play rules are unchanged.
 
 ## Historical inputs
 
@@ -45,7 +51,7 @@ providers use the same profile tables and lookup. A lookup is bound to the
 scenario date, hitter, throwing hand and, for Model 2 tendencies, the chosen
 pitch. Simulated outcomes never update these observed profiles.
 
-**Offense** uses only audited, eligible terminal records, one per PA. HR,
+**Power, discipline and combined offense** use only audited, eligible terminal records, one per PA. HR,
 walks including intentional walks, and strikeouts including strikeout double
 plays use PA denominators. ISO uses (2B + 2 × 3B + 3 × HR) / AB. OBP uses
 (H + BB + HBP) / (AB + BB + HBP + SF). Sacrifices, interference, HBP and walks
@@ -53,7 +59,7 @@ are excluded from AB. Sacrifice flies include double plays. The estimates are
 restricted to eligible records and can differ from official totals.
 
 Swing per classified pitch, contact per swing including fouls, and chase per
-known outside pitch use physical history. The offense block shrinks each rate
+known outside pitch use physical history. Each block shrinks each rate
 toward the earlier league rate with 20 equivalent observations. A league rate
 with no denominator is missing. Supports include PA, AB, OBP denominator,
 classified pitches, swings, measured zones and outside pitches. Missing zones
@@ -67,6 +73,22 @@ The excess share is (observed minus expected count) / (hand support + 20).
 The interaction multiplies this share by estimated whiffs per swing.
 This adjusts for repertoire without claiming to remove count or sequencing effects.
 
+**Lineup** uses only earlier game events plus the current batter and batting
+team. The slot is assigned before processing the current event. Substitutes
+inherit the current turn. A PA-number gap makes both sides uncertain, and an
+unresolved ending can make the batting team's next turn uncertain. A previously
+observed hitter can anchor the sequence again. Missing slots stay missing.
+Use `--lineup-slot 1` through `--lineup-slot 9` with the custom CLI, set
+`MatchupRequest.lineup_slot`, or use **Batting order** in Streamlit with
+a lineup model. Omitting it means unavailable. Repetitions keep the same slot.
+
+**Speed** uses the 2025 Baseball Savant leaderboard in feet per second.
+The estimate shrinks toward the run-weighted snapshot mean with 20 equivalent
+competitive runs. A missing measurement keeps a missing estimate and support
+zero. The manifest pins the season and checksum of the normalized player ID,
+run count and speed columns. Training and serving use the same verified
+snapshot. No 2026 season-end running totals or bat-speed measurements enter it.
+
 **Statistical comparator** starts from the existing earlier-date pitcher mix
 or pitch-type/count result baseline. For each class, multiply the current
 baseline by the hitter's ratio of earlier observed to expected targets, adding
@@ -79,6 +101,14 @@ Use the repository virtual environment with model dependencies installed and
 the existing private 2026 game logs and frozen models. Run from the project
 root. Every output must be a new direct child of ignored `data/models/`.
 
+To install the prior-season snapshot once, run
+`python -m mlb_at_bat.hitter_context`. This explicit command downloads the
+verified public 2025 CSV to ignored `data/processed/hitter_history_2025/`.
+The speed arm requires that file for fitting and simulation. To verify
+coverage, run `python scripts/audit_hitter_context.py --fetch-boxes` once
+to cache the sampled MLB box scores under ignored `data/acquisition/`.
+Omit the flag for an offline rerun. The box scores never enter the model.
+
 The audit command does no fitting.
 
 ```bash
@@ -86,16 +116,19 @@ python -m mlb_at_bat.hitter_experiment audit selection data/models/replay_select
 python -m mlb_at_bat.hitter_experiment audit result data/models/replay_result
 ```
 
-The following commands explicitly start training. Each trains three separate
-challengers. Append `--arm identity`, `--arm offense` or `--arm tendencies` to
-run only one. The default is two CPU threads.
+The following commands explicitly start training. Each trains six separate
+challengers by default. Use `--arm` with `identity`, `power`, `discipline`,
+`tendencies`, `lineup`, `speed` or the legacy `offense` block for one experiment.
+The default is two CPU threads.
 
 ```bash
 python -m mlb_at_bat.hitter_experiment screen selection data/models/screen_selection
 python -m mlb_at_bat.hitter_experiment screen result data/models/screen_result
 ```
 
-Each run writes private `aggregate.json`. Gain is frozen minus alternative log
+Each run writes private `aggregate.json`. Fitted candidates also save up to 64
+prepared September examples beside their weights for the dashboard's private
+historical prediction mode. Gain is frozen minus alternative log
 loss on identical rows. Paired 95% percentile intervals use 2,000 whole-game
 bootstrap draws, seed 42, retaining pitch weighting. The runner also records
 multiclass Brier, accuracy, 15-bin top-label and classwise calibration errors,
@@ -110,7 +143,7 @@ lower bound, top-label and macro calibration, supported group loss and relative
 batch prediction time. It never changes the production defaults.
 
 ```bash
-python -m mlb_at_bat.hitter_experiment review data/models/screen_selection/offense \
+python -m mlb_at_bat.hitter_experiment review data/models/screen_selection/power \
   --min-gain .001 --max-ece-increase .002 --max-group-loss .005 --max-cost-ratio 1.5
 ```
 
@@ -119,8 +152,8 @@ counterpart, changing only one model. The match command requires the candidate's
 completed evaluation and checks its provenance, schema and taxonomy.
 
 ```bash
-python -m mlb_at_bat.hitter_experiment match data/models/screen_selection/offense \
-  data/models/matched_offense --contexts 1000 --replicates 10 --seed 20261201
+python -m mlb_at_bat.hitter_experiment match data/models/screen_selection/power \
+  data/models/matched_power --contexts 1000 --replicates 10 --seed 20261201
 ```
 
 This expands the previous 200-context first-known-meeting diagnostic to 1,000
