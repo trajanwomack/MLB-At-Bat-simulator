@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from dataclasses import replace
 from pathlib import Path
 from time import perf_counter
@@ -92,7 +93,8 @@ def augment(events, bundle, spec):
     return result
 
 
-def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_root=None, timings=None):
+def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_root=None, timings=None,
+                  checkpoint=False, resume_from=None):
     directory = require_private_model_directory(directory, project_root=project_root)
     root = Path(project_root or PROJECT_ROOT).resolve()
     if directory.is_relative_to(root / DEFAULT_RESULT):
@@ -106,6 +108,28 @@ def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_ro
     config.validate()
     columns, cats = schema(base, spec)
     model = factory(base['classes'], config)
+
+    if checkpoint:
+        work = directory.parent / 'checkpoints'
+        work.mkdir(mode=0o700)
+        signature = dict(contract=spec, config=vars(config), baseline=base['model_sha256'],
+                         source=base['source'], columns=columns, catboost=_catboost().__version__)
+        write_json(work / 'signature.json', signature)
+        if resume_from is not None:
+            previous = require_private_model_directory(resume_from, project_root=root)
+            saved = previous / 'checkpoints'
+            snapshot = saved / 'training.cbsnapshot'
+            if (previous.parent != root / 'data/models' or saved.is_symlink()
+                    or snapshot.is_symlink() or (saved / 'signature.json').is_symlink()
+                    or not snapshot.is_file() or not snapshot.stat().st_size
+                    or (previous / 'profile').exists()
+                    or (saved / 'signature.json').read_bytes() != (work / 'signature.json').read_bytes()):
+                raise ValueError('Expected an interrupted private run with a matching snapshot')
+            shutil.copyfile(snapshot, work / snapshot.name)
+        model.set_params(allow_writing_files=True, train_dir=str(work), save_snapshot=True,
+                         snapshot_file='training.cbsnapshot', snapshot_interval=300)
+    elif resume_from is not None:
+        raise ValueError('Resume requires checkpointing')
 
     def pool(mask):
         x = prepare_model_frame(frame.loc[mask], columns, cats)

@@ -12,7 +12,7 @@ from .hitter_experiment import (EVENTS, SOURCE_COLUMNS, augment, build_bundle,
 from .hitter_profiles import GROUPS, profile_contract, schema
 
 
-def fit(output, groups):
+def fit(output, groups, resume_from=None):
     start = perf_counter()
     base = frozen_models()['selection'].model.manifest
     spec = profile_contract(base, groups)
@@ -32,7 +32,8 @@ def fit(output, groups):
     benchmark['pre_fit_seconds'] = perf_counter() - start
     write_json(directory / 'benchmark.json', benchmark)
     print(benchmark, flush=True)
-    candidate = fit_candidate(frame, y, parts, base, spec, directory / 'profile', 2, timings=benchmark)
+    candidate = fit_candidate(frame, y, parts, base, spec, directory / 'profile', 2, timings=benchmark,
+                              checkpoint=True, resume_from=resume_from)
     benchmark.update(peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                      wall_seconds=perf_counter()-start, trees=candidate.model.model.tree_count_,
                      model_bytes=(directory / 'profile/model.cbm').stat().st_size)
@@ -44,5 +45,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--groups', nargs='+', choices=GROUPS, default=GROUPS)
+    parser.add_argument('--resume-from', type=Path, help='Interrupted private run with a matching snapshot')
     args = parser.parse_args()
-    fit(args.output, args.groups)
+    fit(args.output, args.groups, args.resume_from)

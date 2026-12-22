@@ -170,13 +170,27 @@ def test_tiny_synthetic_private_fit_reload(tmp_path, kind):
     parts = partitions(pd.Series(['2026-07-31'] * 40 + ['2026-08-01'] * 10 + ['2026-09-01'] * 10))
     directory = tmp_path / 'data/models'
     directory.mkdir(parents=True)
-    adapter = fit_candidate(frame, y, parts, base, spec, directory / kind, 1, project_root=tmp_path)
+    adapter = fit_candidate(frame, y, parts, base, spec, directory / kind, 1, project_root=tmp_path,
+                            checkpoint=kind == 'selection')
     p, _ = predict(adapter, frame, parts['september_repeated_diagnostic'], 1)
     np.testing.assert_allclose(p.sum(axis=1), 1)
     assert adapter.model.manifest['hitter_contract'] == spec
     examples = pd.read_parquet(directory / kind / 'example_features.parquet')
     assert list(examples) == adapter.model.manifest['feature_columns']
     np.testing.assert_allclose(adapter.predict_proba(examples), p)
+    if kind == 'selection':
+        assert (directory / 'checkpoints/training.cbsnapshot').stat().st_size
+        previous = directory / 'previous'
+        previous.mkdir()
+        (directory / 'checkpoints').rename(previous / 'checkpoints')
+        restored = fit_candidate(frame, y, parts, base, spec, directory / 'restored', 1,
+                                 project_root=tmp_path, checkpoint=True, resume_from=previous)
+        np.testing.assert_allclose(restored.predict_proba(examples), p)
+        (previous / 'checkpoints/signature.json').write_text('{}')
+        (directory / 'changed').mkdir()
+        with pytest.raises(ValueError, match='matching snapshot'):
+            fit_candidate(frame, y, parts, base, spec, directory / 'changed/model', 1,
+                          project_root=tmp_path, checkpoint=True, resume_from=previous)
     with pytest.raises(ValueError):
         new_run(tmp_path / 'public')
 

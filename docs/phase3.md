@@ -94,3 +94,15 @@ with the intended finalist path. Use the same Model 2, training-only donor
 generator, keyed seeds and ten independent repetitions per context.
 Observed profiles stay fixed. Include setup errors, proposal failures and
 caps in attempted totals and score noncompletion as a fifth PA outcome.
+
+## Recovery after interruption
+
+Future profile runs request CatBoost snapshots every 300 seconds under
+the private run's `checkpoints/` directory. Keep the entire directory
+private. For an authorized recovery, use a fresh output directory and
+append `--resume-from data/models/<interrupted-run>` with the same groups,
+code and inputs. The runner checks the saved signature and copies the
+snapshot into the new run. CatBoost checks the training pools. Inspect
+the log for recovery errors or fallback to iteration zero. Timing fields
+cover the current invocation only. The first attempt predated this option
+and has no snapshot. See the [partial benchmark](../reports/phase3.md).
