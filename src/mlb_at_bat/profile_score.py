@@ -58,7 +58,8 @@ def score(output):
     target_bundle = bundle
     if spec.get('prior_season') in ('pitcher','both'):
         target_bundle, _ = build_bundle(events, 'selection', base, spec['prior_season'])
-        pd.testing.assert_frame_equal(bundle.metadata,target_bundle.metadata)
+        pd.testing.assert_frame_equal(bundle.metadata, target_bundle.metadata)
+        pd.testing.assert_series_equal(bundle.y, target_bundle.y)
     frame = augment(events, target_bundle, spec)
     support = _prior_daily(bundle.metadata, ['batter'], pd.DataFrame({'n': 1}, index=frame.index)).n
     classes = base['classes']
@@ -78,7 +79,9 @@ def score(output):
         report['periods'][period] = dict(frozen=evaluate_probabilities(y,p,classes)[0],
                                          frozen_batch_seconds=median(base_time))
         gain = losses(y, p, classes) - losses(y, q, classes)
-        paired.append(meta[KEY].assign(period=period, target=y, baseline_gain=gain))
+        paired.append(meta[KEY].assign(period=period, target=y, baseline_gain=gain,
+            pitcher_support=bundle.X.loc[mask, 'pitcher_prior_support'],
+            hitter_support=support[mask]))
         metrics = compare(meta, y, support[mask], p, q, classes)
         history_bands = {}
         for label, condition in [('pitcher_under_100', bundle.X.pitcher_prior_support.lt(100)),

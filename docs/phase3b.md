@@ -59,3 +59,14 @@ both minus the two singles plus off in frozen-minus-model gain. Report the
 four cells against frozen, calibration, Brier, speed and support groups.
 Use existing 2,000 game resamples with seed 42. March–April coverage is
 descriptive because these pitches belong to training.
+
+For the first-pair comparison, score off and both and run
+`python scripts/report_prior_pair.py <off> <both>`. The reporter verifies
+identical pitch keys, labels and unseeded support counts. It uses fewer
+than 100 prior 2026 observations as the sparse cutoff, with modeled
+pitches for pitcher support and eligible pitches faced for hitter support.
+An interval is reported for bands with at least 100 targets and five
+games. The August screen compares combined to reference for log loss,
+calibration and supported history bands, and checks latency against
+frozen Model 1. Treat the output as aggregate. Keep the intermediate
+paired Parquet files under the private run directories.
