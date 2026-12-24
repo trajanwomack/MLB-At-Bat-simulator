@@ -125,7 +125,7 @@ class FeatureHistoryStore:
                 continue
             from .hitter_profiles import HitterProfiles, contract, profile_names, profile_contract
             spec = manifest['hitter_contract']
-            expected = (profile_contract(selection_manifest, spec['groups'])
+            expected = (profile_contract(selection_manifest, spec['groups'], spec.get('prior_season', 'off'))
                         if kind == 'selection' and spec['arm'] == 'profile'
                         else contract(kind, spec['arm'], selection_manifest))
             if spec != expected:
@@ -157,6 +157,20 @@ class FeatureHistoryStore:
             m1 = _snapshot(prior, self.selection_manifest['classes'], self._m1_labels.reindex(prior.index),
                 _physical(prior), {'global': [], 'pitcher': ['pitcher'], 'hand': ['pitcher', '_hand']},
                 window=self.selection_manifest['config'].get('recent_window', 50))
+            if self.selection_manifest.get('hitter_contract', {}).get('prior_season') in ('pitcher','both'):
+                from .prior_season import selection_seed
+                if date.year != 2026:
+                    raise ValueError('Expected 2026 selection query')
+                seed = selection_seed(self.selection_manifest)
+                for group, table in seed.tables.items():
+                    for key, counts in table.items():
+                        m1.tables[group][key] = counts + m1.tables[group].get(key, 0)
+                window = self.selection_manifest['config']['recent_window']
+                ambiguous = prior.groupby(['pitcher','game_date']).game_pk.nunique()
+                reset = set(ambiguous[ambiguous.gt(1)].index.get_level_values(0))
+                for pitcher, tail in seed.recent.items():
+                    if pitcher not in reset:
+                        m1.recent[pitcher] = (tail + m1.recent.get(pitcher, ()))[-window:]
             older = prior.loc[~prior.game_pk.isin(EXCLUDED_RESUMED_GAMES)]
             m2 = _snapshot(older, self.result_manifest['classes'], self._m2_labels.reindex(older.index),
                 _physical(older), {'global': [], 'count': ['_count'], 'type_count': ['_pitch', '_count'],

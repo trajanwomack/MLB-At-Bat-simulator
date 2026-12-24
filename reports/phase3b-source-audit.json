@@ -1,0 +1,54 @@
+{
+  "rows": 712528,
+  "games": 2430,
+  "appearances": 183362,
+  "unrecognized_terminal": 436,
+  "multiple_batters": 14,
+  "pitch_number_gaps": 0,
+  "game_pa_number_gaps": 25,
+  "missing": {
+    "description": 0,
+    "release_speed": 2560,
+    "plate_x": 2619,
+    "plate_z": 2619,
+    "zone": 2619,
+    "pitch_type": 2619
+  },
+  "automatic": 2444,
+  "official_players": 765,
+  "discipline_nonmissing": {
+    "last_name, first_name": 673,
+    "player_id": 673,
+    "year": 673,
+    "pa": 673,
+    "pitch_count": 673,
+    "swing_percent": 673,
+    "oz_swing_percent": 672,
+    "iz_swing_percent": 0,
+    "whiff_percent": 672,
+    "oz_contact_percent": 668,
+    "iz_contact_percent": 669,
+    "oz_pitch_percent": 0
+  },
+  "speed_players": 617,
+  "logged_minus_official": {
+    "ab": 2,
+    "hr": 0,
+    "iso": 0,
+    "k": 0,
+    "obp": 0,
+    "obp_den": 2,
+    "pa": 0,
+    "walk": 0
+  },
+  "players_with_discrepancy": {
+    "ab": 8,
+    "hr": 0,
+    "iso": 0,
+    "k": 6,
+    "obp": 0,
+    "obp_den": 8,
+    "pa": 6,
+    "walk": 0
+  }
+}

@@ -73,7 +73,7 @@ def _prior_daily(frame, keys, values):
     return result
 
 
-def _recent_pitcher_usage(frame, labels, physical, classes, prior, smoothing, window):
+def _recent_pitcher_usage(frame, labels, physical, classes, prior, smoothing, window, seed=None):
     """Last physical pitches from prior dates and the same game, never another
     game on the target date. Ambiguous multi-game dates reset future windows.
     """
@@ -84,6 +84,8 @@ def _recent_pitcher_usage(frame, labels, physical, classes, prior, smoothing, wi
     supports = np.zeros(len(frame), dtype="float32")
     known_supports = np.zeros(len(frame), dtype="float32")
     state: dict[object, deque] = {}
+    if seed:
+        state.update({p: deque(lookup.get(v,-1) for v in values) for p,values in seed.recent.items()})
     for _, day in frame.groupby("game_date", sort=False):
         day_updates = {}
         for (game, pitcher), game_rows in day.groupby(["game_pk", "pitcher"], sort=False):
@@ -125,6 +127,7 @@ def build_pitch_features(
     smoothing: float = 20.0,
     recent_window: int = 50,
     include_batter: bool = True,
+    pitcher_seed=None,
 ) -> PitchFeatureBundle:
     """Build four cumulative feature blocks with a caller-owned label taxonomy.
 
@@ -207,13 +210,21 @@ def build_pitch_features(
 
     indicators = pd.DataFrame({c: (labels.eq(c).fillna(False) & physical).astype("float32") for c in classes})
     global_counts = _prior_daily(frame, [], indicators).to_numpy(dtype="float32")
+    if pitcher_seed:
+        if not frame.game_date.dt.year.eq(2026).all():
+            raise ValueError("Expected 2026 targets")
+        global_counts = global_counts + pitcher_seed.tables["global"][()]
     global_total = global_counts.sum(axis=1)
     global_prior = (global_counts + smoothing / len(classes)) / (global_total[:, None] + smoothing)
     pitcher_counts = _prior_daily(frame, ["pitcher"], indicators).to_numpy(dtype="float32")
+    if pitcher_seed:
+        pitcher_counts += pd.DataFrame.from_dict({k[0]:v for k,v in pitcher_seed.tables["pitcher"].items()}, orient="index").reindex(frame.pitcher).fillna(0).to_numpy()
     pitcher_total = pitcher_counts.sum(axis=1)
     pitcher_prior = (pitcher_counts + smoothing * global_prior) / (pitcher_total[:, None] + smoothing)
     frame["_hand"] = _text(frame, "stand")
     hand_counts = _prior_daily(frame, ["pitcher", "_hand"], indicators).to_numpy(dtype="float32")
+    if pitcher_seed:
+        hand_counts += pd.DataFrame.from_dict(pitcher_seed.tables["hand"], orient="index").reindex(pd.MultiIndex.from_frame(frame[["pitcher","_hand"]])).fillna(0).to_numpy()
     hand_total = hand_counts.sum(axis=1)
     hand_prior = (hand_counts + smoothing * pitcher_prior) / (hand_total[:, None] + smoothing)
     baseline_columns = {}
@@ -247,7 +258,7 @@ def build_pitch_features(
         values = _number(frame, source).groupby([frame.game_pk, frame.at_bat_number], sort=False).shift()
         add("sequence", f"previous_{source}", values, "Previous recorded event's measured value within this PA only.")
     recent, recent_support, recent_known = _recent_pitcher_usage(
-        frame, labels, physical, classes, pitcher_prior, smoothing, recent_window,
+        frame, labels, physical, classes, pitcher_prior, smoothing, recent_window, pitcher_seed,
     )
     for index, code in enumerate(classes):
         add("sequence", f"pitcher_recent{recent_window}_prob_{code}", recent[:, index],

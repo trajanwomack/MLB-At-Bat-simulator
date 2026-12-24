@@ -12,15 +12,15 @@ from .hitter_experiment import (EVENTS, SOURCE_COLUMNS, augment, build_bundle,
 from .hitter_profiles import GROUPS, profile_contract, schema
 
 
-def fit(output, groups, resume_from=None):
+def fit(output, groups, resume_from=None, history='off'):
     start = perf_counter()
     base = frozen_models()['selection'].model.manifest
-    spec = profile_contract(base, groups)
+    spec = profile_contract(base, groups, history)
     directory = new_run(output)
     benchmark = dict(groups=spec['groups'], threads=2, columns=len(schema(base, spec)[0]))
     events = pd.read_parquet(EVENTS, columns=SOURCE_COLUMNS)
     before = perf_counter()
-    bundle, parts = build_bundle(events, 'selection', base)
+    bundle, parts = build_bundle(events, 'selection', base, history)
     benchmark['base_features_seconds'] = perf_counter() - before
     print('Frozen features built', flush=True)
     before = perf_counter()
@@ -46,5 +46,7 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--groups', nargs='+', choices=GROUPS, default=GROUPS)
     parser.add_argument('--resume-from', type=Path, help='Interrupted private run with a matching snapshot')
+    from .prior_season import MODES
+    parser.add_argument("--history", choices=MODES, default="off")
     args = parser.parse_args()
-    fit(args.output, args.groups, args.resume_from)
+    fit(args.output, args.groups, args.resume_from, args.history)

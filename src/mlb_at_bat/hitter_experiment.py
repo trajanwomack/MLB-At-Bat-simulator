@@ -61,12 +61,13 @@ def partitions(dates):
     return parts
 
 
-def build_bundle(events, kind, base):
+def build_bundle(events, kind, base, history='off'):
     partitions(events.game_date)
     common = dict(smoothing=base['config']['smoothing'], recent_window=base['config']['recent_window'])
     if kind == 'selection':
+        from .prior_season import selection_seed
         bundle = build_pitch_features(events, pitch_classes=base['classes'],
-            pitch_type_mapping=base['taxonomy']['mapping'], include_batter=False, **common)
+            pitch_type_mapping=base['taxonomy']['mapping'], include_batter=False, pitcher_seed=selection_seed(base) if history in ("pitcher","both") else None, **common)
     else:
         bundle = build_pitch_result_features(events, classes=base['classes'], **common)
     parts = partitions(bundle.metadata.game_date)
@@ -158,7 +159,7 @@ def fit_candidate(frame, y, parts, base, spec, directory, threads, *, project_ro
         refit_after_selection=False, catboost_version=_catboost().__version__,
         implementation_sha256={name: digest(Path(__file__).with_name(name + '.py'))
             for name in ('hitter_experiment', 'hitter_profiles', 'hitter_context', 'feature_history',
-                         'pitch_features', 'pitch_result_features', 'pitch_model', 'pitch_result_model')})
+                         'pitch_features', 'pitch_result_features', 'pitch_model', 'pitch_result_model', 'prior_season')})
     write_json(directory / 'model_manifest.json', manifest)
     loader = (PreparedModelAdapter.from_pitch_selection if selection else
               PreparedModelAdapter.from_pitch_result)

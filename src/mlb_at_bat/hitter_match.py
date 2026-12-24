@@ -32,7 +32,7 @@ def load_evaluated(path, models):
     base = models[kind].model.manifest
     evaluated = report['arms'][arm]
     selection = models['selection'].model.manifest
-    expected = (profile_contract(selection, spec['groups']) if arm == 'profile' and kind == 'selection'
+    expected = (profile_contract(selection, spec['groups'], spec.get('prior_season', 'off')) if arm == 'profile' and kind == 'selection'
                 else contract(kind, arm, selection))
     if (spec != expected
             or report['version'] != VERSION or report['kind'] != kind
@@ -62,6 +62,8 @@ def matched_workspaces(events, models, kind, candidate):
     manifest = candidate.model.manifest
     setattr(changed, kind + '_manifest', manifest)
     spec = manifest['hitter_contract']
+    if spec.get('prior_season') in ('both','pitcher'):
+        changed._snapshots = {}
     if spec['arm'] != 'identity':
         changed._hitter_profiles[kind] = HitterProfiles(events, spec)
     alternatives = dict(frozen, **{kind: replace(candidate, inference_threads=1)})

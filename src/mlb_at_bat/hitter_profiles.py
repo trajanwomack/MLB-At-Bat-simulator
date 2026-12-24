@@ -21,11 +21,16 @@ ZONE_RATES = {'zone_swing': 'inside', 'zone_contact': 'inside_swings',
               'outside_contact': 'outside_swings'}
 
 
-def profile_contract(selection, groups):
+def profile_contract(selection, groups, history='off'):
+    from .prior_season import MODES
+    if history not in MODES:
+        raise ValueError('Unknown prior season mode')
     if not groups or set(groups) - set(GROUPS) or len(set(groups)) != len(groups):
         raise ValueError('Choose unique nonempty profile groups')
     spec = contract('selection', 'offense', selection)
     spec.update(arm='profile', profile_version=1, groups=[g for g in GROUPS if g in groups])
+    if history != 'off':
+        spec.update(prior_season=history, profile_version=2)
     if 'speed' in groups:
         spec.update(speed_season=2025, speed_snapshot_sha256=SPEED_DIGEST)
     if 'lineup' in groups:
@@ -215,6 +220,10 @@ class HitterProfiles:
         else:
             raise ValueError('Identity needs no historical profile')
 
+        if spec.get("prior_season") in ("both", "hitter"):
+            from .prior_season import hitter_seed
+            self.seed = hitter_seed(self)
+
     def _split_counts(self, frame, stats):
         classes = self.spec['pitch_classes']
         codes = pitch_codes(frame.pitch_type, self.spec)
@@ -254,10 +263,19 @@ class HitterProfiles:
             rows['h_competitive_runs'] = rows.h_competitive_runs.fillna(0)
             return rows
         counts = earlier(self.player, query, self.keys)
+        if hasattr(self, 'seed'):
+            if not pd.to_datetime(query.game_date).dt.year.eq(2026).all():
+                raise ValueError('Expected a 2026 profile query')
+            keys = query.batter if len(self.keys)==1 else pd.MultiIndex.from_frame(query[self.keys])
+            seed = self.seed.reindex(keys).fillna(0)
+            seed.index = counts.index
+            counts = counts + seed[counts.columns]
         weight = self.spec['prior_weight']
         output = {}
         if self.spec['arm'] in ('offense', 'power', 'discipline', 'overall'):
             league = earlier(self.league, query, [])
+            if hasattr(self, "seed"):
+                league = league + self.seed.sum()[league.columns]
             output['h_zone_known'] = counts.zone_known
             rates = PA_RATES | DISCIPLINE
             if self.spec['arm'] == 'overall':
